@@ -1,6 +1,6 @@
 <<<<<<< HEAD
-#include "concave.h"
-#include "base-types.h"
+#include "concave.hpp"
+#include "base-types.hpp"
 =======
 #include "concave.hpp"
 

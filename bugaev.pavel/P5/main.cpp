@@ -4,11 +4,11 @@
 #include <stdexcept>
 
 <<<<<<< HEAD
-#include "base-types.h"
-#include "concave.h"
-#include "rectangle.h"
-#include "ring.h"
-#include "shape.h"
+#include "base-types.hpp"
+#include "concave.hpp"
+#include "rectangle.hpp"
+#include "ring.hpp"
+#include "shape.hpp"
 
 namespace bugaev {
 const int bad_input_code = 1;
