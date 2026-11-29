@@ -1,5 +1,10 @@
+<<<<<<< HEAD
 #include "concave.h"
 #include "base-types.h"
+=======
+#include "concave.hpp"
+
+>>>>>>> 20024bc (P5:initial commit)
 #include <cmath>
 #include <stdexcept>
 
@@ -14,6 +19,19 @@ namespace bugaev {
     point.x = center.x + ((point.x - center.x) * factor);
     point.y = center.y + ((point.y - center.y) * factor);
   }
+<<<<<<< HEAD
+=======
+
+  static double getMin(double first, double second)
+  {
+    return (first < second) ? first : second;
+  }
+
+  static double getMax(double first, double second)
+  {
+    return (first > second) ? first : second;
+  }
+>>>>>>> 20024bc (P5:initial commit)
 }
 
 bugaev::Concave::Concave(const point_t &a, const point_t &b, const point_t &c, const point_t &d):
@@ -25,10 +43,15 @@ bugaev::Concave::Concave(const point_t &a, const point_t &b, const point_t &c, c
   const double ab = calcCrossProduct(a_, b_, d_);
   const double bc = calcCrossProduct(b_, c_, d_);
   const double ca = calcCrossProduct(c_, a_, d_);
+<<<<<<< HEAD
 
   const bool is_positive = (ab > 0.0) && (bc > 0.0) && (ca > 0.0);
   const bool is_negative = (ab < 0.0) && (bc < 0.0) && (ca < 0.0);
 
+=======
+  const bool is_positive = (ab > 0.0) && (bc > 0.0) && (ca > 0.0);
+  const bool is_negative = (ab < 0.0) && (bc < 0.0) && (ca < 0.0);
+>>>>>>> 20024bc (P5:initial commit)
   if (!is_positive && !is_negative) {
     throw std::invalid_argument("point d must lie strictly inside triangle abc");
   }
@@ -43,6 +66,7 @@ double bugaev::Concave::getArea() const
 
 bugaev::rectangle_t bugaev::Concave::getFrameRect() const
 {
+<<<<<<< HEAD
   double left = a_.x;
   double right = a_.x;
   double bottom = a_.y;
@@ -69,6 +93,13 @@ bugaev::rectangle_t bugaev::Concave::getFrameRect() const
     top - bottom,
     {(left + right) * half, (bottom + top) * half}
   };
+=======
+  const double left = getMin(getMin(a_.x, b_.x), getMin(c_.x, d_.x));
+  const double right = getMax(getMax(a_.x, b_.x), getMax(c_.x, d_.x));
+  const double bottom = getMin(getMin(a_.y, b_.y), getMin(c_.y, d_.y));
+  const double top = getMax(getMax(a_.y, b_.y), getMax(c_.y, d_.y));
+  return {right - left, top - bottom, {(left + right) * half, (bottom + top) * half}};
+>>>>>>> 20024bc (P5:initial commit)
 }
 
 void bugaev::Concave::move(const point_t &target)
@@ -93,8 +124,15 @@ void bugaev::Concave::scale(double factor)
   if (factor <= 0.0) {
     throw std::invalid_argument("scale factor must be positive");
   }
+<<<<<<< HEAD
 
   scalePoint(a_, d_, factor);
   scalePoint(b_, d_, factor);
   scalePoint(c_, d_, factor);
 }
+=======
+  scalePoint(a_, d_, factor);
+  scalePoint(b_, d_, factor);
+  scalePoint(c_, d_, factor);
+}
+>>>>>>> 20024bc (P5:initial commit)
