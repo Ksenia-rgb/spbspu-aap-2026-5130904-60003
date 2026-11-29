@@ -47,7 +47,7 @@ for (std::size_t i = 0; i < count; ++i) {
   const double frame_right = frame.pos.x + (frame.width * half);
   const double frame_bottom = frame.pos.y - (frame.height * half);
   const double frame_top = frame.pos.y + (frame.height * half);
-  
+
   left = (frame_left < left) ? frame_left : left;
   right = (frame_right > right) ? frame_right : right;
   bottom = (frame_bottom < bottom) ? frame_bottom : bottom;
