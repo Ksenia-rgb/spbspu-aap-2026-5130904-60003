@@ -1,21 +1,17 @@
 #include <iostream>
+
 int main() {
   const int end_of_sequence = 0;
   const int wrong_type_of_ent = 1;
   const int not_enough_data = 2;
-  int prev_ent = 0;
-  int pre_prev_ent = 0;
-  bool is_prev_ent = false;
-  bool is_a_pre_prev_ent = false;
-  bool is_prev_ent_bigger_pre_prev_ent = false;
-  bool is_prev_ent_bigger_current_ent = false;
-  bool is_prev_ent_smaller_pre_prev_ent = false;
-  int enties_smaller_prev_ent_and_bigger_cur_ent = 0;
-  int ent_count = 0;
 
-  int loc_max_count = 0;
+  int pre_prev_ent = 0;
+  int prev_ent = 0;
   int ent = 0;
-  std::cout << "Enter your sequence: ";
+  int ent_count = 0;
+  int loc_max_count = 0;
+  int grt_lss_count = 0;
+
   while (true) {
     std::cin >> ent;
     if (std::cin.fail()) {
@@ -23,36 +19,28 @@ int main() {
       return wrong_type_of_ent;
     }
     if (ent == end_of_sequence) {
-      if (ent_count < 3) {
-        std::cerr << "ERROR. NOT ENOUGH DATA (Return code: 2)\n";
-        return not_enough_data;
-      }
       break;
     }
-    ent_count++;
-    if (ent_count == 1) {
-      prev_ent = ent;
-      is_prev_ent = true;
-    } else if (ent_count == 2) {
-      pre_prev_ent = prev_ent;
-      prev_ent = ent;
-      is_a_pre_prev_ent = true;
-    } else {
-      is_prev_ent_bigger_pre_prev_ent = prev_ent > pre_prev_ent;
-      is_prev_ent_bigger_current_ent = prev_ent > ent;
-      is_prev_ent_smaller_pre_prev_ent = prev_ent < pre_prev_ent;
-      if (is_prev_ent_bigger_pre_prev_ent && is_prev_ent_bigger_current_ent) {
+    if (ent_count >= 2) {
+      if (prev_ent > pre_prev_ent && prev_ent > ent) {
         loc_max_count++;
       }
-      if (is_prev_ent_smaller_pre_prev_ent && is_prev_ent_bigger_current_ent) {
-        enties_smaller_prev_ent_and_bigger_cur_ent++;
+      if (prev_ent < pre_prev_ent && prev_ent > ent) {
+        grt_lss_count++;
       }
-      pre_prev_ent = prev_ent;
-      prev_ent = ent;
     }
+    pre_prev_ent = prev_ent;
+    prev_ent = ent;
+    ent_count++;
   }
-  std::cout << "First Answer: " << loc_max_count << "\n";
-  std::cout << "Second answe: " << enties_smaller_prev_ent_and_bigger_cur_ent
-            << "\n";
-  return 0;
+
+  int return_code = 0;
+  if (ent_count == 0) {
+    std::cerr << "ERROR. NOT ENOUGH DATA FOR LOC-MAX (Return code: 2)\n";
+    return_code = not_enough_data;
+  } else {
+    std::cout << loc_max_count << "\n";
+  }
+  std::cout << grt_lss_count << "\n";
+  return return_code;
 }
