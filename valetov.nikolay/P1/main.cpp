@@ -52,7 +52,7 @@ int main() {
     }
   }
   std::cout << "First Answer: " << loc_max_count << "\n";
-  std::cout << "Second answer: " << enties_smaller_prev_ent_and_bigger_cur_ent
+  std::cout << "Second answe: " << enties_smaller_prev_ent_and_bigger_cur_ent
             << "\n";
   return 0;
 }
