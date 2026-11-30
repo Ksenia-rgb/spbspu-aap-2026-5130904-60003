@@ -1,12 +1,10 @@
 #include <iostream>
-#include <string>
-#include <vector>
 #include <cctype>
 #include <cstddef>
 
 namespace glavan {
 
-  const int kAlphabetSize = 26;
+  const int AlphabetSize = 26;
 
   int countDistinctLatin(const char *s) noexcept
   {
@@ -14,7 +12,7 @@ namespace glavan {
       return 0;
     }
 
-    int seen[kAlphabetSize] = {0};
+    int seen[AlphabetSize] = {0};
     const char *p = s;
     while (*p != '\0') {
       const char c = *p;
@@ -29,7 +27,7 @@ namespace glavan {
 
     int n = 0;
     int i = 0;
-    while (i < kAlphabetSize) {
+    while (i < AlphabetSize) {
       n += seen[i];
       ++i;
     }
@@ -88,37 +86,79 @@ namespace glavan {
 
 }
 
+char *readLine(std::size_t &outLen)
+{
+  std::size_t capacity = 16;
+  std::size_t len = 0;
+  char *buf = new char[capacity];
+
+  int ch = 0;
+  while ((ch = std::cin.get()) != EOF && ch != '\n') {
+    if (len + 1 >= capacity) {
+      capacity *= 2;
+
+      char *newBuf = new char[capacity];
+      for (std::size_t i = 0; i < len; ++i) {
+        newBuf[i] = buf[i];
+      }
+
+      delete[] buf;
+      buf = newBuf;
+    }
+
+    buf[len] = static_cast< char >(ch);
+    ++len;
+  }
+
+  if (ch == EOF && len == 0) {
+    delete[] buf;
+    return nullptr;
+  }
+
+  buf[len] = '\0';
+  outLen = len;
+  return buf;
+}
+
 int main()
 {
-  std::string input;
+  std::size_t inputLen = 0;
+  char *input = nullptr;
+  char *buf = nullptr;
+
   try {
-    if (!std::getline(std::cin, input)) {
-      std::cerr << "Error: failed to read input string\n";
+    input = readLine(inputLen);
+
+    if (input == nullptr) {
+      std::cerr << "Error";
       return 1;
     }
+
+    const char *const second = "g1h2k";
+
+    std::cout << glavan::countDistinctLatin(input) << '\n';
+
+    const std::size_t needed = inputLen + glavan::countDigits(second) + 1;
+
+    buf = new char[needed];
+
+    if (glavan::appendDigits(input, second, buf, needed) < 0) {
+      std::cerr << "Error";
+      delete[] buf;
+      delete[] input;
+      return 1;
+    }
+
+    std::cout << buf << '\n';
   } catch (...) {
-    std::cerr << "Error: not enough memory for input string\n";
+    delete[] buf;
+    delete[] input;
+    std::cerr << "Error";
     return 1;
   }
 
-  const char *const second = "g1h2k";
-
-  std::cout << glavan::countDistinctLatin(input.c_str()) << '\n';
-
-  const std::size_t needed = input.size() + glavan::countDigits(second) + 1;
-  std::vector< char > buf;
-  try {
-    buf.resize(needed);
-  } catch (...) {
-    std::cerr << "Error: not enough memory for result string\n";
-    return 1;
-  }
-
-  if (glavan::appendDigits(input.c_str(), second, buf.data(), buf.size()) < 0) {
-    std::cerr << "Error: buffer for result is too small\n";
-    return 1;
-  }
-  std::cout << buf.data() << '\n';
+  delete[] buf;
+  delete[] input;
 
   return 0;
 }
