@@ -9,20 +9,26 @@ namespace zvetkov
     int pwie_size = 0;
     char* pwie = new char[1];
     char symbol = '\0';
+    int value = 10;
 
     while ((std::cin.get(symbol)) && (symbol != '\n'))
     {
-      pwie_size++;
-      char* const new_pwie = new char[pwie_size + 1];
-
-      for (int i = 0; i < pwie_size - 1; i++)
+      if (pwie_size >= value - 1)
       {
-        new_pwie[i] = pwie[i];
+        value *= 2;
+        char* new_pwie = new char[value];
+
+        for (int i = 0; i < pwie_size; i++)
+        {
+          new_pwie[i] = pwie[i];
+        }
+
+        delete[] pwie;
+        pwie = new_pwie;
       }
 
-      new_pwie[pwie_size - 1] = symbol;
-      delete[] pwie;
-      pwie = new_pwie;
+      pwie[pwie_size] = symbol;
+      pwie_size++;
     }
 
     if (pwie_size == 0)
@@ -32,7 +38,6 @@ namespace zvetkov
     }
 
     pwie[pwie_size] = '\0';
-
     return pwie;
   }
 
@@ -72,31 +77,44 @@ namespace zvetkov
 
 int main()
 {
+  char* input_string = nullptr;
+  char* output_string = nullptr;
+
   try
   {
-    char* const input_string = zvetkov::pwie();
+    input_string = zvetkov::pwie();
     const char* const template_string = "abs";
-    char* const output_string = new char[std::strlen(input_string) + 1];
+    output_string = new char[std::strlen(input_string) + 1];
 
     zvetkov::replaceSymbol(input_string, output_string, 'c', 'b');
     std::cout << output_string << "\n";
 
     const int result = zvetkov::found(input_string, template_string);
     std::cout << result << "\n";
-
-    delete[] input_string;
-    delete[] output_string;
-  }
-  catch (const std::runtime_error& e)
-  {
-    std::cerr << e.what() << "\n";
-    return 1;
   }
   catch (const std::bad_alloc&)
   {
+
+    delete[] input_string;
+    delete[] output_string;
+
     std::cerr << "No memory?\n";
+
     return 1;
   }
+  catch (const std::exception& e)
+  {
+
+    delete[] input_string;
+    delete[] output_string;
+
+    std::cerr << e.what() << "\n";
+
+    return 1;
+  }
+
+  delete[] input_string;
+  delete[] output_string;
 
   return 0;
 }
