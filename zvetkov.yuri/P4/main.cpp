@@ -7,16 +7,16 @@ namespace zvetkov
   char* pwie()
   {
     int pwie_size = 0;
-    char* pwie = new char[1];
-    char symbol = '\0';
     int value = 10;
+    char* pwie = new char[value];
+    char symbol = '\0';
 
     while ((std::cin.get(symbol)) && (symbol != '\n'))
     {
       if (pwie_size >= value - 1)
       {
         value *= 2;
-        char* new_pwie = new char[value];
+        char* const new_pwie = new char[value];
 
         for (int i = 0; i < pwie_size; i++)
         {
@@ -94,7 +94,6 @@ int main()
   }
   catch (const std::bad_alloc&)
   {
-
     delete[] input_string;
     delete[] output_string;
 
@@ -104,7 +103,6 @@ int main()
   }
   catch (const std::exception& e)
   {
-
     delete[] input_string;
     delete[] output_string;
 
