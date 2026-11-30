@@ -21,13 +21,13 @@ int main() {
     if (std::cin.fail()) {
       std::cerr << "ERROR. INVALID INPUT (Return code: 1)\n";
       return wrong_type_of_ent;
-      if (ent == end_of_sequence) {
-        if (ent_count < 3) {
-          std::cerr << "ERROR. NOT ENOUGH DATA (Return code: 2)\n";
-          return not_enough_data;
-        }
-        break;
+    }
+    if (ent == end_of_sequence) {
+      if (ent_count < 3) {
+        std::cerr << "ERROR. NOT ENOUGH DATA (Return code: 2)\n";
+        return not_enough_data;
       }
+      break;
     }
     ent_count++;
     if (ent_count == 1) {
