@@ -4,7 +4,7 @@
 
 namespace glavan {
 
-  const int AlphabetSize = 26;
+  const int kAlphabetSize = 26;
 
   int countDistinctLatin(const char *s) noexcept
   {
@@ -12,7 +12,7 @@ namespace glavan {
       return 0;
     }
 
-    int seen[AlphabetSize] = {0};
+    int seen[kAlphabetSize] = {0};
     const char *p = s;
     while (*p != '\0') {
       const char c = *p;
@@ -27,7 +27,7 @@ namespace glavan {
 
     int n = 0;
     int i = 0;
-    while (i < AlphabetSize) {
+    while (i < kAlphabetSize) {
       n += seen[i];
       ++i;
     }
@@ -86,9 +86,10 @@ namespace glavan {
 
 }
 
-char *readLine(std::size_t &outLen)
+char *readLine(std::size_t &out_len)
 {
-  std::size_t capacity = 16;
+  constexpr std::size_t kInitialCapacity = 16;
+  std::size_t capacity = kInitialCapacity;
   std::size_t len = 0;
   char *buf = new char[capacity];
 
@@ -97,13 +98,13 @@ char *readLine(std::size_t &outLen)
     if (len + 1 >= capacity) {
       capacity *= 2;
 
-      char *newBuf = new char[capacity];
+      char *const new_buf = new char[capacity];
       for (std::size_t i = 0; i < len; ++i) {
-        newBuf[i] = buf[i];
+        new_buf[i] = buf[i];
       }
 
       delete[] buf;
-      buf = newBuf;
+      buf = new_buf;
     }
 
     buf[len] = static_cast< char >(ch);
@@ -116,18 +117,18 @@ char *readLine(std::size_t &outLen)
   }
 
   buf[len] = '\0';
-  outLen = len;
+  out_len = len;
   return buf;
 }
 
 int main()
 {
-  std::size_t inputLen = 0;
+  std::size_t input_len = 0;
   char *input = nullptr;
   char *buf = nullptr;
 
   try {
-    input = readLine(inputLen);
+    input = readLine(input_len);
 
     if (input == nullptr) {
       std::cerr << "Error";
@@ -138,7 +139,7 @@ int main()
 
     std::cout << glavan::countDistinctLatin(input) << '\n';
 
-    const std::size_t needed = inputLen + glavan::countDigits(second) + 1;
+    const std::size_t needed = input_len + glavan::countDigits(second) + 1;
 
     buf = new char[needed];
 
