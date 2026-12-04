@@ -79,7 +79,7 @@ namespace chacha
       capacity_ = 0;
       return;
     }
-    Shape** new_shapes = new Shape*[new_capacity];
+    Shape** const new_shapes = new Shape*[new_capacity];
     for (size_t i = 0; i < size_; ++i)
     {
       new_shapes[i] = shapes_[i];
