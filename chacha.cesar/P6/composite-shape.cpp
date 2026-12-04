@@ -1,7 +1,6 @@
 #include "composite-shape.hpp"
 
 #include <stdexcept>
-#include <algorithm>
 
 namespace chacha
 {
@@ -40,9 +39,17 @@ namespace chacha
     if (this != &other)
     {
       CompositeShape temp(other);
-      std::swap(shapes_, temp.shapes_);
-      std::swap(size_, temp.size_);
-      std::swap(capacity_, temp.capacity_);
+      Shape** const tmp_shapes = shapes_;
+      shapes_ = temp.shapes_;
+      temp.shapes_ = tmp_shapes;
+
+      const size_t tmp_size = size_;
+      size_ = temp.size_;
+      temp.size_ = tmp_size;
+
+      const size_t tmp_cap = capacity_;
+      capacity_ = temp.capacity_;
+      temp.capacity_ = tmp_cap;
     }
     return *this;
   }
@@ -271,7 +278,6 @@ namespace chacha
     {
       return {0.0, 0.0, {0.0, 0.0}};
     }
-
     const rectangle_t first_rect = shapes_[0]->getFrameRect();
     double min_x = first_rect.pos.x - first_rect.width * half;
     double max_x = first_rect.pos.x + first_rect.width * half;
@@ -281,10 +287,22 @@ namespace chacha
     for (size_t i = 1; i < size_; ++i)
     {
       const rectangle_t curr = shapes_[i]->getFrameRect();
-      min_x = std::min(min_x, curr.pos.x - curr.width * half);
-      max_x = std::max(max_x, curr.pos.x + curr.width * half);
-      min_y = std::min(min_y, curr.pos.y - curr.height * half);
-      max_y = std::max(max_y, curr.pos.y + curr.height * half);
+      if (curr.pos.x - curr.width * half < min_x)
+      {
+        min_x = curr.pos.x - curr.width * half;
+      }
+      if (curr.pos.x + curr.width * half > max_x)
+      {
+        max_x = curr.pos.x + curr.width * half;
+      }
+      if (curr.pos.y - curr.height * half < min_y)
+      {
+        min_y = curr.pos.y - curr.height * half;
+      }
+      if (curr.pos.y + curr.height * half > max_y)
+      {
+        max_y = curr.pos.y + curr.height * half;
+      }
     }
     return {max_x - min_x, max_y - min_y, {(min_x + max_x) * half, (min_y + max_y) * half}};
   }
@@ -309,6 +327,7 @@ namespace chacha
     {
       throw std::invalid_argument("Factor must be positive");
     }
+
     const rectangle_t frame = getFrameRect();
     for (size_t i = 0; i < size_; ++i)
     {
