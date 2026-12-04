@@ -5,6 +5,9 @@
 
 namespace chacha
 {
+  const double half = 0.5;
+  const size_t initial_capacity = 2;
+
   CompositeShape::CompositeShape():
     shapes_(nullptr),
     size_(0),
@@ -94,13 +97,14 @@ namespace chacha
     }
     if (size_ == capacity_)
     {
-      resize(capacity_ == 0 ? 2 : capacity_ * 2);
+      resize(capacity_ == 0 ? initial_capacity : capacity_ * initial_capacity);
     }
     for (size_t i = size_; i > 0; --i)
     {
       shapes_[i] = shapes_[i - 1];
     }
     shapes_[0] = shape->clone();
+    delete shape;
     ++size_;
   }
 
@@ -112,9 +116,10 @@ namespace chacha
     }
     if (size_ == capacity_)
     {
-      resize(capacity_ == 0 ? 2 : capacity_ * 2);
+      resize(capacity_ == 0 ? initial_capacity : capacity_ * initial_capacity);
     }
     shapes_[size_++] = shape->clone();
+    delete shape;
   }
 
   void CompositeShape::add(Shape* shape, size_t index)
@@ -129,13 +134,14 @@ namespace chacha
     }
     if (size_ == capacity_)
     {
-      resize(capacity_ == 0 ? 2 : capacity_ * 2);
+      resize(capacity_ == 0 ? initial_capacity : capacity_ * initial_capacity);
     }
     for (size_t i = size_; i > index; --i)
     {
       shapes_[i] = shapes_[i - 1];
     }
     shapes_[index] = shape->clone();
+    delete shape;
     ++size_;
   }
 
@@ -265,21 +271,22 @@ namespace chacha
     {
       return {0.0, 0.0, {0.0, 0.0}};
     }
-    rectangle_t first_rect = shapes_[0]->getFrameRect();
-    double min_x = first_rect.pos.x - first_rect.width / 2.0;
-    double max_x = first_rect.pos.x + first_rect.width / 2.0;
-    double min_y = first_rect.pos.y - first_rect.height / 2.0;
-    double max_y = first_rect.pos.y + first_rect.height / 2.0;
+
+    const rectangle_t first_rect = shapes_[0]->getFrameRect();
+    double min_x = first_rect.pos.x - first_rect.width * half;
+    double max_x = first_rect.pos.x + first_rect.width * half;
+    double min_y = first_rect.pos.y - first_rect.height * half;
+    double max_y = first_rect.pos.y + first_rect.height * half;
 
     for (size_t i = 1; i < size_; ++i)
     {
-      rectangle_t curr = shapes_[i]->getFrameRect();
-      min_x = std::min(min_x, curr.pos.x - curr.width / 2.0);
-      max_x = std::max(max_x, curr.pos.x + curr.width / 2.0);
-      min_y = std::min(min_y, curr.pos.y - curr.height / 2.0);
-      max_y = std::max(max_y, curr.pos.y + curr.height / 2.0);
+      const rectangle_t curr = shapes_[i]->getFrameRect();
+      min_x = std::min(min_x, curr.pos.x - curr.width * half);
+      max_x = std::max(max_x, curr.pos.x + curr.width * half);
+      min_y = std::min(min_y, curr.pos.y - curr.height * half);
+      max_y = std::max(max_y, curr.pos.y + curr.height * half);
     }
-    return {max_x - min_x, max_y - min_y, {(min_x + max_x) / 2.0, (min_y + max_y) / 2.0}};
+    return {max_x - min_x, max_y - min_y, {(min_x + max_x) * half, (min_y + max_y) * half}};
   }
 
   void CompositeShape::move(double dx, double dy)
@@ -292,7 +299,7 @@ namespace chacha
 
   void CompositeShape::move(const point_t& new_pos)
   {
-    rectangle_t frame = getFrameRect();
+    const rectangle_t frame = getFrameRect();
     move(new_pos.x - frame.pos.x, new_pos.y - frame.pos.y);
   }
 
@@ -302,12 +309,12 @@ namespace chacha
     {
       throw std::invalid_argument("Factor must be positive");
     }
-    rectangle_t frame = getFrameRect();
+    const rectangle_t frame = getFrameRect();
     for (size_t i = 0; i < size_; ++i)
     {
-      point_t shape_center = shapes_[i]->getFrameRect().pos;
-      double dx = shape_center.x - frame.pos.x;
-      double dy = shape_center.y - frame.pos.y;
+      const point_t shape_center = shapes_[i]->getFrameRect().pos;
+      const double dx = shape_center.x - frame.pos.x;
+      const double dy = shape_center.y - frame.pos.y;
       shapes_[i]->move(-dx, -dy);
       shapes_[i]->scale(factor);
       shapes_[i]->move(dx * factor, dy * factor);

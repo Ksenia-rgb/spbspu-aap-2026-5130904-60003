@@ -10,11 +10,17 @@ int main()
 {
   using namespace chacha;
 
+  const double sq_side = 5.0;
+  const point_t sq_pos = {0.0, 0.0};
+  const double dm_h_diag = 4.0;
+  const double dm_v_diag = 6.0;
+  const point_t dm_pos = {10.0, 10.0};
+
   try
   {
     CompositeShape composite;
-    composite.append(new Square(5.0, {0.0, 0.0}));
-    composite.append(new Diamond(4.0, 6.0, {10.0, 10.0}));
+    composite.append(new Square(sq_side, sq_pos));
+    composite.append(new Diamond(dm_h_diag, dm_v_diag, dm_pos));
 
     double x = 0.0;
     double y = 0.0;
