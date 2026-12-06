@@ -10,13 +10,13 @@
 
 namespace ognovenko
 {
-  using shape_ptr_t = std::unique_ptr<Shape>;
+  using shape_ptr_t = std::unique_ptr< Shape >;
 
   static rectangle_t getOverallFrameRect(const shape_ptr_t shapes[], int count);
   static void printFrameRect(const rectangle_t& frame);
   static void printFigures(const shape_ptr_t shapes[], const char* const names[], int count);
-  static void scaleAllFigures(const shape_ptr_t shapes[], point_t centers[], int count,
-                              const point_t& pivot, double factor);
+  static void scaleAllFigures(
+      const shape_ptr_t shapes[], point_t centers[], int count, const point_t& pivot, double factor);
 }
 
 ognovenko::rectangle_t ognovenko::getOverallFrameRect(const ognovenko::shape_ptr_t shapes[], int count)
@@ -41,10 +41,8 @@ ognovenko::rectangle_t ognovenko::getOverallFrameRect(const ognovenko::shape_ptr
     const double current_right = frame.pos.x + (frame.width * half);
     const double current_bottom = frame.pos.y - (frame.height * half);
     const double current_top = frame.pos.y + (frame.height * half);
-    const bool invalid_horizontal_bounds = !std::isfinite(current_left)
-        || !std::isfinite(current_right);
-    const bool invalid_vertical_bounds = !std::isfinite(current_bottom)
-        || !std::isfinite(current_top);
+    const bool invalid_horizontal_bounds = !std::isfinite(current_left) || !std::isfinite(current_right);
+    const bool invalid_vertical_bounds = !std::isfinite(current_bottom) || !std::isfinite(current_top);
     if (invalid_horizontal_bounds || invalid_vertical_bounds)
     {
       throw std::invalid_argument("Frame rectangle is out of range");
@@ -117,9 +115,8 @@ void ognovenko::printFigures(const ognovenko::shape_ptr_t shapes[], const char* 
   ognovenko::printFrameRect(overall_frame);
 }
 
-void ognovenko::scaleAllFigures(const ognovenko::shape_ptr_t shapes[],
-                                ognovenko::point_t centers[], int count,
-                                const ognovenko::point_t& pivot, double factor)
+void ognovenko::scaleAllFigures(const ognovenko::shape_ptr_t shapes[], ognovenko::point_t centers[], int count,
+    const ognovenko::point_t& pivot, double factor)
 {
   for (int i = 0; i < count; ++i)
   {
@@ -169,16 +166,14 @@ int main()
 
   try
   {
-    const ognovenko::shape_ptr_t shapes[] = {
-      std::make_unique<ognovenko::Rectangle>(
-          rectangle_center, rectangle_width, rectangle_height),
-      std::make_unique<ognovenko::Xquare>(xquare_center, xquare_diagonal),
-      std::make_unique<ognovenko::Rubber>(rubber_outer_center, rubber_outer_radius,
-          rubber_inner_center, rubber_inner_radius)
-    };
+    const ognovenko::shape_ptr_t shapes[]
+        = {std::make_unique< ognovenko::Rectangle >(rectangle_center, rectangle_width, rectangle_height),
+            std::make_unique< ognovenko::Xquare >(xquare_center, xquare_diagonal),
+            std::make_unique< ognovenko::Rubber >(
+                rubber_outer_center, rubber_outer_radius, rubber_inner_center, rubber_inner_radius)};
     const char* const names[] = {"Rectangle", "Xquare", "Rubber"};
     ognovenko::point_t centers[] = {rectangle_center, xquare_center, rubber_inner_center};
-    const int count = static_cast<int>(sizeof(shapes) / sizeof(shapes[0]));
+    const int count = static_cast< int >(sizeof(shapes) / sizeof(shapes[0]));
 
     std::cout << std::fixed << std::setprecision(decimal_places);
     std::cout << "Before scaling:\n";
@@ -186,11 +181,8 @@ int main()
 
     ognovenko::point_t pivot = {};
     double factor = 0.0;
-    if (!(std::cin >> pivot.x >> pivot.y >> factor)
-        || !std::isfinite(pivot.x)
-        || !std::isfinite(pivot.y)
-        || !std::isfinite(factor)
-        || factor <= 0.0)
+    if (!(std::cin >> pivot.x >> pivot.y >> factor) || !std::isfinite(pivot.x) || !std::isfinite(pivot.y)
+        || !std::isfinite(factor) || factor <= 0.0)
     {
       std::cerr << "Invalid input: expected a point and a positive scale factor\n";
       return invalid_input_exit_code;

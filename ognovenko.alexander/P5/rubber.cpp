@@ -22,8 +22,8 @@ namespace
   }
 }
 
-ognovenko::Rubber::Rubber(const ognovenko::point_t& outer_pos, double outer_radius,
-                          const ognovenko::point_t& inner_pos, double inner_radius):
+ognovenko::Rubber::Rubber(
+    const ognovenko::point_t& outer_pos, double outer_radius, const ognovenko::point_t& inner_pos, double inner_radius):
   outer_pos_(outer_pos),
   outer_radius_(outer_radius),
   inner_pos_(inner_pos),
