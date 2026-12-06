@@ -13,7 +13,7 @@ namespace
     }
   }
 
-  void validatePositiveFinite(double value, const char* message)
+  void validatePositiveFinite(double value, const char* const message)
   {
     if (!std::isfinite(value) || value <= 0.0)
     {
@@ -59,5 +59,11 @@ void ognovenko::Xquare::scale(double factor)
   validatePositiveFinite(factor, "Scale factor must be positive and finite");
   const double new_diagonal = diagonal_ * factor;
   validatePositiveFinite(new_diagonal, "Scaled Xquare diagonal is out of range");
+  constexpr double area_divisor = 2.0;
+  const double new_area = (new_diagonal * new_diagonal) / area_divisor;
+  if (!std::isfinite(new_area))
+  {
+    throw std::invalid_argument("Scaled Xquare area is out of range");
+  }
   diagonal_ = new_diagonal;
 }

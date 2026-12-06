@@ -1,5 +1,5 @@
-#ifndef OGNOVENKO_SHAPE_HPP
-#define OGNOVENKO_SHAPE_HPP
+#ifndef SHAPE_HPP
+#define SHAPE_HPP
 
 #include "base-types.hpp"
 

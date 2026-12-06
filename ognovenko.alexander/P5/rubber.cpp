@@ -13,7 +13,7 @@ namespace
     }
   }
 
-  void validatePositiveFinite(double value, const char* message)
+  void validatePositiveFinite(double value, const char* const message)
   {
     if (!std::isfinite(value) || value <= 0.0)
     {
@@ -22,7 +22,8 @@ namespace
   }
 }
 
-ognovenko::Rubber::Rubber(const ognovenko::point_t& outer_pos, double outer_radius,
+ognovenko::Rubber::Rubber(
+    const ognovenko::point_t& outer_pos, double outer_radius,
     const ognovenko::point_t& inner_pos, double inner_radius):
   outer_pos_(outer_pos),
   outer_radius_(outer_radius),
@@ -33,10 +34,10 @@ ognovenko::Rubber::Rubber(const ognovenko::point_t& outer_pos, double outer_radi
   validateFinitePosition(inner_pos_);
   validatePositiveFinite(outer_radius_, "Rubber outer radius must be positive and finite");
   validatePositiveFinite(inner_radius_, "Rubber inner radius must be positive and finite");
-  const double distance = std::hypot(outer_pos_.x - inner_pos_.x,
-      outer_pos_.y - inner_pos_.y);
-  if (!std::isfinite(distance) || distance == 0.0 ||
-      (distance + inner_radius_) >= outer_radius_)
+  const double distance = std::hypot(outer_pos_.x - inner_pos_.x, outer_pos_.y - inner_pos_.y);
+  if (!std::isfinite(distance)
+      || distance == 0.0
+      || (distance + inner_radius_) >= outer_radius_)
   {
     throw std::invalid_argument("Rubber inner circle must be inside and not concentric");
   }
@@ -83,15 +84,24 @@ void ognovenko::Rubber::move(double dx, double dy)
 void ognovenko::Rubber::scale(double factor)
 {
   validatePositiveFinite(factor, "Scale factor must be positive and finite");
-  const ognovenko::point_t new_outer_pos = {
-    inner_pos_.x + ((outer_pos_.x - inner_pos_.x) * factor),
-    inner_pos_.y + ((outer_pos_.y - inner_pos_.y) * factor)
-  };
+  const double offset_x = (outer_pos_.x - inner_pos_.x) * factor;
+  const double offset_y = (outer_pos_.y - inner_pos_.y) * factor;
+  const ognovenko::point_t new_outer_pos = {inner_pos_.x + offset_x, inner_pos_.y + offset_y};
   const double new_outer_radius = outer_radius_ * factor;
   const double new_inner_radius = inner_radius_ * factor;
+  constexpr double pi = 3.14159265358979323846;
+  constexpr double diameter_multiplier = 2.0;
+  const double new_diameter = diameter_multiplier * new_outer_radius;
+  const double new_area = pi * ((new_outer_radius * new_outer_radius)
+      - (new_inner_radius * new_inner_radius));
   validateFinitePosition(new_outer_pos);
   validatePositiveFinite(new_outer_radius, "Scaled Rubber outer radius is out of range");
   validatePositiveFinite(new_inner_radius, "Scaled Rubber inner radius is out of range");
+  validatePositiveFinite(new_diameter, "Scaled Rubber diameter is out of range");
+  if (!std::isfinite(new_area))
+  {
+    throw std::invalid_argument("Scaled Rubber area is out of range");
+  }
   outer_pos_ = new_outer_pos;
   outer_radius_ = new_outer_radius;
   inner_radius_ = new_inner_radius;

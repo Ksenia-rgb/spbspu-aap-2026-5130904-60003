@@ -1,5 +1,5 @@
-#ifndef OGNOVENKO_BASE_TYPES_HPP
-#define OGNOVENKO_BASE_TYPES_HPP
+#ifndef BASE_TYPES_HPP
+#define BASE_TYPES_HPP
 
 namespace ognovenko
 {

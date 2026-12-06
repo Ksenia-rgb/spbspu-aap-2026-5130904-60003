@@ -1,5 +1,5 @@
-#ifndef OGNOVENKO_XQUARE_HPP
-#define OGNOVENKO_XQUARE_HPP
+#ifndef XQUARE_HPP
+#define XQUARE_HPP
 
 #include "shape.hpp"
 

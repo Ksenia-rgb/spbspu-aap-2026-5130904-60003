@@ -13,7 +13,7 @@ namespace
     }
   }
 
-  void validatePositiveFinite(double value, const char* message)
+  void validatePositiveFinite(double value, const char* const message)
   {
     if (!std::isfinite(value) || value <= 0.0)
     {
@@ -62,6 +62,11 @@ void ognovenko::Rectangle::scale(double factor)
   const double new_height = height_ * factor;
   validatePositiveFinite(new_width, "Scaled rectangle width is out of range");
   validatePositiveFinite(new_height, "Scaled rectangle height is out of range");
+  const double new_area = new_width * new_height;
+  if (!std::isfinite(new_area))
+  {
+    throw std::invalid_argument("Scaled rectangle area is out of range");
+  }
   width_ = new_width;
   height_ = new_height;
 }
