@@ -1,7 +1,7 @@
 #ifndef RECTANGLE_HPP
 #define RECTANGLE_HPP
 
-#include "shape.hpp"
+#include <shape.hpp>
 
 namespace manhica
 {
@@ -17,6 +17,8 @@ namespace manhica
     void move(double dx, double dy) override;
 
     void scale(double factor) override;
+
+  Shape *clone() const override;
 
   private:
     double width_;

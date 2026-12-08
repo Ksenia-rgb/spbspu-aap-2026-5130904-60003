@@ -1,4 +1,4 @@
-#include "triangle.hpp"
+#include <triangle.hpp>
 
 #include <algorithm>
 #include <cmath>
@@ -80,5 +80,10 @@ namespace manhica
 
     third_.x = center.x + (third_.x - center.x) * factor;
     third_.y = center.y + (third_.y - center.y) * factor;
+  }
+
+  Shape *Triangle::clone() const
+  {
+    return new Triangle(*this);
   }
 }
