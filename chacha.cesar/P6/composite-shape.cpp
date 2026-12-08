@@ -94,10 +94,10 @@ void CompositeShape::preappend(Shape* shape)
   {
     resize(capacity_ == 0 ? initial_capacity : capacity_ * initial_capacity);
   }
-  
+
   Shape* copy = shape->clone();
   delete shape;
-  
+
   for (size_t i = size_; i > 0; --i)
   {
     shapes_[i] = shapes_[i - 1];
@@ -113,10 +113,10 @@ void CompositeShape::append(Shape* shape)
   {
     resize(capacity_ == 0 ? initial_capacity : capacity_ * initial_capacity);
   }
-  
+
   Shape* copy = shape->clone();
   delete shape;
-  
+
   shapes_[size_++] = copy;
 }
 
@@ -128,10 +128,10 @@ void CompositeShape::add(Shape* shape, size_t index)
   {
     resize(capacity_ == 0 ? initial_capacity : capacity_ * initial_capacity);
   }
-  
+
   Shape* copy = shape->clone();
   delete shape;
-  
+
   for (size_t i = size_; i > index; --i)
   {
     shapes_[i] = shapes_[i - 1];
@@ -233,7 +233,7 @@ double CompositeShape::getArea() const
 rectangle_t CompositeShape::getFrameRect() const
 {
   if (empty()) return {0.0, 0.0, {0.0, 0.0}};
-  
+
   const rectangle_t first_rect = shapes_[0]->getFrameRect();
   double min_x = first_rect.pos.x - first_rect.width * half;
   double max_x = first_rect.pos.x + first_rect.width * half;
@@ -243,7 +243,7 @@ rectangle_t CompositeShape::getFrameRect() const
   for (size_t i = 1; i < size_; ++i)
   {
     const rectangle_t curr = shapes_[i]->getFrameRect();
-    
+
     if (curr.pos.x - curr.width * half < min_x)
     {
       min_x = curr.pos.x - curr.width * half;
@@ -281,7 +281,7 @@ void CompositeShape::move(const point_t& new_pos)
 void CompositeShape::scale(double factor)
 {
   if (factor <= 0) throw std::invalid_argument("Factor must be positive");
-  
+
   const rectangle_t frame = getFrameRect();
   for (size_t i = 0; i < size_; ++i)
   {
