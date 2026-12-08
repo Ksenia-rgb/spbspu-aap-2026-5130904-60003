@@ -1,6 +1,6 @@
-#include "ellipse.hpp"
-#include "rectangle.hpp"
-#include "triangle.hpp"
+#include <ellipse.hpp>
+#include <rectangle.hpp>
+#include <triangle.hpp>
 
 #include <array>
 #include <cmath>

@@ -1,4 +1,4 @@
-#include "rectangle.hpp"
+#include <rectangle.hpp>
 
 #include <stdexcept>
 
@@ -45,5 +45,10 @@ namespace manhica
 
     width_ *= factor;
     height_ *= factor;
+  }
+
+  Shape *Rectangle::clone() const
+  {
+    return new Rectangle(*this);
   }
 }

@@ -1,4 +1,4 @@
-#include "ellipse.hpp"
+#include <ellipse.hpp>
 
 #include <stdexcept>
 
@@ -51,5 +51,10 @@ namespace manhica
 
     radius_x_ *= factor;
     radius_y_ *= factor;
+  }
+
+  Shape *Ellipse::clone() const
+  {
+    return new Ellipse(*this);
   }
 }

@@ -1,7 +1,7 @@
 #ifndef SHAPE_HPP
 #define SHAPE_HPP
 
-#include "base-types.hpp"
+#include <base-types.hpp>
 
 namespace manhica
 {
@@ -17,6 +17,9 @@ namespace manhica
     virtual void move(double dx, double dy) = 0;
 
     virtual void scale(double factor) = 0;
+
+    // Creates an independent copy of the concrete figure.
+    virtual Shape *clone() const = 0;
   };
 }
 
