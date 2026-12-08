@@ -1,67 +1,85 @@
 #include <iostream>
+#include <limits>
+
 namespace {
-  const int min_dlina = 3;
-  const int oshibka_1 = 1;
-  const int oshibka_2 = 2;
+  const int min_length = 3;
+  const int input_error = 1;
+  const int sequence_error = 2;
+  const long long max_ll = std::numeric_limits<long long>::max();
+  const long long min_ll = std::numeric_limits<long long>::min();
 }
-int main()
-{
+
+int main() {
   long long number = 0;
-  long long pred1 = 0;
-  long long pred2 = 0;
-  long long maxnum = 0;
-  long long chet12 = 0;
-  long long obsh_dlina = 0;
-  long long chet15 = 0;
+  long long prev = 0;
+  long long prev_prev = 0;
+  long long max_number = 0;
+  long long after_max_count = 0;
+  long long length = 0;
+  long long sum_prev_count = 0;
 
   while (std::cin >> number) {
     if (number == 0) {
       break;
     }
-    obsh_dlina++;
-    if (obsh_dlina == 1) {
-      maxnum = number;
-      chet12 = 0;
+
+    if (length == max_ll) {
+      std::cerr << "Error: overflow\n";
+      return input_error;
+    }
+    length++;
+
+    if (length == 1) {
+      max_number = number;
+      after_max_count = 0;
     } else {
-      if (number > maxnum) {
-        maxnum = number;
-        chet12 = 0;
+      if (number > max_number) {
+        max_number = number;
+        after_max_count = 0;
       } else {
-        chet12++;
+        after_max_count++;
       }
     }
-    if (obsh_dlina >= min_dlina) {
-      if ((pred1 + pred2) == number) {
-        chet15++;
+
+    if (length >= min_length) {
+      if ((prev_prev > 0 && prev > max_ll-prev_prev) || (prev_prev < 0 && prev < min_ll-prev_prev)) {
+        std::cerr << "Error: overflow\n";
+        return input_error;
+      }
+
+      if ((prev + prev_prev) == number) {
+        sum_prev_count++;
       }
     }
-    pred2 = pred1;
-    pred1 = number;
+
+    prev_prev = prev;
+    prev = number;
   }
 
   if (!std::cin && !std::cin.eof()) {
-    std::cerr << "oshibka: vvoda\n";
-    return oshibka_1;
+    std::cerr << "Error: invalid input\n";
+    return input_error;
   }
 
-  bool oshibka = false;
-
-  if (obsh_dlina == 0) {
-    std::cerr << "oshibka: korotkaya posledovatelnost\n";
-    oshibka = true;
+  bool has_error = false;
+  if (length == 0) {
+    std::cerr << "Error: short sequence\n";
+    has_error = true;
   } else {
-    std::cout << chet12 << "\n";
+    std::cout << after_max_count << "\n";
   }
 
-  if (obsh_dlina < min_dlina) {
-    std::cerr << "oshibka: korotkaya posledovatelnost" << "\n";
-    oshibka = true;
+  if (length < min_length) {
+    std::cerr << "Error: short sequence\n";
+    has_error = true;
   } else {
-    std::cout << chet15 << "\n";
+    std::cout << sum_prev_count << "\n";
   }
-  if (oshibka) {
-    return oshibka_2;
+
+  if (has_error) {
+    return sequence_error;
   }
+
   return 0;
 }
 
