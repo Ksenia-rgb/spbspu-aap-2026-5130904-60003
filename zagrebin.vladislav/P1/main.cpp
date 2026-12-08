@@ -2,12 +2,12 @@
 #include <limits>
 
 namespace {
-  const int min_length = 3;
-  const int input_error = 1;
-  const int sequence_error = 2;
-  const long long max_ll = std::numeric_limits<long long>::max();
-  const long long min_ll = std::numeric_limits<long long>::min();
-}
+const int min_length = 3;
+const int input_error = 1;
+const int sequence_error = 2;
+const long long max_ll = std::numeric_limits<long long>::max();
+const long long min_ll = std::numeric_limits<long long>::min();
+} // namespace
 
 int main() {
   long long number = 0;
@@ -42,7 +42,8 @@ int main() {
     }
 
     if (length >= min_length) {
-      if ((prev_prev > 0 && prev > max_ll-prev_prev) || (prev_prev < 0 && prev < min_ll-prev_prev)) {
+      if ((prev_prev > 0 && prev > max_ll - prev_prev) ||
+          (prev_prev < 0 && prev < min_ll - prev_prev)) {
         std::cerr << "Error: overflow\n";
         return input_error;
       }
@@ -82,4 +83,3 @@ int main() {
 
   return 0;
 }
-
