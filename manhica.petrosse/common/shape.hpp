@@ -3,10 +3,8 @@
 
 #include <base-types.hpp>
 
-namespace manhica
-{
-  class Shape
-  {
+namespace manhica {
+  class Shape {
   public:
     virtual ~Shape() = default;
 
@@ -18,7 +16,6 @@ namespace manhica
 
     virtual void scale(double factor) = 0;
 
-    // Creates an independent copy of the concrete figure.
     virtual Shape *clone() const = 0;
   };
 }

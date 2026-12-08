@@ -3,10 +3,8 @@
 
 #include <shape.hpp>
 
-namespace manhica
-{
-  class Rectangle: public Shape
-  {
+namespace manhica {
+  class Rectangle: public Shape {
   public:
     Rectangle(double width, double height, const point_t &center);
 
@@ -18,7 +16,7 @@ namespace manhica
 
     void scale(double factor) override;
 
-  Shape *clone() const override;
+    Shape *clone() const override;
 
   private:
     double width_;

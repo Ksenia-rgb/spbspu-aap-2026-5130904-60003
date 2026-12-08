@@ -3,10 +3,8 @@
 
 #include <shape.hpp>
 
-namespace manhica
-{
-  class Ellipse: public Shape
-  {
+namespace manhica {
+  class Ellipse: public Shape {
   public:
     Ellipse(const point_t &center, double radius_x, double radius_y);
 
@@ -18,7 +16,7 @@ namespace manhica
 
     void scale(double factor) override;
 
-Shape *clone() const override;
+    Shape *clone() const override;
 
   private:
     point_t center_;
