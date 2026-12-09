@@ -14,13 +14,24 @@ namespace chacha
   {}
 
   CompositeShape::CompositeShape(const CompositeShape& other):
-    size_(other.size_),
+    shapes_(nullptr),
+    size_(0),
     capacity_(other.capacity_)
   {
     shapes_ = capacity_ > 0 ? new Shape*[capacity_] : nullptr;
-    for (size_t i = 0; i < size_; ++i)
+    try
     {
-      shapes_[i] = other.shapes_[i]->clone();
+      for (size_t i = 0; i < other.size_; ++i)
+      {
+        shapes_[i] = other.shapes_[i]->clone();
+        ++size_;
+      }
+    }
+    catch (...)
+    {
+      clear();
+      delete[] shapes_;
+      throw;
     }
   }
 
@@ -98,41 +109,12 @@ namespace chacha
 
   void CompositeShape::preappend(Shape* shape)
   {
-    if (!shape)
-    {
-      return;
-    }
-    if (size_ == capacity_)
-    {
-      resize(capacity_ == 0 ? initial_capacity : capacity_ * initial_capacity);
-    }
-
-    Shape* const copy = shape->clone();
-    delete shape;
-
-    for (size_t i = size_; i > 0; --i)
-    {
-      shapes_[i] = shapes_[i - 1];
-    }
-    shapes_[0] = copy;
-    ++size_;
+    add(shape, 0);
   }
 
   void CompositeShape::append(Shape* shape)
   {
-    if (!shape)
-    {
-      return;
-    }
-    if (size_ == capacity_)
-    {
-      resize(capacity_ == 0 ? initial_capacity : capacity_ * initial_capacity);
-    }
-
-    Shape* const copy = shape->clone();
-    delete shape;
-
-    shapes_[size_++] = copy;
+    add(shape, size_);
   }
 
   void CompositeShape::add(Shape* shape, size_t index)
@@ -141,16 +123,24 @@ namespace chacha
     {
       return;
     }
-    if (index > size_)
+    Shape* copy = nullptr;
+    try
     {
-      throw std::out_of_range("Index out of range");
+      if (index > size_)
+      {
+        throw std::out_of_range("Index out of range");
+      }
+      if (size_ == capacity_)
+      {
+        resize(capacity_ == 0 ? initial_capacity : capacity_ * initial_capacity);
+      }
+      copy = shape->clone();
     }
-    if (size_ == capacity_)
+    catch (...)
     {
-      resize(capacity_ == 0 ? initial_capacity : capacity_ * initial_capacity);
+      delete shape;
+      throw;
     }
-
-    Shape* const copy = shape->clone();
     delete shape;
 
     for (size_t i = size_; i > index; --i)
@@ -240,6 +230,7 @@ namespace chacha
   {
     return size_;
   }
+
   bool CompositeShape::empty() const
   {
     return size_ == 0;
