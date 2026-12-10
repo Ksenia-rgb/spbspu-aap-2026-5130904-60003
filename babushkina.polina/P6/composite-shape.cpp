@@ -92,7 +92,7 @@ namespace babushkina
   {
     clear();
   }
-  
+
   void CompositeShape::add(const Shape &shape, size_t index)
   {
     if (index > size_)
@@ -127,7 +127,7 @@ namespace babushkina
     shapes_ = new_shapes;
     ++size_;
   }
-  
+
   void CompositeShape::append(const Shape &shape)
   {
     add(shape, size_);
@@ -137,7 +137,6 @@ namespace babushkina
   {
     add(shape, 0);
   }
-
 
   Shape & CompositeShape::first()
   {
@@ -260,7 +259,6 @@ namespace babushkina
 
     remove(size_ - 1);
   }
-
 
   size_t CompositeShape::size() const
   {

@@ -3,7 +3,7 @@
 #define COMPOSITE_SHAPE_HPP
 
 #include <cstddef>
-#include "shape.hpp"
+#include "../common/shape.hpp"
 
 namespace babushkina
 {

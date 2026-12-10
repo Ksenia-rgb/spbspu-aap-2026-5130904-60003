@@ -17,7 +17,7 @@ namespace babushkina
   {
     return new Rectangle(*this);
   }
-  
+
   double Rectangle::getArea() const
   {
     return rect_.width * rect_.height;
