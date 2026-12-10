@@ -1,4 +1,7 @@
 #include "composite-methods.hpp"
+#include "../common/ellipse.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/polygon.hpp"
 #include <algorithm>
 #include <cstddef>
 #include <iostream>
@@ -6,6 +9,23 @@
 
 namespace ivanova
 {
+  void scaleAroundPoint(Shape* shape, point_t center, double factor)
+  {
+    if (shape == nullptr || factor <= 0.0)
+    {
+      throw std::invalid_argument("Invalid arguments for scaling");
+    }
+
+    const point_t old_pos = shape->getFrameRect().pos;
+    shape->move(center);
+    const point_t new_pos = shape->getFrameRect().pos;
+    shape->scale(factor);
+
+    const double dx = factor * (old_pos.x - new_pos.x);
+    const double dy = factor * (old_pos.y - new_pos.y);
+    shape->move(dx, dy);
+  }
+
   double getTotalArea(const CompositeShape& composite)
   {
     double sum = 0.0;
