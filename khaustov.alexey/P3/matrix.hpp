@@ -16,7 +16,7 @@ namespace khaustov {
 
   void assembleArrayOnTheStack(std::ifstream& input_file, int matrix[][MAX_SIZE], int& rows, int& cols);
   void freeMatrix(int** matrix, int rows);
-  int** createMatrix(const int rows, const int cols);
+  int** createMatrix(int rows, int cols);
   int** assembleArrayInTheFreeStore(std::ifstream& input_file, int& rows, int& cols);
 }
 

@@ -2,8 +2,8 @@
 #define SEQUENCE_HPP
 
 namespace khaustov {
-  int checkLocalMax(const int num1, const int num2, const int num3);
-  int checkDivision(const int num1, const int num2);
+  int checkLocalMax(int num1, int num2, int num3);
+  int checkDivision(int num1, int num2);
   int run();
 }
 
