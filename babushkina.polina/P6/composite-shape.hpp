@@ -1,4 +1,3 @@
-
 #ifndef COMPOSITE_SHAPE_HPP
 #define COMPOSITE_SHAPE_HPP
 
@@ -11,11 +10,11 @@ namespace babushkina
   {
   public:
     CompositeShape();
-    CompositeShape(const CompositeShape &other);
-    CompositeShape& operator=(const CompositeShape &other);
+    CompositeShape(const CompositeShape& other);
+    CompositeShape& operator=(const CompositeShape& other);
 
-    CompositeShape(CompositeShape &&other) noexcept;
-    CompositeShape& operator=(CompositeShape &&other) noexcept;
+    CompositeShape(CompositeShape&& other) noexcept;
+    CompositeShape& operator=(CompositeShape&& other) noexcept;
 
     ~CompositeShape();
 
@@ -48,5 +47,4 @@ namespace babushkina
     size_t size_;
   };
 }
-
 #endif

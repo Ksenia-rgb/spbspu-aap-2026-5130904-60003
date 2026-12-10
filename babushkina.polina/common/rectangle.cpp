@@ -28,7 +28,7 @@ namespace babushkina
     return rect_;
   }
 
-  void Rectangle::move(const point_t &new_pos)
+  void Rectangle::move(const point_t& new_pos)
   {
     rect_.pos = new_pos;
   }

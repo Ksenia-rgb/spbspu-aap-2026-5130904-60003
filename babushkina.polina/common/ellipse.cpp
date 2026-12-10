@@ -32,7 +32,7 @@ namespace babushkina
     return {2 * r1_, 2 * r2_, center_};
   }
 
-  void Ellipse::move(const point_t &new_pos)
+  void Ellipse::move(const point_t& new_pos)
   {
     center_ = new_pos;
   }

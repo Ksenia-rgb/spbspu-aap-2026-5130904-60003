@@ -15,7 +15,7 @@ namespace babushkina
   {
     if (other.size_ != 0)
     {
-      shapes_ = new Shape* [other.size_]{};
+      shapes_ = new Shape*[other.size_]();
     }
 
     try
@@ -32,7 +32,7 @@ namespace babushkina
     }
   }
 
-  CompositeShape & CompositeShape::operator=(const CompositeShape& other)
+  CompositeShape& CompositeShape::operator=(const CompositeShape& other)
   {
     if (this == &other)
     {
@@ -58,7 +58,7 @@ namespace babushkina
     other.size_ = 0;
   }
 
-  CompositeShape & CompositeShape::operator=(CompositeShape&& other) noexcept
+  CompositeShape& CompositeShape::operator=(CompositeShape&& other) noexcept
   {
     if (this == &other)
     {
@@ -93,14 +93,14 @@ namespace babushkina
     clear();
   }
 
-  void CompositeShape::add(const Shape &shape, size_t index)
+  void CompositeShape::add(const Shape& shape, size_t index)
   {
     if (index > size_)
     {
       throw std::out_of_range("Error: index is out of range");
     }
 
-    Shape** const new_shapes = new Shape* [size_ + 1]{};
+    Shape** const new_shapes = new Shape*[size_ + 1]();
 
     try
     {
@@ -128,12 +128,12 @@ namespace babushkina
     ++size_;
   }
 
-  void CompositeShape::append(const Shape &shape)
+  void CompositeShape::append(const Shape& shape)
   {
     add(shape, size_);
   }
 
-  void CompositeShape::preappend(const Shape &shape)
+  void CompositeShape::preappend(const Shape& shape)
   {
     add(shape, 0);
   }
@@ -221,7 +221,7 @@ namespace babushkina
       return;
     }
 
-    Shape** const new_shapes = new Shape* [size_ - 1]{};
+    Shape** const new_shapes = new Shape*[size_ - 1]();
 
     for (size_t i = 0; i < index; ++i)
     {
