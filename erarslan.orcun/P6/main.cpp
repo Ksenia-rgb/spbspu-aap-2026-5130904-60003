@@ -1,11 +1,11 @@
-#include <bubble.hpp>
 #include <cstddef>
 #include <iostream>
-#include <rectangle.hpp>
-#include <shape-utils.hpp>
 #include <stdexcept>
 #include <utility>
-#include <xquare.hpp>
+#include "../common/bubble.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/shape-utils.hpp"
+#include "../common/xquare.hpp"
 #include "composite-shape.hpp"
 
 namespace erarslan {

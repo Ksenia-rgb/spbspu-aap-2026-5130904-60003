@@ -1,11 +1,11 @@
-#include <bubble.hpp>
 #include <cstddef>
 #include <iostream>
-#include <rectangle.hpp>
-#include <shape-utils.hpp>
-#include <shape.hpp>
 #include <stdexcept>
-#include <xquare.hpp>
+#include "../common/bubble.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/shape-utils.hpp"
+#include "../common/shape.hpp"
+#include "../common/xquare.hpp"
 
 namespace erarslan {
   const std::size_t SHAPES_COUNT = 3;
