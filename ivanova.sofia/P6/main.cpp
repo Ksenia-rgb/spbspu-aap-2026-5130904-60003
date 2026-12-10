@@ -33,12 +33,12 @@ int main()
   using namespace ivanova;
 
   CompositeShape composite;
-  const point_t pts[] = { {poly_x1, poly_y1}, {poly_x2, poly_y2}, {poly_x3, poly_y3} };
+  const point_t pts[] = {{poly_x1, poly_y1}, {poly_x2, poly_y2}, {poly_x3, poly_y3}};
 
   try
   {
-    Rectangle rect(rect_width, rect_height, { rect_x, rect_y });
-    Ellipse ellipse(ellipse_r1, ellipse_r2, { ellipse_x, ellipse_y });
+    Rectangle rect(rect_width, rect_height, {rect_x, rect_y});
+    Ellipse ellipse(ellipse_r1, ellipse_r2, {ellipse_x, ellipse_y});
     Polygon poly(pts, 3);
 
     composite.append(rect);
@@ -67,7 +67,7 @@ int main()
 
   try
   {
-    scaleCompositeAroundPoint(composite, { point_x, point_y }, factor);
+    scaleCompositeAroundPoint(composite, {point_x, point_y}, factor);
   }
   catch (const std::exception& e)
   {
