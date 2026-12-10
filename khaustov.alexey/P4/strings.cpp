@@ -9,7 +9,11 @@ void khaustov::uppToLow(const char* input, char* result, size_t length)
   result[length] = '\0';
 }
 
-void khaustov::uniteStrings(const char* input, size_t length_input, const char* second, size_t length_second, char* result)
+void khaustov::uniteStrings(const char* input,
+  size_t length_input,
+  const char* second,
+  size_t length_second,
+  char* result)
 {
   size_t min_length = 0;
   if (length_input < length_second) {
