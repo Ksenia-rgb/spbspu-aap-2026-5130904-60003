@@ -9,13 +9,13 @@ namespace babushkina
     size_(0)
   {}
 
-  CompositeShape::CompositeShape(const CompositeShape &other):
+  CompositeShape::CompositeShape(const CompositeShape& other):
     shapes_(nullptr),
     size_(other.size_)
   {
     if (other.size_ != 0)
     {
-      shapes_ = new Shape *[other.size_]{};
+      shapes_ = new Shape* [other.size_]{};
     }
 
     try
@@ -32,7 +32,7 @@ namespace babushkina
     }
   }
 
-  CompositeShape & CompositeShape::operator=(const CompositeShape &other)
+  CompositeShape & CompositeShape::operator=(const CompositeShape& other)
   {
     if (this == &other)
     {
@@ -50,7 +50,7 @@ namespace babushkina
 
     return *this;
   }
-  CompositeShape::CompositeShape(CompositeShape &&other) noexcept:
+  CompositeShape::CompositeShape(CompositeShape&& other) noexcept:
     shapes_(other.shapes_),
     size_(other.size_)
   {
@@ -58,7 +58,7 @@ namespace babushkina
     other.size_ = 0;
   }
 
-  CompositeShape & CompositeShape::operator=(CompositeShape &&other) noexcept
+  CompositeShape & CompositeShape::operator=(CompositeShape&& other) noexcept
   {
     if (this == &other)
     {
@@ -100,7 +100,7 @@ namespace babushkina
       throw std::out_of_range("Error: index is out of range");
     }
 
-    Shape ** new_shapes = new Shape *[size_ + 1]{};
+    const Shape** new_shapes = new Shape* [size_ + 1]{};
 
     try
     {
@@ -119,7 +119,7 @@ namespace babushkina
 
     for (size_t i = index; i < size_; ++i)
     {
-      new_shapes[i+1] = shapes_[i];
+      new_shapes[i + 1] = shapes_[i];
     }
 
     delete[] shapes_;
@@ -138,7 +138,7 @@ namespace babushkina
     add(shape, 0);
   }
 
-  Shape & CompositeShape::first()
+  Shape& CompositeShape::first()
   {
     if (empty())
     {
@@ -148,7 +148,7 @@ namespace babushkina
     return *shapes_[0];
   }
 
-  const Shape & CompositeShape::first() const
+  const Shape& CompositeShape::first() const
   {
     if (empty())
     {
@@ -158,7 +158,7 @@ namespace babushkina
     return *shapes_[0];
   }
 
-  Shape & CompositeShape::last()
+  Shape& CompositeShape::last()
   {
     if (empty())
     {
@@ -168,7 +168,7 @@ namespace babushkina
     return *shapes_[size_ - 1];
   }
 
-  const Shape & CompositeShape::last() const
+  const Shape& CompositeShape::last() const
   {
     if (empty())
     {
@@ -178,7 +178,7 @@ namespace babushkina
     return *shapes_[size_ - 1];
   }
 
-  Shape & CompositeShape::at(size_t index)
+  Shape& CompositeShape::at(size_t index)
   {
     if (index >= size_)
     {
@@ -188,7 +188,7 @@ namespace babushkina
     return *shapes_[index];
   }
 
-  const Shape & CompositeShape::at(size_t index) const
+  const Shape& CompositeShape::at(size_t index) const
   {
     if (index >= size_)
     {
@@ -198,12 +198,12 @@ namespace babushkina
     return *shapes_[index];
   }
 
-  Shape & CompositeShape::get(size_t index)
+  Shape& CompositeShape::get(size_t index)
   {
     return at(index);
   }
 
-  const Shape & CompositeShape::get(size_t index) const
+  const Shape& CompositeShape::get(size_t index) const
   {
     return at(index);
   }
@@ -221,7 +221,7 @@ namespace babushkina
       return;
     }
 
-    Shape ** new_shapes = new Shape *[size_ - 1]{};
+    const Shape** new_shapes = new Shape* [size_ - 1]{};
 
     for (size_t i = 0; i < index; ++i)
     {
