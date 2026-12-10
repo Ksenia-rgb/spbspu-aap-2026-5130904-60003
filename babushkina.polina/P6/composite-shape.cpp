@@ -100,7 +100,7 @@ namespace babushkina
       throw std::out_of_range("Error: index is out of range");
     }
 
-    const Shape** new_shapes = new Shape* [size_ + 1]{};
+    Shape** const new_shapes = new Shape* [size_ + 1]{};
 
     try
     {
@@ -221,7 +221,7 @@ namespace babushkina
       return;
     }
 
-    const Shape** new_shapes = new Shape* [size_ - 1]{};
+    Shape** const new_shapes = new Shape* [size_ - 1]{};
 
     for (size_t i = 0; i < index; ++i)
     {

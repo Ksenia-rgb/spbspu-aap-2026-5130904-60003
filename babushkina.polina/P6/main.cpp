@@ -65,8 +65,7 @@ namespace babushkina
       }
     }
 
-    return {max_x - min_x, max_y - min_y,
-      {(min_x + max_x) * HALF, (min_y + max_y) * HALF}};
+    return {max_x - min_x, max_y - min_y, {(min_x + max_x) * HALF, (min_y + max_y) * HALF}};
   }
 
   void printShapes(const CompositeShape &shapes)
