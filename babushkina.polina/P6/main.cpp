@@ -1,4 +1,5 @@
 
+#include "composite-shape.hpp"
 #include "../common/rectangle.hpp"
 #include "../common/diamond.hpp"
 #include "../common/ellipse.hpp"
