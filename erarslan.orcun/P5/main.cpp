@@ -1,11 +1,11 @@
 #include <cstddef>
 #include <iostream>
 #include <stdexcept>
-#include "base-types.hpp"
-#include "bubble.hpp"
-#include "rectangle.hpp"
-#include "shape.hpp"
-#include "xquare.hpp"
+#include "../common/bubble.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/shape-utils.hpp"
+#include "../common/shape.hpp"
+#include "../common/xquare.hpp"
 
 namespace erarslan {
   const std::size_t SHAPES_COUNT = 3;
@@ -20,53 +20,18 @@ namespace erarslan {
   const double BUBBLE_ANCHOR_X = -2.0;
   const double BUBBLE_ANCHOR_Y = 4.5;
 
-  void printFrame(const rectangle_t& frame)
-  {
-    std::cout << "width " << frame.width << ", height " << frame.height;
-    std::cout << ", center (" << frame.pos.x << ", " << frame.pos.y << ")\n";
-  }
-
   void printShapes(const Shape* const* shapes, std::size_t count)
   {
     double total_area = 0.0;
-    const rectangle_t first_frame = shapes[0]->getFrameRect();
-    double left = first_frame.pos.x - first_frame.width / 2;
-    double right = first_frame.pos.x + first_frame.width / 2;
-    double bottom = first_frame.pos.y - first_frame.height / 2;
-    double top = first_frame.pos.y + first_frame.height / 2;
-
+    rectangle_t total_frame = shapes[0]->getFrameRect();
     for (std::size_t i = 0; i < count; ++i) {
-      const double area = shapes[i]->getArea();
-      const rectangle_t frame = shapes[i]->getFrameRect();
-      total_area += area;
-      std::cout << "Shape " << i + 1 << ": area " << area << "; frame: ";
-      printFrame(frame);
-
-      const double frame_left = frame.pos.x - frame.width / 2;
-      const double frame_right = frame.pos.x + frame.width / 2;
-      const double frame_bottom = frame.pos.y - frame.height / 2;
-      const double frame_top = frame.pos.y + frame.height / 2;
-      left = frame_left < left ? frame_left : left;
-      right = frame_right > right ? frame_right : right;
-      bottom = frame_bottom < bottom ? frame_bottom : bottom;
-      top = frame_top > top ? frame_top : top;
+      printShapeInfo(std::cout, i + 1, *shapes[i]);
+      total_area += shapes[i]->getArea();
+      total_frame = mergeFrames(total_frame, shapes[i]->getFrameRect());
     }
-
     std::cout << "Total area: " << total_area << "\n";
     std::cout << "Total frame: ";
-    const point_t total_center{(left + right) / 2, (bottom + top) / 2};
-    printFrame(rectangle_t{right - left, top - bottom, total_center});
-  }
-
-  void scaleShape(Shape& shape, const point_t& point, double coefficient)
-  {
-    const point_t before = shape.getFrameRect().pos;
-    shape.move(point);
-    const point_t after = shape.getFrameRect().pos;
-    const double dx = after.x - before.x;
-    const double dy = after.y - before.y;
-    shape.scale(coefficient);
-    shape.move(-dx * coefficient, -dy * coefficient);
+    printFrame(std::cout, total_frame);
   }
 
   void scaleShapes(Shape* const* shapes, std::size_t count, const point_t& point, double coefficient)

@@ -40,3 +40,8 @@ void erarslan::Xquare::scale(double coefficient)
   }
   side_ *= coefficient;
 }
+
+erarslan::Shape* erarslan::Xquare::clone() const
+{
+  return new Xquare(*this);
+}
