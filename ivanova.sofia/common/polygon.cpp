@@ -193,4 +193,9 @@ namespace ivanova
       ptr_[i].y = center.y + (ptr_[i].y - center.y) * factor;
     }
   }
+  
+  Shape* Polygon::clone() const
+  {
+    return new Polygon(*this);
+  }
 }
