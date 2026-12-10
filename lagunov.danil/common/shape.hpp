@@ -14,6 +14,7 @@ namespace lagunov
     virtual void move(double dx, double dy) = 0;
     void scale(double ratio);
     virtual ~Shape() = default;
+    virtual Shape* clone() const = 0;
 
   protected:
     virtual void scaleUnsafely(double ratio) = 0;

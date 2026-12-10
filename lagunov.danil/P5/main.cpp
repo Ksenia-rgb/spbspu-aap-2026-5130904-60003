@@ -1,7 +1,7 @@
 #include <iostream>
-#include "rectangle.hpp"
-#include "diamond.hpp"
-#include "ring.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/diamond.hpp"
+#include "../common/ring.hpp"
 
 namespace lagunov
 {

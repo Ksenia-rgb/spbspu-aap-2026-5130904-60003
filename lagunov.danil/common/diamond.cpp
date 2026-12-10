@@ -34,6 +34,11 @@ void lagunov::Diamond::move(double dx, double dy)
   center_.y += dy;
 }
 
+lagunov::Shape* lagunov::Diamond::clone() const
+{
+  return new lagunov::Diamond(*this);
+}
+
 void lagunov::Diamond::scaleUnsafely(double ratio)
 {
   d1_ *= ratio;

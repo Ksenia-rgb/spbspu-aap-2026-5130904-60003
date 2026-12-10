@@ -39,6 +39,11 @@ void lagunov::Ring::move(double dx, double dy)
   center_.y += dy;
 }
 
+lagunov::Shape* lagunov::Ring::clone() const
+{
+  return new lagunov::Ring(*this);
+}
+
 void lagunov::Ring::scaleUnsafely(double ratio)
 {
   r1_ *= ratio;
