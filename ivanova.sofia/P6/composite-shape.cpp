@@ -17,7 +17,7 @@ namespace ivanova
       return;
     }
 
-    shapes_ = new Shape*[size_]{};
+    shapes_ = new Shape* [size_]();
     try
     {
       for (std::size_t i = 0; i < size_; ++i)
@@ -52,7 +52,7 @@ namespace ivanova
       Shape** new_shapes = nullptr;
       if (other.size_ > 0)
       {
-        new_shapes = new Shape* [other.size_]{};
+        new_shapes = new Shape* [other.size_]();
         try
         {
           for (std::size_t i = 0; i < other.size_; ++i)
@@ -108,7 +108,7 @@ namespace ivanova
       throw std::out_of_range("Index out of range");
     }
 
-    Shape** new_shapes = new Shape* [size_ + 1]{};
+    Shape* const* new_shapes = new Shape* [size_ + 1]();
     try
     {
       new_shapes[index] = shape.clone();
@@ -210,7 +210,7 @@ namespace ivanova
       return;
     }
 
-    Shape** new_shapes = new Shape* [size_ - 1]{};
+    Shape* const* new_shapes = new Shape* [size_ - 1]();
     for (std::size_t i = 0; i < index; ++i)
     {
       new_shapes[i] = shapes_[i];

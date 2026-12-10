@@ -37,9 +37,9 @@ int main()
 
   try
   {
-    Rectangle rect(rect_width, rect_height, {rect_x, rect_y});
-    Ellipse ellipse(ellipse_r1, ellipse_r2, {ellipse_x, ellipse_y});
-    Polygon poly(pts, 3);
+    const Rectangle rect(rect_width, rect_height, {rect_x, rect_y});
+    const Ellipse ellipse(ellipse_r1, ellipse_r2, {ellipse_x, ellipse_y});
+    const Polygon poly(pts, 3);
 
     composite.append(rect);
     composite.preappend(ellipse);
