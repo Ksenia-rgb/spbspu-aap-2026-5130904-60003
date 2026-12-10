@@ -6,7 +6,7 @@
 
 namespace ivanova
 {
-  void scaleAroundPoint(Shape* shape, point_t center, double factor)
+  void scaleAroundPoint(Shape* shape, point_t center, double factor);
   double getTotalArea(const CompositeShape& composite);
   rectangle_t getTotalFrameRect(const CompositeShape& composite);
   void printCompositeInfo(const CompositeShape& composite);
