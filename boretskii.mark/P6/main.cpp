@@ -6,7 +6,8 @@
 #include "../common/polygon.hpp"
 #include "composite-shape.hpp"
 
-namespace boretskii {
+namespace boretskii
+{
   void printInfo(const Shape& shape)
   {
     const rectangle_t frame = shape.getFrameRect();

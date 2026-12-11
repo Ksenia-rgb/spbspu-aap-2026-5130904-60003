@@ -9,8 +9,7 @@ namespace boretskii
     shapes_(nullptr),
     size_(0),
     capacity_(0)
-  {
-  }
+  {}
 
   CompositeShape::CompositeShape(const CompositeShape& other):
     shapes_(new Shape*[other.capacity_]),

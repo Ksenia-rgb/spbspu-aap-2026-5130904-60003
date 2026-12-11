@@ -2,13 +2,15 @@
 #include <stdexcept>
 #include <cmath>
 
-namespace boretskii {
+namespace boretskii
+{
   Bubble::Bubble(double radius, const point_t& geo_center, const point_t& real_center):
     radius_(radius),
     geo_center_(geo_center),
     real_center_(real_center)
   {
-    if (radius_ <= 0) {
+    if (radius_ <= 0)
+    {
       throw std::invalid_argument("ERROR");
     }
   }
@@ -42,7 +44,8 @@ namespace boretskii {
 
   void Bubble::scale(double k)
   {
-    if (k <= 0) {
+    if (k <= 0)
+    {
       throw std::invalid_argument("ERROR");
     }
     radius_ *= k;
