@@ -150,12 +150,7 @@ namespace manhica
 
   Shape &CompositeShape::last()
   {
-    if (empty())
-    {
-      throw std::out_of_range("CompositeShape is empty");
-    }
-
-    return *shapes_[size_ - 1];
+    return const_cast< Shape & >(static_cast< const CompositeShape & >(*this).last());
   }
 
   const Shape &CompositeShape::last() const
@@ -170,12 +165,7 @@ namespace manhica
 
   Shape &CompositeShape::at(std::size_t index)
   {
-    if (index >= size_)
-    {
-      throw std::out_of_range("Invalid CompositeShape index");
-    }
-
-    return *shapes_[index];
+    return const_cast< Shape & >(static_cast< const CompositeShape & >(*this).at(index));
   }
 
   const Shape &CompositeShape::at(std::size_t index) const
