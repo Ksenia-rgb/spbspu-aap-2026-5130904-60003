@@ -1,9 +1,11 @@
+#include "../common/rectangle.hpp"
+#include "../common/bubble.hpp"
+#include "../common/polygon.hpp"
+#include "composite-shape.hpp"
+
 #include <iostream>
 #include <exception>
-#include "rectangle.hpp"
-#include "bubble.hpp"
-#include "polygon.hpp"
-#include "composite-shape.hpp"
+#include <stdexcept>
 
 namespace boretskii
 {
@@ -18,33 +20,82 @@ namespace boretskii
 
 int main()
 {
-  try {
+  int result = 0;
+
+  try
+  {
+    boretskii::point_t point_from_user{};
+
+    std::cout << "Enter X of scale point: ";
+    std::cin >> point_from_user.x;
+    if (std::cin.fail())
+    {
+      throw std::invalid_argument("Incorrect data");
+    }
+
+    std::cout << "Enter Y of scale point: ";
+    std::cin >> point_from_user.y;
+    if (std::cin.fail())
+    {
+      throw std::invalid_argument("Incorrect data");
+    }
+
+    std::cout << "Enter factor: ";
+    double factor = 0.0;
+    std::cin >> factor;
+    if (std::cin.fail() || factor <= 0.0)
+    {
+      throw std::invalid_argument("Incorrect data");
+    }
+
+    const double rect_w = 10.0;
+    const double rect_h = 5.0;
+    const double bubble_r = 3.0;
+    const double bubble_x = 10.0;
+    const double bubble_y = 10.0;
+    const double bubble_cx = 12.0;
+    const double bubble_cy = 12.0;
+    const double poly_x1 = -5.0;
+    const double poly_y1 = -5.0;
+    const double poly_x2 = 5.0;
+    const double poly_y2 = -5.0;
+    const double poly_x3 = 0.0;
+    const double poly_y3 = 5.0;
+
     boretskii::CompositeShape comp;
 
-    comp.append(new boretskii::Rectangle({0.0, 0.0}, 10.0, 5.0));
-    comp.append(new boretskii::Bubble(3.0, {10.0, 10.0}, {12.0, 12.0}));
+    comp.append(new boretskii::Rectangle({0.0, 0.0}, rect_w, rect_h));
+    comp.append(new boretskii::Bubble(bubble_r, {bubble_x, bubble_y}, {bubble_cx, bubble_cy}));
 
-    boretskii::point_t pts[] = {{-5.0, -5.0}, {5.0, -5.0}, {0.0, 5.0}};
+    boretskii::point_t pts[] = {{poly_x1, poly_y1}, {poly_x2, poly_y2}, {poly_x3, poly_y3}};
     comp.add(new boretskii::Polygon(pts, 3), 1);
 
+    std::cout << "\nBefore scaling:\n";
     std::cout << "Size: " << comp.size() << "\n";
     boretskii::printInfo(comp);
 
-    comp.scale(2.0);
-    comp.move({10.0, 10.0});
-    std::cout << "\nAfter scale & move:\n";
+    comp.scale(factor);
+    comp.move(point_from_user);
+
+    std::cout << "\nAfter scaling:\n";
     boretskii::printInfo(comp);
 
-    boretskii::CompositeShape copy = comp;
+    const boretskii::CompositeShape copy = comp;
     std::cout << "\nCopy size: " << copy.size() << "\n";
 
     comp.dropFirst();
     std::cout << "Size after dropFirst: " << comp.size() << "\n";
   }
-  catch (const std::exception& e) {
+  catch (const std::invalid_argument& e)
+  {
     std::cerr << "Error: " << e.what() << "\n";
-    return 1;
+    result = 1;
+  }
+  catch (const std::exception& e)
+  {
+    std::cerr << "Error: " << e.what() << "\n";
+    result = 2;
   }
 
-  return 0;
+  return result;
 }
