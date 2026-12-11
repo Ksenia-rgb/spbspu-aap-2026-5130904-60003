@@ -11,7 +11,7 @@ namespace boretskii
 {
   void printInfo(const Shape& shape)
   {
-    rectangle_t frame = shape.getFrameRect();
+    const rectangle_t frame = shape.getFrameRect();
     std::cout << "Area: " << shape.getArea()
               << ", Frame: " << frame.width << "x" << frame.height
               << " at (" << frame.pos.x << ", " << frame.pos.y << ")\n";

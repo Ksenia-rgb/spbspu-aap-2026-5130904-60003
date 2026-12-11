@@ -42,7 +42,7 @@ namespace boretskii
   CompositeShape& CompositeShape::operator=(const CompositeShape& other)
   {
     if (this != &other) {
-      Shape** new_shapes = new Shape*[other.capacity_];
+      Shape** const new_shapes = new Shape*[other.capacity_];
       for (size_t i = 0; i < other.size_; ++i) {
         new_shapes[i] = other.shapes_[i]->clone();
       }
@@ -98,19 +98,19 @@ namespace boretskii
       return {0.0, 0.0, {0.0, 0.0}};
     }
 
-    rectangle_t first_frame = shapes_[0]->getFrameRect();
+    const rectangle_t first_frame = shapes_[0]->getFrameRect();
     double min_x = first_frame.pos.x - first_frame.width / 2.0;
     double max_x = first_frame.pos.x + first_frame.width / 2.0;
     double min_y = first_frame.pos.y - first_frame.height / 2.0;
     double max_y = first_frame.pos.y + first_frame.height / 2.0;
 
     for (size_t i = 1; i < size_; ++i) {
-      rectangle_t frame = shapes_[i]->getFrameRect();
+      const rectangle_t frame = shapes_[i]->getFrameRect();
 
-      double left = frame.pos.x - frame.width / 2.0;
-      double right = frame.pos.x + frame.width / 2.0;
-      double bottom = frame.pos.y - frame.height / 2.0;
-      double top = frame.pos.y + frame.height / 2.0;
+      const double left = frame.pos.x - frame.width / 2.0;
+      const double right = frame.pos.x + frame.width / 2.0;
+      const double bottom = frame.pos.y - frame.height / 2.0;
+      const double top = frame.pos.y + frame.height / 2.0;
 
       if (left < min_x) {
         min_x = left;
@@ -132,9 +132,9 @@ namespace boretskii
   void CompositeShape::move(const point_t& point)
   {
     if (size_ > 0) {
-      rectangle_t frame = getFrameRect();
-      double dx = point.x - frame.pos.x;
-      double dy = point.y - frame.pos.y;
+      const rectangle_t frame = getFrameRect();
+      const double dx = point.x - frame.pos.x;
+      const double dy = point.y - frame.pos.y;
       move(dx, dy);
     }
   }
@@ -156,16 +156,16 @@ namespace boretskii
       return;
     }
 
-    rectangle_t frame = getFrameRect();
-    point_t center = frame.pos;
+    const rectangle_t frame = getFrameRect();
+    const point_t center = frame.pos;
 
     for (size_t i = 0; i < size_; ++i) {
-      point_t old_pos = shapes_[i]->getFrameRect().pos;
+      const point_t old_pos = shapes_[i]->getFrameRect().pos;
 
       shapes_[i]->scale(k);
 
-      double dx = (k - 1.0) * (old_pos.x - center.x);
-      double dy = (k - 1.0) * (old_pos.y - center.y);
+      const double dx = (k - 1.0) * (old_pos.x - center.x);
+      const double dy = (k - 1.0) * (old_pos.y - center.y);
 
       shapes_[i]->move(dx, dy);
     }
@@ -174,8 +174,8 @@ namespace boretskii
   void CompositeShape::append(Shape* shape)
   {
     if (size_ == capacity_) {
-      size_t new_capacity = (capacity_ == 0) ? 1 : capacity_ * 2;
-      Shape** new_shapes = new Shape*[new_capacity];
+      const size_t new_capacity = (capacity_ == 0) ? 1 : capacity_ * 2;
+      Shape** const new_shapes = new Shape*[new_capacity];
       for (size_t i = 0; i < size_; ++i) {
         new_shapes[i] = shapes_[i];
       }
@@ -190,8 +190,8 @@ namespace boretskii
   void CompositeShape::preappend(Shape* shape)
   {
     if (size_ == capacity_) {
-      size_t new_capacity = (capacity_ == 0) ? 1 : capacity_ * 2;
-      Shape** new_shapes = new Shape*[new_capacity];
+      const size_t new_capacity = (capacity_ == 0) ? 1 : capacity_ * 2;
+      Shape** const new_shapes = new Shape*[new_capacity];
       for (size_t i = 0; i < size_; ++i) {
         new_shapes[i] = shapes_[i];
       }
@@ -214,8 +214,8 @@ namespace boretskii
     }
 
     if (size_ == capacity_) {
-      size_t new_capacity = (capacity_ == 0) ? 1 : capacity_ * 2;
-      Shape** new_shapes = new Shape*[new_capacity];
+      const size_t new_capacity = (capacity_ == 0) ? 1 : capacity_ * 2;
+      Shape** const new_shapes = new Shape*[new_capacity];
       for (size_t i = 0; i < size_; ++i) {
         new_shapes[i] = shapes_[i];
       }
@@ -327,7 +327,7 @@ namespace boretskii
   void CompositeShape::reserve(size_t new_capacity)
   {
     if (new_capacity > capacity_) {
-      Shape** new_shapes = new Shape*[new_capacity];
+      Shape** const new_shapes = new Shape*[new_capacity];
       for (size_t i = 0; i < size_; ++i) {
         new_shapes[i] = shapes_[i];
       }
@@ -346,7 +346,7 @@ namespace boretskii
         capacity_ = 0;
       }
       else {
-        Shape** new_shapes = new Shape*[size_];
+        Shape** const new_shapes = new Shape*[size_];
         for (size_t i = 0; i < size_; ++i) {
           new_shapes[i] = shapes_[i];
         }
