@@ -151,7 +151,7 @@ namespace boretskii
 
     return *this;
   }
-  
+
   Shape* Polygon::clone() const
   {
     return new Polygon(*this);
