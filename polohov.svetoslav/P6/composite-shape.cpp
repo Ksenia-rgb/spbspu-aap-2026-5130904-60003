@@ -150,7 +150,13 @@ void polohov::CompositeShape::remove(std::size_t index)
     throw std::out_of_range("CompositeShape index is out of range");
   }
 
-  Shape **new_shapes = size_ == 1 ? nullptr : new Shape *[size_ - 1];
+  Shape **new_shapes = nullptr;
+
+  if (size_ > 1)
+  {
+    const std::size_t new_size = size_ - 1;
+    new_shapes = new Shape *[new_size];
+  }
 
   for (std::size_t i = 0; i < index; ++i)
   {
@@ -211,7 +217,7 @@ void polohov::CompositeShape::insert(const Shape &shape, std::size_t index)
     throw std::out_of_range("CompositeShape insertion index is out of range");
   }
 
-  Shape *shape_copy = shape.clone();
+  Shape *const shape_copy = shape.clone();
   Shape **new_shapes = nullptr;
 
   try
