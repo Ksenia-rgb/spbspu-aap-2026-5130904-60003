@@ -4,6 +4,8 @@
 
 namespace boretskii
 {
+  constexpr double half = 2.0;
+
   Polygon::Polygon(const point_t* vertices, size_t vertices_count):
     vertices_(nullptr),
     vertices_count_(vertices_count),
@@ -56,7 +58,7 @@ namespace boretskii
   {
     if (this != &other)
     {
-      point_t* new_vertices = new point_t[other.vertices_count_];
+      point_t* const new_vertices = new point_t[other.vertices_count_];
       for (size_t i = 0; i < other.vertices_count_; ++i)
       {
         new_vertices[i] = other.vertices_[i];
@@ -90,11 +92,11 @@ namespace boretskii
     double area = 0.0;
     for (size_t i = 0; i < vertices_count_; ++i)
     {
-      size_t j = (i + 1) % vertices_count_;
+      const size_t j = (i + 1) % vertices_count_;
       area += vertices_[i].x * vertices_[j].y
             - vertices_[j].x * vertices_[i].y;
     }
-    return std::abs(area) / 2.0;
+    return std::abs(area) / half;
   }
 
   Shape* Polygon::clone() const
@@ -129,20 +131,20 @@ namespace boretskii
       }
     }
 
-    double width = max_x - min_x;
-    double height = max_y - min_y;
-    point_t pos = {(max_x + min_x) / 2.0, (max_y + min_y) / 2.0};
-
+    const double width = max_x - min_x;
+    const double height = max_y - min_y;
+    const point_t pos = {(max_x + min_x) / half, (max_y + min_y) / half};
+    
     return {width, height, pos};
   }
 
   void Polygon::move(const point_t& point)
   {
-    double dx = point.x - center_.x;
-    double dy = point.y - center_.y;
+    const double dx = point.x - center_.x;
+    const double dy = point.y - center_.y;
     move(dx, dy);
   }
-
+  
   void Polygon::move(double dx, double dy)
   {
     for (size_t i = 0; i < vertices_count_; ++i)
@@ -153,11 +155,11 @@ namespace boretskii
     center_.x += dx;
     center_.y += dy;
   }
-
+  
   void Polygon::scale(double k)
   {
     if (k <= 0)
-    {
+    { 
       throw std::invalid_argument("ERROR");
     }
     for (size_t i = 0; i < vertices_count_; ++i)
