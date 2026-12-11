@@ -132,7 +132,7 @@ const kovalenko::Shape& kovalenko::CompositeShape::at(std::size_t index) const
 void kovalenko::CompositeShape::remove(std::size_t index)
 {
   checkIndex(index);
-  const Shape* removed = shapes_[index];
+  Shape* const removed = shapes_[index];
   for (std::size_t i = index + 1; i < size_; ++i) {
     shapes_[i - 1] = shapes_[i];
   }
