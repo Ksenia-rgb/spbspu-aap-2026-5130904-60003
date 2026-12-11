@@ -26,20 +26,23 @@ int main()
 
     std::cout << "Enter X of scale point: ";
     std::cin >> point_from_user.x;
-    if (std::cin.fail()) {
+    if (std::cin.fail())
+    {
       throw std::invalid_argument("Incorrect data");
     }
 
     std::cout << "Enter Y of scale point: ";
     std::cin >> point_from_user.y;
-    if (std::cin.fail()) {
+    if (std::cin.fail())
+    {
       throw std::invalid_argument("Incorrect data");
     }
 
     std::cout << "Enter factor: ";
     double factor = 0.0;
     std::cin >> factor;
-    if (std::cin.fail() || factor <= 0.0) {
+    if (std::cin.fail() || factor <= 0.0)
+    {
       throw std::invalid_argument("Incorrect data");
     }
 
@@ -86,10 +89,14 @@ int main()
 
     comp.dropFirst();
     std::cout << "Size after dropFirst: " << comp.size() << "\n";
-  } catch (const std::invalid_argument& e) {
+  }
+  catch (const std::invalid_argument& e)
+  {
     std::cerr << "Error: " << e.what() << "\n";
     result = 1;
-  } catch (const std::exception& e) {
+  }
+  catch (const std::exception& e)
+  {
     std::cerr << "Error: " << e.what() << "\n";
     result = 2;
   }
