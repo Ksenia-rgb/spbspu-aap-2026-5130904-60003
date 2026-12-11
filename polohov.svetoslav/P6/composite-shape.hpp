@@ -42,7 +42,6 @@ namespace polohov
 
   private:
     void insert(const Shape &shape, std::size_t index);
-    void swap(CompositeShape &other) noexcept;
 
     Shape **shapes_;
     std::size_t size_;

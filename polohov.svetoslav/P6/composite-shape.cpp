@@ -48,9 +48,37 @@ polohov::CompositeShape &polohov::CompositeShape::operator=(const CompositeShape
 {
   if (this != &other)
   {
-    CompositeShape copy(other);
-    swap(copy);
+    Shape **new_shapes = nullptr;
+
+    if (other.size_ > 0)
+    {
+      new_shapes = new Shape *[other.size_]{};
+    }
+
+    try
+    {
+      for (std::size_t i = 0; i < other.size_; ++i)
+      {
+        new_shapes[i] = other.shapes_[i]->clone();
+      }
+    }
+    catch (...)
+    {
+      for (std::size_t i = 0; i < other.size_; ++i)
+      {
+        delete new_shapes[i];
+      }
+
+      delete[] new_shapes;
+      throw;
+    }
+
+    clear();
+
+    shapes_ = new_shapes;
+    size_ = other.size_;
   }
+
   return *this;
 }
 
@@ -243,10 +271,4 @@ void polohov::CompositeShape::insert(const Shape &shape, std::size_t index)
   delete[] shapes_;
   shapes_ = new_shapes;
   ++size_;
-}
-
-void polohov::CompositeShape::swap(CompositeShape &other) noexcept
-{
-  std::swap(shapes_, other.shapes_);
-  std::swap(size_, other.size_);
 }
