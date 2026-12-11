@@ -85,8 +85,7 @@ namespace boretskii {
     double area = 0.0;
     for (size_t i = 0; i < vertices_count_; ++i) {
       const size_t j = (i + 1) % vertices_count_;
-      area += vertices_[i].x * vertices_[j].y
-            - vertices_[j].x * vertices_[i].y;
+      area += vertices_[i].x * vertices_[j].y - vertices_[j].x * vertices_[i].y;
     }
     return std::abs(area) / half;
   }
@@ -121,7 +120,7 @@ namespace boretskii {
     const double width = max_x - min_x;
     const double height = max_y - min_y;
     const point_t pos = {(max_x + min_x) / half, (max_y + min_y) / half};
-
+    
     return {width, height, pos};
   }
 
@@ -131,7 +130,7 @@ namespace boretskii {
     const double dy = point.y - center_.y;
     move(dx, dy);
   }
-
+  
   void Polygon::move(double dx, double dy)
   {
     for (size_t i = 0; i < vertices_count_; ++i) {
@@ -141,7 +140,7 @@ namespace boretskii {
     center_.x += dx;
     center_.y += dy;
   }
-
+  
   void Polygon::scale(double k)
   {
     if (k <= 0) {
