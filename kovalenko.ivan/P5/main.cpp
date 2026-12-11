@@ -8,7 +8,6 @@
 #include "../common/rectangle.hpp"
 #include "../common/shape.hpp"
 #include "../common/square.hpp"
-#include "composite-shape.hpp"
 
 namespace kovalenko {
   const int input_error_code = 1;
