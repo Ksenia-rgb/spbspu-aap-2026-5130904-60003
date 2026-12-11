@@ -17,6 +17,11 @@ namespace polohov
     }
   }
 
+  Shape *Ellipse::clone() const
+  {
+    return new Ellipse(*this);
+  }
+
   double Ellipse::getArea() const
   {
     return pi * rad_x_ * rad_y_;

@@ -11,6 +11,10 @@ namespace polohov
     Square(const point_t &pos, double side):
       Rectangle(rectangle_t{side, side, pos})
     {}
+    Shape *clone() const override
+    {
+      return new Square(*this);
+    };
   };
 }
 

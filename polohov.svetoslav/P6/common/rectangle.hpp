@@ -1,13 +1,15 @@
-#ifndef ELLIPSE_HPP
-#define ELLIPSE_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
+
 #include "shape.hpp"
 
 namespace polohov
 {
-  class Ellipse: public Shape
+  class Rectangle: public Shape
   {
   public:
-    Ellipse(const point_t &pos, double rad_x, double rad_y);
+    Rectangle(const rectangle_t &rectangle);
+    Shape *clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t &pos) override;
@@ -15,9 +17,8 @@ namespace polohov
     void scale(double factor) override;
 
   private:
-    point_t pos_;
-    double rad_x_;
-    double rad_y_;
+    rectangle_t rectangle_;
   };
 }
+
 #endif
