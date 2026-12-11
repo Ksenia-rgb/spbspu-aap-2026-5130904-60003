@@ -1,7 +1,7 @@
 #include "composite-shape.hpp"
-#include <ellipse.hpp>
-#include <rectangle.hpp>
-#include <triangle.hpp>
+#include "../common/ellipse.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/triangle.hpp"
 
 #include <cmath>
 #include <cstddef>
