@@ -4,6 +4,8 @@
 
 namespace boretskii
 {
+  constexpr double half = 2.0;
+
   CompositeShape::CompositeShape():
     shapes_(nullptr),
     size_(0),
@@ -99,18 +101,18 @@ namespace boretskii
     }
 
     const rectangle_t first_frame = shapes_[0]->getFrameRect();
-    double min_x = first_frame.pos.x - first_frame.width / 2.0;
-    double max_x = first_frame.pos.x + first_frame.width / 2.0;
-    double min_y = first_frame.pos.y - first_frame.height / 2.0;
-    double max_y = first_frame.pos.y + first_frame.height / 2.0;
+    double min_x = first_frame.pos.x - first_frame.width / half;
+    double max_x = first_frame.pos.x + first_frame.width / half;
+    double min_y = first_frame.pos.y - first_frame.height / half;
+    double max_y = first_frame.pos.y + first_frame.height / half;
 
     for (size_t i = 1; i < size_; ++i) {
       const rectangle_t frame = shapes_[i]->getFrameRect();
 
-      const double left = frame.pos.x - frame.width / 2.0;
-      const double right = frame.pos.x + frame.width / 2.0;
-      const double bottom = frame.pos.y - frame.height / 2.0;
-      const double top = frame.pos.y + frame.height / 2.0;
+      const double left = frame.pos.x - frame.width / half;
+      const double right = frame.pos.x + frame.width / half;
+      const double bottom = frame.pos.y - frame.height / half;
+      const double top = frame.pos.y + frame.height / half;
 
       if (left < min_x) {
         min_x = left;
@@ -126,7 +128,7 @@ namespace boretskii
       }
     }
 
-    return {max_x - min_x, max_y - min_y, {(max_x + min_x) / 2.0, (max_y + min_y) / 2.0}};
+    return {max_x - min_x, max_y - min_y, {(max_x + min_x) / half, (max_y + min_y) / half}};
   }
 
   void CompositeShape::move(const point_t& point)
