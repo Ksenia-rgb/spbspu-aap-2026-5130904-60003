@@ -9,7 +9,7 @@ namespace glavan {
   int countDistinctLatin(const char *s) noexcept
   {
     if (s == nullptr) {
-      return 0;
+      return -1;
     }
 
     int seen[kAlphabetSize] = {0};
@@ -136,7 +136,12 @@ int main()
     }
 
     const char *const second = "g1h2k";
-
+    const int check_dis_latin = glavan::countDistinctLatin(input);
+    if (check_dis_latin < 0) {
+      std::cerr << "Error";
+      delete[] input;
+      return 1;
+    }
     std::cout << glavan::countDistinctLatin(input) << '\n';
 
     const std::size_t needed = input_len + glavan::countDigits(second) + 1;
