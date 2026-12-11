@@ -85,7 +85,7 @@ void bugaev::CompositeShape::add(const Shape &shape, std::size_t index)
     throw std::out_of_range("CompositeShape index is out of range");
   }
 
-  Shape *new_shape = shape.clone();
+  Shape *const new_shape = shape.clone();
   Shape **new_shapes = nullptr;
 
   try
