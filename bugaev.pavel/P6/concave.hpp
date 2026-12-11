@@ -9,13 +9,10 @@ namespace bugaev
   {
   public:
     Concave(const point_t &a, const point_t &b, const point_t &c, const point_t &d);
-
     double getArea() const override;
     rectangle_t getFrameRect() const override;
-
     void move(const point_t &target) override;
     void move(double dx, double dy) override;
-
     Shape *clone() const override;
 
   private:
