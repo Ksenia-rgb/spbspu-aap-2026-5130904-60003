@@ -10,9 +10,9 @@ namespace boretskii {
   void printInfo(const Shape& shape)
   {
     const rectangle_t frame = shape.getFrameRect();
-    std::cout << "Area: " << shape.getArea() << ", Frame: " << frame.width
-              << "x" << frame.height << " at (" << frame.pos.x << ", "
-              << frame.pos.y << ")\n";
+    std::cout << "Area: " << shape.getArea() << "\n";
+    std::cout << "Frame: " << frame.width << "x" << frame.height << "\n";
+    std::cout << "Center: (" << frame.pos.x << ", " << frame.pos.y << ")\n";
   }
 }
 
@@ -63,11 +63,15 @@ int main()
     boretskii::CompositeShape comp;
 
     comp.append(new boretskii::Rectangle({0.0, 0.0}, rect_w, rect_h));
-    comp.append(new boretskii::Bubble(
-      bubble_r, {bubble_x, bubble_y}, {bubble_cx, bubble_cy}));
 
-    boretskii::point_t pts[] = {
-      {poly_x1, poly_y1}, {poly_x2, poly_y2}, {poly_x3, poly_y3}};
+    const boretskii::point_t b_pos = {bubble_x, bubble_y};
+    const boretskii::point_t b_real = {bubble_cx, bubble_cy};
+    comp.append(new boretskii::Bubble(bubble_r, b_pos, b_real));
+
+    const boretskii::point_t p1 = {poly_x1, poly_y1};
+    const boretskii::point_t p2 = {poly_x2, poly_y2};
+    const boretskii::point_t p3 = {poly_x3, poly_y3};
+    boretskii::point_t pts[] = {p1, p2, p3};
     comp.add(new boretskii::Polygon(pts, 3), 1);
 
     std::cout << "\nBefore scaling:\n";
