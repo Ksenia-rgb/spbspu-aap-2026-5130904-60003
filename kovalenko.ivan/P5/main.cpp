@@ -38,7 +38,7 @@ namespace kovalenko {
     }
     const double width = right - left;
     const double height = top - bottom;
-    return { width, height,{ left + (width * half), bottom + (height * half) } };
+    return {width, height,{ left + (width * half), bottom + (height * half)}};
   }
 
   static void printShapes(const Shape* const* shapes, const char* const* names, std::size_t count)
@@ -70,8 +70,8 @@ namespace kovalenko {
 
 int main()
 {
-  kovalenko::Shape* shapes[kovalenko::shapes_count] = { nullptr, nullptr, nullptr };
-  const char* names[kovalenko::shapes_count] = { "Rectangle", "Square", "Diamond" };
+  kovalenko::Shape* shapes[kovalenko::shapes_count] = {nullptr, nullptr, nullptr};
+  const char* names[kovalenko::shapes_count] = {"Rectangle", "Square", "Diamond"};
   int result = 0;
 
   try {
@@ -89,14 +89,14 @@ int main()
     const double diamond_horizontal = 6.0;
     const double diamond_vertical = 4.0;
 
-    shapes[0] = new kovalenko::Rectangle({ rectangle_x, rectangle_y }, rectangle_width, rectangle_height);
-    shapes[1] = new kovalenko::Square({ square_x, square_y }, square_side);
-    shapes[2] = new kovalenko::Diamond({ diamond_x, diamond_y }, diamond_horizontal, diamond_vertical);
+    shapes[0] = new kovalenko::Rectangle({rectangle_x, rectangle_y}, rectangle_width, rectangle_height);
+    shapes[1] = new kovalenko::Square({square_x, square_y}, square_side);
+    shapes[2] = new kovalenko::Diamond({diamond_x, diamond_y}, diamond_horizontal, diamond_vertical);
 
     std::cout << "Before scaling:\n";
     kovalenko::printShapes(shapes, names, kovalenko::shapes_count);
 
-    kovalenko::point_t scale_center = { 0.0, 0.0 };
+    kovalenko::point_t scale_center = {0.0, 0.0};
     double factor = 0.0;
 
     if (!(std::cin >> scale_center.x >> scale_center.y >> factor)) {
@@ -109,12 +109,10 @@ int main()
       std::cout << "After scaling:\n";
       kovalenko::printShapes(shapes, names, kovalenko::shapes_count);
     }
-  }
-  catch (const std::invalid_argument& error) {
+  } catch (const std::invalid_argument& error) {
     std::cerr << "Error: " << error.what() << "\n";
     result = kovalenko::input_error_code;
-  }
-  catch (const std::exception& error) {
+  } catch (const std::exception& error) {
     std::cerr << "Error: " << error.what() << "\n";
     result = kovalenko::internal_error_code;
   }
