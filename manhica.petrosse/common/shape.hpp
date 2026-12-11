@@ -3,8 +3,10 @@
 
 #include <base-types.hpp>
 
-namespace manhica {
-  class Shape {
+namespace manhica
+{
+  class Shape
+  {
   public:
     virtual ~Shape() = default;
 

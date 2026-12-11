@@ -3,8 +3,10 @@
 
 #include <shape.hpp>
 
-namespace manhica {
-  class Triangle: public Shape {
+namespace manhica
+{
+  class Triangle: public Shape
+  {
   public:
     Triangle(const point_t &first, const point_t &second, const point_t &third);
 
