@@ -106,7 +106,7 @@ namespace boretskii
 
     for (size_t i = 1; i < size_; ++i) {
       rectangle_t frame = shapes_[i]->getFrameRect();
-      
+
       double left = frame.pos.x - frame.width / 2.0;
       double right = frame.pos.x + frame.width / 2.0;
       double bottom = frame.pos.y - frame.height / 2.0;
@@ -151,7 +151,7 @@ namespace boretskii
     if (k <= 0) {
       throw std::invalid_argument("Scale factor must be positive");
     }
-    
+
     if (size_ == 0) {
       return;
     }
@@ -161,12 +161,12 @@ namespace boretskii
 
     for (size_t i = 0; i < size_; ++i) {
       point_t old_pos = shapes_[i]->getFrameRect().pos;
-      
+
       shapes_[i]->scale(k);
-      
+
       double dx = (k - 1.0) * (old_pos.x - center.x);
       double dy = (k - 1.0) * (old_pos.y - center.y);
-      
+
       shapes_[i]->move(dx, dy);
     }
   }

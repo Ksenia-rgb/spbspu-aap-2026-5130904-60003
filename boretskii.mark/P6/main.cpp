@@ -10,8 +10,8 @@ namespace boretskii
   void printInfo(const Shape& shape)
   {
     rectangle_t frame = shape.getFrameRect();
-    std::cout << "Area: " << shape.getArea() 
-              << ", Frame: " << frame.width << "x" << frame.height 
+    std::cout << "Area: " << shape.getArea()
+              << ", Frame: " << frame.width << "x" << frame.height
               << " at (" << frame.pos.x << ", " << frame.pos.y << ")\n";
   }
 }
@@ -23,7 +23,7 @@ int main()
 
     comp.append(new boretskii::Rectangle({0.0, 0.0}, 10.0, 5.0));
     comp.append(new boretskii::Bubble(3.0, {10.0, 10.0}, {12.0, 12.0}));
-    
+
     boretskii::point_t pts[] = {{-5.0, -5.0}, {5.0, -5.0}, {0.0, 5.0}};
     comp.add(new boretskii::Polygon(pts, 3), 1);
 
@@ -35,7 +35,7 @@ int main()
     std::cout << "\nAfter scale & move:\n";
     boretskii::printInfo(comp);
 
-    boretskii::CompositeShape copy = comp; 
+    boretskii::CompositeShape copy = comp;
     std::cout << "\nCopy size: " << copy.size() << "\n";
 
     comp.dropFirst();
