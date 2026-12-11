@@ -38,7 +38,7 @@ namespace kovalenko {
     }
     const double width = right - left;
     const double height = top - bottom;
-    return {width, height,{ left + (width * half), bottom + (height * half)}};
+    return {width, height,{left + (width * half), bottom + (height * half)}};
   }
 
   static void printShapes(const Shape* const* shapes, const char* const* names, std::size_t count)
