@@ -6,14 +6,13 @@
 #include "../common/polygon.hpp"
 #include "composite-shape.hpp"
 
-namespace boretskii
-{
+namespace boretskii {
   void printInfo(const Shape& shape)
   {
     const rectangle_t frame = shape.getFrameRect();
-    std::cout << "Area: " << shape.getArea() << ", Frame: "
-              << frame.width << "x" << frame.height
-              << " at (" << frame.pos.x << ", " << frame.pos.y << ")\n";
+    std::cout << "Area: " << shape.getArea() << ", Frame: " << frame.width
+              << "x" << frame.height << " at (" << frame.pos.x << ", "
+              << frame.pos.y << ")\n";
   }
 }
 
@@ -68,10 +67,7 @@ int main()
       bubble_r, {bubble_x, bubble_y}, {bubble_cx, bubble_cy}));
 
     boretskii::point_t pts[] = {
-      {poly_x1, poly_y1},
-      {poly_x2, poly_y2},
-      {poly_x3, poly_y3}
-    };
+      {poly_x1, poly_y1}, {poly_x2, poly_y2}, {poly_x3, poly_y3}};
     comp.add(new boretskii::Polygon(pts, 3), 1);
 
     std::cout << "\nBefore scaling:\n";
