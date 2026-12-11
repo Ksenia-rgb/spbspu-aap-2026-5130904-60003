@@ -52,7 +52,9 @@ polohov::CompositeShape &polohov::CompositeShape::operator=(const CompositeShape
 
     if (other.size_ > 0)
     {
-      new_shapes = new Shape *[other.size_]{};
+      new_shapes = new Shape *[other.size_]
+      {
+      };
     }
 
     try
