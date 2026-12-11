@@ -1,43 +1,49 @@
+#include <iostream>
+#include <exception>
+#include <stdexcept>
+#include "../common/rectangle.hpp"
 #include "../common/bubble.hpp"
 #include "../common/polygon.hpp"
-#include "../common/rectangle.hpp"
 #include "composite-shape.hpp"
 
-#include <exception>
-#include <iostream>
-#include <stdexcept>
-
-namespace boretskii {
-void printInfo(const Shape &shape) {
-  const rectangle_t frame = shape.getFrameRect();
-  std::cout << "Area: " << shape.getArea() << ", Frame: " << frame.width << "x"
-            << frame.height << " at (" << frame.pos.x << ", " << frame.pos.y
-            << ")\n";
-}
+namespace boretskii
+{
+  void printInfo(const Shape& shape)
+  {
+    const rectangle_t frame = shape.getFrameRect();
+    std::cout << "Area: " << shape.getArea() << ", Frame: "
+              << frame.width << "x" << frame.height
+              << " at (" << frame.pos.x << ", " << frame.pos.y << ")\n";
+  }
 }
 
-int main() {
+int main()
+{
   int result = 0;
 
-  try {
+  try
+  {
     boretskii::point_t point_from_user{};
 
     std::cout << "Enter X of scale point: ";
     std::cin >> point_from_user.x;
-    if (std::cin.fail()) {
+    if (std::cin.fail())
+    {
       throw std::invalid_argument("Incorrect data");
     }
 
     std::cout << "Enter Y of scale point: ";
     std::cin >> point_from_user.y;
-    if (std::cin.fail()) {
+    if (std::cin.fail())
+    {
       throw std::invalid_argument("Incorrect data");
     }
 
     std::cout << "Enter factor: ";
     double factor = 0.0;
     std::cin >> factor;
-    if (std::cin.fail() || factor <= 0.0) {
+    if (std::cin.fail() || factor <= 0.0)
+    {
       throw std::invalid_argument("Incorrect data");
     }
 
@@ -58,11 +64,14 @@ int main() {
     boretskii::CompositeShape comp;
 
     comp.append(new boretskii::Rectangle({0.0, 0.0}, rect_w, rect_h));
-    comp.append(new boretskii::Bubble(bubble_r, {bubble_x, bubble_y},
-                                      {bubble_cx, bubble_cy}));
+    comp.append(new boretskii::Bubble(
+      bubble_r, {bubble_x, bubble_y}, {bubble_cx, bubble_cy}));
 
     boretskii::point_t pts[] = {
-        {poly_x1, poly_y1}, {poly_x2, poly_y2}, {poly_x3, poly_y3}};
+      {poly_x1, poly_y1},
+      {poly_x2, poly_y2},
+      {poly_x3, poly_y3}
+    };
     comp.add(new boretskii::Polygon(pts, 3), 1);
 
     std::cout << "\nBefore scaling:\n";
@@ -80,10 +89,14 @@ int main() {
 
     comp.dropFirst();
     std::cout << "Size after dropFirst: " << comp.size() << "\n";
-  } catch (const std::invalid_argument &e) {
+  }
+  catch (const std::invalid_argument& e)
+  {
     std::cerr << "Error: " << e.what() << "\n";
     result = 1;
-  } catch (const std::exception &e) {
+  }
+  catch (const std::exception& e)
+  {
     std::cerr << "Error: " << e.what() << "\n";
     result = 2;
   }
