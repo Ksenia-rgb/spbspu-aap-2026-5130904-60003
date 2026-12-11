@@ -1,6 +1,7 @@
 #include "../common/ellipse.hpp"
 #include "../common/rectangle.hpp"
 #include "../common/square.hpp"
+#include "../common/shape.hpp"
 #include <cstddef>
 #include <iostream>
 
