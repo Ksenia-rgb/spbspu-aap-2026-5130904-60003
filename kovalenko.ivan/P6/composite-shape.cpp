@@ -6,11 +6,10 @@
 kovalenko::CompositeShape::CompositeShape() noexcept:
   shapes_(nullptr),
   size_(0)
-{
-}
+{}
 
 kovalenko::CompositeShape::CompositeShape(const CompositeShape& other):
-  shapes_(new Shape* [other.size_]),
+  shapes_(new Shape*[other.size_]),
   size_(0)
 {
   try {
@@ -18,7 +17,7 @@ kovalenko::CompositeShape::CompositeShape(const CompositeShape& other):
       shapes_[size_] = other.shapes_[size_]->clone();
       ++size_;
     }
-  } catch (...){
+  } catch (...) {
     clear();
     throw;
   }
@@ -63,15 +62,15 @@ void kovalenko::CompositeShape::append(Shape* shape)
 
 void kovalenko::CompositeShape::add(std::size_t index, Shape* shape)
 {
-  if (shape == nullptr){
+  if (shape == nullptr) {
     throw std::invalid_argument("Shape must not be null");
   }
   Shape** new_shapes = nullptr;
   try {
-    if (index > size_){
+    if (index > size_) {
       throw std::out_of_range("Shape index is out of range");
     }
-    new_shapes = new Shape * [size_ + 1];
+    new_shapes = new Shape*[size_ + 1];
   } catch (...) {
     delete shape;
     throw;

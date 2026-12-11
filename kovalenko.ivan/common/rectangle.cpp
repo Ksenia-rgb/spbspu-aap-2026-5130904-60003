@@ -2,7 +2,7 @@
 
 #include <stdexcept>
 
-kovalenko::Rectangle::Rectangle(const point_t& center, double width, double height) :
+kovalenko::Rectangle::Rectangle(const point_t& center, double width, double height):
   pos_(center),
   width_(width),
   height_(height)
@@ -19,7 +19,7 @@ double kovalenko::Rectangle::getArea() const
 
 kovalenko::rectangle_t kovalenko::Rectangle::getFrameRect() const
 {
-  return { width_, height_, pos_ };
+  return {width_, height_, pos_};
 }
 
 void kovalenko::Rectangle::move(const point_t& new_pos)

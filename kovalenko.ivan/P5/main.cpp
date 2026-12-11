@@ -38,7 +38,7 @@ namespace kovalenko {
     }
     const double width = right - left;
     const double height = top - bottom;
-    return {width, height,{left + (width * half), bottom + (height * half)}};
+    return {width, height, {left + (width * half), bottom + (height * half)}};
   }
 
   static void printShapes(const Shape* const* shapes, const char* const* names, std::size_t count)
@@ -102,8 +102,7 @@ int main()
     if (!(std::cin >> scale_center.x >> scale_center.y >> factor)) {
       std::cerr << "Error: invalid scaling parameters\n";
       result = kovalenko::input_error_code;
-    }
-    else {
+    } else {
       kovalenko::scaleShapes(shapes, kovalenko::shapes_count, scale_center, factor);
 
       std::cout << "After scaling:\n";

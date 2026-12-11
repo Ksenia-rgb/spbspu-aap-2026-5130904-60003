@@ -38,7 +38,7 @@ namespace kovalenko {
     }
     const double width = right - left;
     const double height = top - bottom;
-    return { width, height,{ left + (width * half), bottom + (height * half) } };
+    return {width, height,{left + (width * half), bottom + (height * half)}};
   }
 
   static void printShapes(const CompositeShape& shapes)
@@ -95,24 +95,21 @@ int main()
     std::cout << "Before scaling:\n";
     kovalenko::printShapes(shapes);
 
-    kovalenko::point_t scale_center = { 0.0, 0.0 };
+    kovalenko::point_t scale_center = {0.0, 0.0};
     double factor = 0.0;
     if (!(std::cin >> scale_center.x >> scale_center.y >> factor)) {
       std::cerr << "Error: invalid scaling parameters\n";
       result = kovalenko::input_error_code;
-    }
-    else {
+    } else {
       kovalenko::scaleShapes(shapes, scale_center, factor);
 
       std::cout << "After scaling:\n";
       kovalenko::printShapes(shapes);
     }
-  }
-  catch (const std::invalid_argument& error) {
+  } catch (const std::invalid_argument& error) {
     std::cerr << "Error: " << error.what() << "\n";
     result = kovalenko::input_error_code;
-  }
-  catch (const std::exception& error) {
+  } catch (const std::exception& error) {
     std::cerr << "Error: " << error.what() << "\n";
     result = kovalenko::internal_error_code;
   }
