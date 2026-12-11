@@ -1,15 +1,13 @@
 #include "rectangle.hpp"
 #include <stdexcept>
 
-namespace boretskii
-{
+namespace boretskii {
   Rectangle::Rectangle(const point_t& pos, double width, double height):
     pos_(pos),
     width_(width),
     height_(height)
   {
-    if (width_ <= 0 || height_ <= 0)
-    {
+    if (width_ <= 0 || height_ <= 0) {
       throw std::invalid_argument("ERROR");
     }
   }
@@ -37,8 +35,7 @@ namespace boretskii
 
   void Rectangle::scale(double k)
   {
-    if (k <= 0)
-    {
+    if (k <= 0) {
       throw std::invalid_argument("ERROR");
     }
     width_ *= k;

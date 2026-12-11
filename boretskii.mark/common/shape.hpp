@@ -3,10 +3,8 @@
 
 #include "base-types.hpp"
 
-namespace boretskii
-{
-  class Shape
-  {
+namespace boretskii {
+  class Shape {
   public:
     virtual ~Shape() = default;
 

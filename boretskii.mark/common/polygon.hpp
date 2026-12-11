@@ -3,10 +3,8 @@
 #include <cstddef>
 #include "shape.hpp"
 
-namespace boretskii
-{
-  class Polygon : public Shape
-  {
+namespace boretskii {
+  class Polygon : public Shape {
   public:
     Polygon(const point_t* vertices, size_t vertices_count);
     Polygon(const Polygon& other);
