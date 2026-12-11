@@ -1,12 +1,6 @@
 #include "bubble.hpp"
-
-#include <cmath>
 #include <stdexcept>
-
-namespace
-{
-  constexpr double diameter_multiplier = 2.0;
-}
+#include <cmath>
 
 namespace boretskii
 {
@@ -15,11 +9,7 @@ namespace boretskii
     geo_center_(geo_center),
     real_center_(real_center)
   {
-    const double dx = real_center_.x - geo_center_.x;
-    const double dy = real_center_.y - geo_center_.y;
-    const double distance_sq = dx * dx + dy * dy;
-
-    if (radius_ <= 0.0 || distance_sq == 0.0 || distance_sq >= radius_ * radius_)
+    if (radius_ <= 0)
     {
       throw std::invalid_argument("ERROR");
     }
@@ -32,20 +22,16 @@ namespace boretskii
 
   rectangle_t Bubble::getFrameRect() const
   {
-    return {diameter_multiplier * radius_, diameter_multiplier * radius_, geo_center_};
+    return {2 * radius_, 2 * radius_, geo_center_};
   }
 
   void Bubble::move(const point_t& point)
   {
-    const double dx = point.x - geo_center_.x;
-    const double dy = point.y - geo_center_.y;
-
-    move(dx, dy);
-  }
-
-  Shape* Bubble::clone() const
-  {
-    return new Bubble(*this);
+    const double dx = geo_center_.x - real_center_.x;
+    const double dy = geo_center_.y - real_center_.y;
+    real_center_ = point;
+    geo_center_.x = point.x + dx;
+    geo_center_.y = point.y + dy;
   }
 
   void Bubble::move(double dx, double dy)
@@ -58,13 +44,17 @@ namespace boretskii
 
   void Bubble::scale(double k)
   {
-    if (k <= 0.0)
+    if (k <= 0)
     {
       throw std::invalid_argument("ERROR");
     }
-
-    real_center_.x = geo_center_.x + k * (real_center_.x - geo_center_.x);
-    real_center_.y = geo_center_.y + k * (real_center_.y - geo_center_.y);
     radius_ *= k;
+    geo_center_.x = real_center_.x + k * (geo_center_.x - real_center_.x);
+    geo_center_.y = real_center_.y + k * (geo_center_.y - real_center_.y);
+  }
+
+  Shape* Bubble::clone() const
+  {
+    return new Bubble(*this);
   }
 }
