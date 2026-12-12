@@ -8,7 +8,7 @@
 namespace bugaev {
 class CompositeShape {
 public:
-  CompositeShape() noexcept;
+  CompositeShape();
   CompositeShape(const CompositeShape &other);
   CompositeShape(CompositeShape &&other) noexcept;
   ~CompositeShape();
@@ -18,13 +18,13 @@ public:
 
   void append(const Shape &shape);
   void preappend(const Shape &shape);
-  void add(const Shape &shape);
+  void add(const Shape &shape, std::size_t index);
 
-  Shape &first() noexcept;
-  const Shape &first() const noexcept;
+  Shape &first();
+  const Shape &first() const;
 
-  Shape &last() noexcept;
-  const Shape &last() const noexcept;
+  Shape &last();
+  const Shape &last() const;
 
   Shape &at(std::size_t index);
   const Shape &at(std::size_t index) const;
