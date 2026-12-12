@@ -13,6 +13,10 @@ namespace lagunov
 
 lagunov::rectangle_t lagunov::getTotalFrame(const CompositeShape& shapes)
 {
+  if (shapes.empty())
+  {
+    throw std::invalid_argument("ERROR: empty composite");
+  }
   const double two = 2.0;
   const rectangle_t start_frame = shapes.first().getFrameRect();
   double min_x = start_frame.pos.x - start_frame.width / two;
@@ -43,6 +47,11 @@ lagunov::rectangle_t lagunov::getTotalFrame(const CompositeShape& shapes)
 
 void lagunov::printInfo(const CompositeShape& shapes)
 {
+  if (shapes.empty())
+  {
+    std::cout << "Empty composite\n";
+    return;
+  }
   double total_area = 0.0;
   for (size_t i = 0; i < shapes.size(); ++i)
   {

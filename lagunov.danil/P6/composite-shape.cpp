@@ -5,7 +5,9 @@ lagunov::CompositeShape::CompositeShape():
   size_{0}
 {}
 
-lagunov::CompositeShape::CompositeShape(const CompositeShape& other)
+lagunov::CompositeShape::CompositeShape(const CompositeShape& other):
+  shapes_{nullptr},
+  size_{0}
 {
   if (other.empty())
   {
@@ -143,7 +145,7 @@ const lagunov::Shape& lagunov::CompositeShape::last() const
 
 lagunov::Shape& lagunov::CompositeShape::at(size_t index)
 {
-  if (index >= size_)
+  if (index >= size_ || empty())
   {
     throw std::out_of_range("ERROR: index is out of range");
   }
@@ -153,7 +155,7 @@ lagunov::Shape& lagunov::CompositeShape::at(size_t index)
 
 const lagunov::Shape& lagunov::CompositeShape::at(size_t index) const
 {
-  if (index >= size_)
+  if (index >= size_ || empty())
   {
     throw std::out_of_range("ERROR: index is out of range");
   }
@@ -180,7 +182,7 @@ void lagunov::CompositeShape::remove(size_t index)
 
   delete shapes_[index];
 
-  for (size_t i = index; i < size_; ++i)
+  for (size_t i = index; i < size_ - 1; ++i)
   {
     shapes_[i] = shapes_[i + 1];
   }
