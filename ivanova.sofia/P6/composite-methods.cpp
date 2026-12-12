@@ -70,6 +70,10 @@ namespace ivanova
 
   void printCompositeInfo(const CompositeShape& composite)
   {
+    if (composite.empty())
+    {
+      throw std::invalid_argument("Error: composite is empty\n");
+    }
     for (std::size_t i = 0; i < composite.size(); ++i)
     {
       const Shape& current = composite.at(i);
