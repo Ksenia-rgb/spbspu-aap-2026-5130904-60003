@@ -30,53 +30,40 @@ namespace ivanova
 
 int main()
 {
-  using namespace ivanova;
-
-  CompositeShape composite;
-  const point_t pts[] = {{poly_x1, poly_y1}, {poly_x2, poly_y2}, {poly_x3, poly_y3}};
-
+  ivanova::CompositeShape composite;
   try
   {
-    const Rectangle rect(rect_width, rect_height, {rect_x, rect_y});
-    const Ellipse ellipse(ellipse_r1, ellipse_r2, {ellipse_x, ellipse_y});
-    const Polygon poly(pts, 3);
+    const ivanova::Rectangle rect(ivanova::rect_width, ivanova::rect_height, {ivanova::rect_x, ivanova::rect_y});
+    const ivanova::Ellipse ellipse(ivanova::ellipse_r1, ivanova::ellipse_r2, {ivanova::ellipse_x, ivanova::ellipse_y});
+    const ivanova::point_t pts[] = {{ivanova::poly_x1, ivanova::poly_y1}, {ivanova::poly_x2, ivanova::poly_y2}, {ivanova::poly_x3, ivanova::poly_y3}};
+    const ivanova::Polygon poly(pts, 3);
 
     composite.append(rect);
     composite.preappend(ellipse);
     composite.add(poly, composite.size());
+
+    std::cout << "Before scaling:\n";
+    ivanova::printCompositeInfo(composite);
+
+    double point_x = 0.0;
+    double point_y = 0.0;
+    double factor = 0.0;
+
+    std::cout << "Enter center X, Y and scale factor: ";
+    if (!(std::cin >> point_x >> point_y >> factor))
+    {
+      std::cerr << "Error: wrong input\n";
+      return 1;
+    }
+    ivanova::scaleCompositeAroundPoint(composite, {point_x, point_y}, factor);
+
+    std::cout << "\nAfter scaling:\n";
+    ivanova::printCompositeInfo(composite);
   }
   catch (const std::exception& e)
   {
     std::cerr << "Error: " << e.what() << '\n';
     return 1;
   }
-
-  std::cout << "Before scaling:\n";
-  printCompositeInfo(composite);
-
-  double point_x = 0.0;
-  double point_y = 0.0;
-  double factor = 0.0;
-
-  std::cout << "Enter center X, Y and scale factor: ";
-  if (!(std::cin >> point_x >> point_y >> factor))
-  {
-    std::cerr << "Error: wrong input\n";
-    return 1;
-  }
-
-  try
-  {
-    scaleCompositeAroundPoint(composite, {point_x, point_y}, factor);
-  }
-  catch (const std::exception& e)
-  {
-    std::cerr << "Error: " << e.what() << '\n';
-    return 1;
-  }
-
-  std::cout << "\nAfter scaling:\n";
-  printCompositeInfo(composite);
-
   return 0;
 }
