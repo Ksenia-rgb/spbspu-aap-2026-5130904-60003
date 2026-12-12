@@ -4,13 +4,20 @@
 
 polohov::CompositeShape::CompositeShape() noexcept:
   shapes_(nullptr),
-  size_(0)
+  size_(0),
+  capacity_(0)
 {}
 
 polohov::CompositeShape::CompositeShape(const CompositeShape &other):
-  shapes_(other.size_ == 0 ? nullptr : new Shape *[other.size_]{}),
-  size_(other.size_)
+  shapes_(nullptr),
+  size_(other.size_),
+  capacity_(other.size_)
 {
+  if (size_ != 0)
+  {
+    shapes_ = new Shape *[size_]{};
+  }
+
   try
   {
     for (std::size_t i = 0; i < size_; ++i)
@@ -27,16 +34,19 @@ polohov::CompositeShape::CompositeShape(const CompositeShape &other):
     delete[] shapes_;
     shapes_ = nullptr;
     size_ = 0;
+    capacity_ = 0;
     throw;
   }
 }
 
 polohov::CompositeShape::CompositeShape(CompositeShape &&other) noexcept:
   shapes_(other.shapes_),
-  size_(other.size_)
+  size_(other.size_),
+  capacity_(other.capacity_)
 {
   other.shapes_ = nullptr;
   other.size_ = 0;
+  other.capacity_ = 0;
 }
 
 polohov::CompositeShape::~CompositeShape()
@@ -79,6 +89,7 @@ polohov::CompositeShape &polohov::CompositeShape::operator=(const CompositeShape
 
     shapes_ = new_shapes;
     size_ = other.size_;
+    capacity_ = other.size_;
   }
 
   return *this;
@@ -93,6 +104,8 @@ polohov::CompositeShape &polohov::CompositeShape::operator=(CompositeShape &&oth
     size_ = other.size_;
     other.shapes_ = nullptr;
     other.size_ = 0;
+    capacity_ = other.capacity_;
+    other.capacity_ = 0;
   }
   return *this;
 }
@@ -223,6 +236,7 @@ void polohov::CompositeShape::clear() noexcept
   delete[] shapes_;
   shapes_ = nullptr;
   size_ = 0;
+  capacity_ = 0;
 }
 
 std::size_t polohov::CompositeShape::size() const noexcept
