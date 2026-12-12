@@ -1,94 +1,11 @@
+#include "variants.hpp"
 #include <fstream>
 #include <iostream>
 #include <string>
 
-const int MAX_SIZE = 1000;
-
-int **allocateMatrix(int size_m, int size_n)
+namespace
 {
-  int **const matrix = new int *[size_m];
-
-  try
-  {
-    for (int i = 0; i < size_m; i++)
-    {
-      matrix[i] = new int[size_n];
-    }
-  }
-  catch (...)
-  {
-    for (int i = 0; i < size_m; i++)
-    {
-      delete[] matrix[i];
-    }
-    delete[] matrix;
-    throw;
-  }
-
-  return matrix;
-}
-
-int readMatrix(std::ifstream &input_file, int **const matrix, int size_m, int size_n)
-{
-  for (int i = 0; i < size_m; i++)
-  {
-    for (int j = 0; j < size_n; j++)
-    {
-      if (!(input_file >> matrix[i][j]))
-      {
-        return 1;
-      }
-    }
-  }
-
-  return 0;
-}
-
-void deleteMatrix(int **const matrix, int size_m)
-{
-  for (int i = 0; i < size_m; i++)
-  {
-    delete[] matrix[i];
-  }
-
-  delete[] matrix;
-}
-
-int findLongestRow(int **const matrix, int rows, int cols)
-{
-  int best_row = 1;
-  int max_length = 0;
-
-  for (int i = 0; i < rows; i++)
-  {
-    int current_length = 1;
-
-    for (int j = 1; j < cols; j++)
-    {
-      if (matrix[i][j] == matrix[i][j - 1])
-      {
-        current_length++;
-      }
-      else
-      {
-        current_length = 1;
-      }
-
-      if (current_length > max_length)
-      {
-        max_length = current_length;
-        best_row = i + 1;
-      }
-    }
-
-    if (max_length == 0)
-    {
-      max_length = 1;
-      best_row = i + 1;
-    }
-  }
-
-  return best_row;
+  const int MAX_SIZE = 1000;
 }
 
 int main(int argc, char *argv[])
@@ -143,81 +60,31 @@ int main(int argc, char *argv[])
   }
 
   int best_row = 1;
+  bool success = false;
 
-  if (mode == "1")
+  try
   {
-    static int matrix[MAX_SIZE][MAX_SIZE];
-
-    for (int i = 0; i < rows; i++)
+    if (mode == "1")
     {
-      for (int j = 0; j < cols; j++)
-      {
-        if (!(input_file >> matrix[i][j]))
-        {
-          std::cerr << "Invalid matrix data\n";
-          return 1;
-        }
-      }
+      success = processStaticVariant(input_file, rows, cols, best_row);
     }
-
-    int max_length = 0;
-
-    for (int i = 0; i < rows; i++)
+    else
     {
-      int current_length = 1;
-
-      for (int j = 1; j < cols; j++)
-      {
-        if (matrix[i][j] == matrix[i][j - 1])
-        {
-          current_length++;
-        }
-        else
-        {
-          current_length = 1;
-        }
-
-        if (current_length > max_length)
-        {
-          max_length = current_length;
-          best_row = i + 1;
-        }
-      }
-
-      if (max_length == 0)
-      {
-        max_length = 1;
-        best_row = i + 1;
-      }
+      success = processDynamicVariant(input_file, rows, cols, best_row);
     }
   }
-  else
+  catch (...)
   {
-    int **matrix = nullptr;
+    std::cerr << "Memory allocation failed\n";
+    return 1;
+  }
 
-    try
-    {
-      matrix = allocateMatrix(rows, cols);
-    }
-    catch (...)
-    {
-      std::cerr << "Memory allocation failed\n";
-      return 1;
-    }
-
-    if (readMatrix(input_file, matrix, rows, cols) != 0)
-    {
-      deleteMatrix(matrix, rows);
-      std::cerr << "Invalid matrix data\n";
-      return 1;
-    }
-
-    best_row = findLongestRow(matrix, rows, cols);
-
-    deleteMatrix(matrix, rows);
+  if (!success)
+  {
+    std::cerr << "Invalid matrix data\n";
+    return 1;
   }
 
   output_file << best_row << '\n';
-
   return 0;
 }
