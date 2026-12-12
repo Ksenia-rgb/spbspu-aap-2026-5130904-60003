@@ -28,16 +28,16 @@ namespace ivanova
 
     Shape& at(std::size_t index);
     const Shape& at(std::size_t index) const;
-    Shape& get(std::size_t index);
-    const Shape& get(std::size_t index) const;
+    Shape& get(std::size_t index) noexcept;
+    const Shape& get(std::size_t index) const noexcept;
 
     void remove(std::size_t index);
     void dropFirst();
     void dropLast();
-    void clear();
+    void clear() noexcept;
 
-    std::size_t size() const;
-    bool empty() const;
+    std::size_t size() const noexcept;
+    bool empty() const noexcept;
 
   private:
     std::size_t size_;
