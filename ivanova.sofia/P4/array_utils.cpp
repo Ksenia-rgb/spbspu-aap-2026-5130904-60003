@@ -13,14 +13,14 @@ char *ivanova::expandString(char *str, size_t length, size_t new_capacity)
     delete[] str;
     return newStr;
   }
-  catch (const std::bad_alloc&)
+  catch (const std::bad_alloc &)
   {
     delete[] str;
     throw;
   }
 }
 
-void ivanova::freeStrings(char *first, char *second, char *third)
+void ivanova::freeStrings(const char *first, const char *second, const char *third)
 {
   delete[] first;
   delete[] second;

@@ -46,7 +46,7 @@ int main()
 
     ivanova::freeStrings(input, result1, result2);
   }
-  catch (const std::bad_alloc&)
+  catch (const std::bad_alloc &)
   {
     ivanova::freeStrings(input, result1, result2);
     std::cerr << "Memory allocation error\n";
