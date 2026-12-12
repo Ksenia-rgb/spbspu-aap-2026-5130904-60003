@@ -1,7 +1,8 @@
 #include "sequence.hpp"
 #include <iostream>
 
-namespace {
+namespace polohov
+{
   const int MAX_NUM = 100;
 }
 
@@ -40,7 +41,8 @@ int lengthOfSeq()
   {
     std::cerr << "Cannot calculate decreasing fragment length\n";
     error_code = 2;
-  } else
+  }
+  else
   {
     for (int i = 0; i < length_arr; i++)
     {
