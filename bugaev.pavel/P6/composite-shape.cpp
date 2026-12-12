@@ -4,10 +4,15 @@
 #include <stdexcept>
 #include <utility>
 
-bugaev::CompositeShape::CompositeShape() : shapes_(nullptr), size_(0) {}
+bugaev::CompositeShape::CompositeShape():
+  shapes_(nullptr),
+  size_(0)
+{}
 
-bugaev::CompositeShape::CompositeShape(const CompositeShape &other)
-    : shapes_(nullptr), size_(0) {
+bugaev::CompositeShape::CompositeShape(const CompositeShape &other):
+  shapes_(nullptr),
+  size_(0)
+{
   if (other.size_ == 0) {
     return;
   }
@@ -24,16 +29,21 @@ bugaev::CompositeShape::CompositeShape(const CompositeShape &other)
   }
 }
 
-bugaev::CompositeShape::CompositeShape(CompositeShape &&other) noexcept
-    : shapes_(other.shapes_), size_(other.size_) {
+bugaev::CompositeShape::CompositeShape(CompositeShape &&other) noexcept:
+  shapes_(other.shapes_),
+  size_(other.size_)
+{
   other.shapes_ = nullptr;
   other.size_ = 0;
 }
 
-bugaev::CompositeShape::~CompositeShape() { clear(); }
+bugaev::CompositeShape::~CompositeShape()
+{
+  clear();
+}
 
-bugaev::CompositeShape &
-bugaev::CompositeShape::operator=(const CompositeShape &other) {
+bugaev::CompositeShape &bugaev::CompositeShape::operator=(const CompositeShape &other)
+{
   if (this != &other) {
     CompositeShape temp(other);
     swap(temp);
@@ -42,8 +52,8 @@ bugaev::CompositeShape::operator=(const CompositeShape &other) {
   return *this;
 }
 
-bugaev::CompositeShape &
-bugaev::CompositeShape::operator=(CompositeShape &&other) noexcept {
+bugaev::CompositeShape &bugaev::CompositeShape::operator=(CompositeShape &&other) noexcept
+{
   if (this != &other) {
     clear();
     swap(other);
@@ -52,11 +62,18 @@ bugaev::CompositeShape::operator=(CompositeShape &&other) noexcept {
   return *this;
 }
 
-void bugaev::CompositeShape::append(const Shape &shape) { add(shape, size_); }
+void bugaev::CompositeShape::append(const Shape &shape)
+{
+  add(shape, size_);
+}
 
-void bugaev::CompositeShape::preappend(const Shape &shape) { add(shape, 0); }
+void bugaev::CompositeShape::preappend(const Shape &shape)
+{
+  add(shape, 0);
+}
 
-void bugaev::CompositeShape::add(const Shape &shape, std::size_t index) {
+void bugaev::CompositeShape::add(const Shape &shape, std::size_t index)
+{
   if (index > size_) {
     throw std::out_of_range("CompositeShape index is out of range");
   }
@@ -86,11 +103,18 @@ void bugaev::CompositeShape::add(const Shape &shape, std::size_t index) {
   ++size_;
 }
 
-bugaev::Shape &bugaev::CompositeShape::first() { return at(0); }
+bugaev::Shape &bugaev::CompositeShape::first()
+{
+  return at(0);
+}
 
-const bugaev::Shape &bugaev::CompositeShape::first() const { return at(0); }
+const bugaev::Shape &bugaev::CompositeShape::first() const
+{
+  return at(0);
+}
 
-bugaev::Shape &bugaev::CompositeShape::last() {
+bugaev::Shape &bugaev::CompositeShape::last()
+{
   if (empty()) {
     throw std::out_of_range("CompositeShape is empty");
   }
@@ -98,7 +122,8 @@ bugaev::Shape &bugaev::CompositeShape::last() {
   return at(size_ - 1);
 }
 
-const bugaev::Shape &bugaev::CompositeShape::last() const {
+const bugaev::Shape &bugaev::CompositeShape::last() const
+{
   if (empty()) {
     throw std::out_of_range("CompositeShape is empty");
   }
@@ -106,7 +131,8 @@ const bugaev::Shape &bugaev::CompositeShape::last() const {
   return at(size_ - 1);
 }
 
-bugaev::Shape &bugaev::CompositeShape::at(std::size_t index) {
+bugaev::Shape &bugaev::CompositeShape::at(std::size_t index)
+{
   if (index >= size_) {
     throw std::out_of_range("CompositeShape index is out of range");
   }
@@ -114,7 +140,8 @@ bugaev::Shape &bugaev::CompositeShape::at(std::size_t index) {
   return *shapes_[index];
 }
 
-const bugaev::Shape &bugaev::CompositeShape::at(std::size_t index) const {
+const bugaev::Shape &bugaev::CompositeShape::at(std::size_t index) const
+{
   if (index >= size_) {
     throw std::out_of_range("CompositeShape index is out of range");
   }
@@ -122,16 +149,18 @@ const bugaev::Shape &bugaev::CompositeShape::at(std::size_t index) const {
   return *shapes_[index];
 }
 
-bugaev::Shape &bugaev::CompositeShape::get(std::size_t index) noexcept {
+bugaev::Shape &bugaev::CompositeShape::get(std::size_t index) noexcept
+{
   return *shapes_[index];
 }
 
-const bugaev::Shape &
-bugaev::CompositeShape::get(std::size_t index) const noexcept {
+const bugaev::Shape &bugaev::CompositeShape::get(std::size_t index) const noexcept
+{
   return *shapes_[index];
 }
 
-void bugaev::CompositeShape::remove(std::size_t index) {
+void bugaev::CompositeShape::remove(std::size_t index)
+{
   if (index >= size_) {
     throw std::out_of_range("CompositeShape index is out of range");
   }
@@ -150,9 +179,13 @@ void bugaev::CompositeShape::remove(std::size_t index) {
   }
 }
 
-void bugaev::CompositeShape::dropFirst() { remove(0); }
+void bugaev::CompositeShape::dropFirst()
+{
+  remove(0);
+}
 
-void bugaev::CompositeShape::dropLast() {
+void bugaev::CompositeShape::dropLast()
+{
   if (empty()) {
     throw std::out_of_range("CompositeShape is empty");
   }
@@ -160,7 +193,8 @@ void bugaev::CompositeShape::dropLast() {
   remove(size_ - 1);
 }
 
-void bugaev::CompositeShape::clear() {
+void bugaev::CompositeShape::clear()
+{
   for (std::size_t i = 0; i < size_; ++i) {
     delete shapes_[i];
   }
@@ -170,11 +204,18 @@ void bugaev::CompositeShape::clear() {
   size_ = 0;
 }
 
-std::size_t bugaev::CompositeShape::size() const { return size_; }
+std::size_t bugaev::CompositeShape::size() const
+{
+  return size_;
+}
 
-bool bugaev::CompositeShape::empty() const { return size_ == 0; }
+bool bugaev::CompositeShape::empty() const
+{
+  return size_ == 0;
+}
 
-void bugaev::CompositeShape::swap(CompositeShape &other) noexcept {
+void bugaev::CompositeShape::swap(CompositeShape &other) noexcept
+{
   std::swap(shapes_, other.shapes_);
   std::swap(size_, other.size_);
 }
