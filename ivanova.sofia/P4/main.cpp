@@ -7,9 +7,9 @@
 
 int main()
 {
-  char* input = nullptr;
-  char* result1 = nullptr;
-  char* result2 = nullptr;
+  char *input = nullptr;
+  char *result1 = nullptr;
+  char *result2 = nullptr;
 
   try
   {
@@ -46,7 +46,7 @@ int main()
 
     ivanova::freeStrings(input, result1, result2);
   }
-  catch (const std::bad_alloc &)
+  catch (const std::bad_alloc&)
   {
     ivanova::freeStrings(input, result1, result2);
     std::cerr << "Memory allocation error\n";

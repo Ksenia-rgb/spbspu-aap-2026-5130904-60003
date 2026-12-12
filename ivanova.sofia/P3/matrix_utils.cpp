@@ -2,7 +2,7 @@
 
 int **ivanova::allocateMatrix(int rows, int cols)
 {
-  int **const m = new int*[rows]();
+  int **const m = new int *[rows]();
   try
   {
     for (int i = 0; i < rows; ++i)
@@ -22,7 +22,7 @@ int **ivanova::allocateMatrix(int rows, int cols)
   return m;
 }
 
-void ivanova::freeMatrix(int** m, int rows)
+void ivanova::freeMatrix(int **m, int rows)
 {
   if (m == nullptr)
   {
@@ -35,7 +35,7 @@ void ivanova::freeMatrix(int** m, int rows)
   delete[] m;
 }
 
-bool ivanova::readMatrix(std::istream &in, int** m, int rows, int cols)
+bool ivanova::readMatrix(std::istream &in, int **m, int rows, int cols)
 {
   for (int i = 0; i < rows; i++)
   {
@@ -50,7 +50,7 @@ bool ivanova::readMatrix(std::istream &in, int** m, int rows, int cols)
   return true;
 }
 
-void ivanova::writeMatrix(std::ostream &out, int** m, int rows, int cols)
+void ivanova::writeMatrix(std::ostream &out, int **m, int rows, int cols)
 {
   for (int i = 0; i < rows; i++)
   {

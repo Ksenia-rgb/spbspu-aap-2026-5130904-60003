@@ -4,16 +4,16 @@
 
 int main()
 {
-  int tripleCounter = 0;
-  int minElementsCounter = 0;
+  int triple_counter = 0;
+  int min_elements_counter = 0;
 
-  if (ivanova::processSequence(std::cin, tripleCounter, minElementsCounter) != 0)
+  if (ivanova::processSequence(std::cin, triple_counter, min_elements_counter) != 0)
   {
     return 1;
   }
 
-  std::cout << tripleCounter << "\n";
-  std::cout << minElementsCounter << "\n";
+  std::cout << triple_counter << "\n";
+  std::cout << min_elements_counter << "\n";
 
   return 0;
 }

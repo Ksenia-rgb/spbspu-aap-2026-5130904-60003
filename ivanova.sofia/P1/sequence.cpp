@@ -1,58 +1,74 @@
 #include "sequence.hpp"
+
 #include <iostream>
+
 #include "pythagoras.hpp"
 
-int ivanova::processSequence(std::istream &in, int &tripleCounter, int &minElementsCounter)
+int ivanova::processSequence(std::istream &in, int &triple_counter, int &min_elements_counter)
 {
-  tripleCounter = 0;
-  minElementsCounter = 0;
+  triple_counter = 0;
+  min_elements_counter = 0;
 
   int x = 0;
   int y = 0;
   int z = 0;
 
-  int minNum = 0;
+  int min_num = 0;
 
-  if (!(in >> x)) {
+  if (!(in >> x))
+  {
     std::cerr << "ERROR: x must be a number" << "\n";
     return 1;
   }
 
-  if (x != 0) {
-    minNum = x;
-    minElementsCounter = 1;
+  if (x != 0)
+  {
+    min_num = x;
+    min_elements_counter = 1;
 
-    if (!(in >> y)) {
+    if (!(in >> y))
+    {
       std::cerr << "ERROR: y must be a number" << "\n";
       return 1;
     }
 
-    if (y != 0) {
-      if (y < minNum) {
-        minNum = y;
-        minElementsCounter = 1;
-      } else if (y == minNum) {
-        minElementsCounter++;
+    if (y != 0)
+    {
+      if (y < min_num)
+      {
+        min_num = y;
+        min_elements_counter = 1;
+      }
+      else if (y == min_num)
+      {
+        min_elements_counter++;
       }
 
-      while (true) {
-        if (!(in >> z)) {
+      while (true)
+      {
+        if (!(in >> z))
+        {
           std::cerr << "ERROR: z must be a number" << "\n";
           return 1;
         }
-        if (z == 0) {
+        if (z == 0)
+        {
           break;
         }
 
-        if (z < minNum) {
-          minNum = z;
-          minElementsCounter = 1;
-        } else if (z == minNum) {
-          minElementsCounter++;
+        if (z < min_num)
+        {
+          min_num = z;
+          min_elements_counter = 1;
+        }
+        else if (z == min_num)
+        {
+          min_elements_counter++;
         }
 
-        if (isPythagoreanTriple(x, y, z)) {
-          tripleCounter++;
+        if (isPythagoreanTriple(x, y, z))
+        {
+          triple_counter++;
         }
 
         x = y;

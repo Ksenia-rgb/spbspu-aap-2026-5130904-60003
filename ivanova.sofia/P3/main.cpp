@@ -67,20 +67,20 @@ int main(int argc, char* argv[])
     }
 
     int matrix[MAX_SIZE][MAX_SIZE]{};
-    int* rowPtrs[MAX_SIZE]{};
+    int* row_ptrs[MAX_SIZE]{};
     for (int i = 0; i < rows; i++)
     {
-      rowPtrs[i] = matrix[i];
+      row_ptrs[i] = matrix[i];
     }
 
-    if (!ivanova::readMatrix(in, rowPtrs, rows, cols))
+    if (!ivanova::readMatrix(in, row_ptrs, rows, cols))
     {
       std::cerr << "Error reading matrix element\n";
       return 2;
     }
 
-    ivanova::spiralFromLeftBottom(rowPtrs, rows, cols);
-    ivanova::writeMatrix(out, rowPtrs, rows, cols);
+    ivanova::spiralFromLeftBottom(row_ptrs, rows, cols);
+    ivanova::writeMatrix(out, row_ptrs, rows, cols);
   }
 
   else if (mode == 2)

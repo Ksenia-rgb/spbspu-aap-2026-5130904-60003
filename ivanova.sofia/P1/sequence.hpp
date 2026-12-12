@@ -5,7 +5,7 @@
 
 namespace ivanova
 {
-  int processSequence(std::istream &in, int &tripleCounter, int &minElementsCounter);
+  int processSequence(std::istream &in, int &triple_counter, int &min_elements_counter);
 }
 
 #endif

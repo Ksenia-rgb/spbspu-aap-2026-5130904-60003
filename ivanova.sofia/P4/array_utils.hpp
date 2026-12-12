@@ -5,7 +5,7 @@
 
 namespace ivanova
 {
-  char* expandString(char *str, size_t length, size_t newCapacity);
+  char *expandString(char *str, size_t length, size_t new_capacity);
   void freeStrings(char *first, char *second, char *third);
 }
 
