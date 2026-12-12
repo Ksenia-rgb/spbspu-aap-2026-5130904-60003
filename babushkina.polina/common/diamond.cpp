@@ -17,6 +17,11 @@ namespace babushkina
     }
   }
 
+  Diamond* Diamond::clone() const
+  {
+    return new Diamond(*this);
+  }
+
   double Diamond::getArea() const
   {
     return (d1_ * d2_) * HALF;
@@ -27,7 +32,7 @@ namespace babushkina
     return {d1_, d2_, center_};
   }
 
-  void Diamond::move(const point_t &new_pos)
+  void Diamond::move(const point_t& new_pos)
   {
     center_ = new_pos;
   }
