@@ -1,5 +1,6 @@
 #include "array_utils.hpp"
 #include <cstring>
+#include <new>
 
 char* ivanova::expandString(char* str, size_t length, size_t newCapacity)
 {
