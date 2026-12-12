@@ -15,7 +15,9 @@ polohov::CompositeShape::CompositeShape(const CompositeShape &other):
 {
   if (size_ != 0)
   {
-    shapes_ = new Shape *[size_]{};
+    shapes_ = new Shape *[size_]
+    {
+    };
   }
 
   try
