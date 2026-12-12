@@ -32,6 +32,11 @@ void lagunov::Rectangle::move(double dx, double dy)
   rect_.pos.y += dy;
 }
 
+lagunov::Shape* lagunov::Rectangle::clone() const
+{
+  return new lagunov::Rectangle(*this);
+}
+
 void lagunov::Rectangle::scaleUnsafely(double ratio)
 {
   rect_.width *= ratio;
