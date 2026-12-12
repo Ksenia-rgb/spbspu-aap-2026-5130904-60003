@@ -106,7 +106,7 @@ int main()
     const double ring_r1 = 3.0;
     const double ring_r2 = 1.0;
     const lagunov::point_t ring_center{3.0, 2.0};
-    shapes.append(lagunov::Ring(ring_r1, ring_r2, ring_center));
+    shapes.add(1, lagunov::Ring(ring_r1, ring_r2, ring_center));
 
     std::cout << "Before scale:\n";
     lagunov::printInfo(shapes);

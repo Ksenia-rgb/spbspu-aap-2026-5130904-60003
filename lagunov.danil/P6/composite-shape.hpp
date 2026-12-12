@@ -39,6 +39,7 @@ namespace lagunov
   private:
     Shape** shapes_;
     size_t size_;
+    size_t capacity_;
   };
 }
 

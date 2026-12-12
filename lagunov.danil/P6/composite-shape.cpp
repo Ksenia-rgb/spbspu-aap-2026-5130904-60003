@@ -2,12 +2,14 @@
 
 lagunov::CompositeShape::CompositeShape():
   shapes_{nullptr},
-  size_{0}
+  size_{0},
+  capacity_{0}
 {}
 
 lagunov::CompositeShape::CompositeShape(const CompositeShape& other):
   shapes_{nullptr},
-  size_{0}
+  size_{0},
+  capacity_{0}
 {
   if (other.empty())
   {
@@ -15,9 +17,10 @@ lagunov::CompositeShape::CompositeShape(const CompositeShape& other):
   }
   else
   {
-    shapes_ = new Shape* [other.size_]
+    shapes_ = new Shape* [other.capacity_]
     {
     };
+    capacity_ = other.capacity_;
   }
 
   try
@@ -50,10 +53,12 @@ lagunov::CompositeShape& lagunov::CompositeShape::operator=(const CompositeShape
 
 lagunov::CompositeShape::CompositeShape(CompositeShape&& other) noexcept:
   shapes_{other.shapes_},
-  size_{other.size_}
+  size_{other.size_},
+  capacity_{other.capacity_}
 {
   other.shapes_ = nullptr;
   other.size_ = 0;
+  other.capacity_ = 0;
 }
 
 lagunov::CompositeShape& lagunov::CompositeShape::operator=(CompositeShape&& other) noexcept
@@ -67,8 +72,10 @@ lagunov::CompositeShape& lagunov::CompositeShape::operator=(CompositeShape&& oth
 
   shapes_ = other.shapes_;
   size_ = other.size_;
+  capacity_ = other.capacity_;
   other.shapes_ = nullptr;
   other.size_ = 0;
+  other.capacity_ = 0;
 
   return *this;
 }
@@ -95,32 +102,59 @@ void lagunov::CompositeShape::add(size_t index, const lagunov::Shape& shape)
     throw std::out_of_range("ERROR: index is out of range");
   }
 
-  Shape** const newShapes = new Shape* [size_ + 1]
+  if (size_ == capacity_)
   {
-  };
+    if (capacity_ == 0)
+    {
+      ++capacity_;
+    }
+    else
+    {
+      capacity_ *= 2;
+    }
+    Shape** const newShapes = new Shape* [capacity_]
+    {
+    };
 
-  try
-  {
-    newShapes[index] = shape.clone();
-  }
-  catch (const std::exception& e)
-  {
-    delete[] newShapes;
-    throw;
-  }
+    try
+    {
+      newShapes[index] = shape.clone();
+    }
+    catch (const std::exception& e)
+    {
+      delete[] newShapes;
+      throw;
+    }
 
-  for (size_t i = 0; i < index; i++)
-  {
-    newShapes[i] = shapes_[i];
-  }
-  for (size_t i = index; i < size_; i++)
-  {
-    newShapes[i + 1] = shapes_[i];
-  }
+    for (size_t i = 0; i < index; i++)
+    {
+      newShapes[i] = shapes_[i];
+    }
+    for (size_t i = index; i < size_; i++)
+    {
+      newShapes[i + 1] = shapes_[i];
+    }
 
-  delete[] shapes_;
-  shapes_ = newShapes;
-  ++size_;
+    delete[] shapes_;
+    shapes_ = newShapes;
+    ++size_;
+  }
+  else
+  {
+    for (size_t i = size_; i > index; --i)
+    {
+      shapes_[i] = shapes_[i - 1];
+    }
+    try
+    {
+      shapes_[index] = shape.clone();
+    }
+    catch (const std::exception& e)
+    {
+      throw;
+    }
+    ++size_;
+  }
 }
 
 lagunov::Shape& lagunov::CompositeShape::first()
@@ -211,6 +245,7 @@ void lagunov::CompositeShape::clear() noexcept
   delete[] shapes_;
   shapes_ = nullptr;
   size_ = 0;
+  capacity_ = 0;
 }
 
 size_t lagunov::CompositeShape::size() const noexcept
