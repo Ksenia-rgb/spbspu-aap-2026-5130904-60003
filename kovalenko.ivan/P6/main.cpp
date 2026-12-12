@@ -24,6 +24,9 @@ namespace kovalenko {
 
   static rectangle_t getTotalFrameRect(const CompositeShape& shapes)
   {
+    if (shapes.empty()) {
+      return {0.0, 0.0, {0.0, 0.0}};
+    }
     const rectangle_t first_frame = shapes.first().getFrameRect();
     double left = first_frame.pos.x - (first_frame.width * half);
     double right = first_frame.pos.x + (first_frame.width * half);
@@ -43,6 +46,10 @@ namespace kovalenko {
 
   static void printShapes(const CompositeShape& shapes)
   {
+    if (shapes.empty()) {
+      std::cout << "Composite shape is empty!!";
+      return;
+    }
     double total_area = 0.0;
     for (std::size_t i = 0; i < shapes.size(); ++i) {
       const Shape& shape = shapes.get(i);
@@ -87,10 +94,27 @@ int main()
     const std::size_t diamond_position = 1;
 
     kovalenko::CompositeShape shapes;
-    shapes.append(new kovalenko::Rectangle({rectangle_x, rectangle_y}, rectangle_width, rectangle_height));
-    shapes.preappend(new kovalenko::Square({square_x, square_y}, square_side));
-    const kovalenko::point_t diamond_center = {diamond_x, diamond_y};
-    shapes.add(diamond_position, new kovalenko::Diamond(diamond_center, diamond_horizontal, diamond_vertical));
+    kovalenko::Shape* rect = new kovalenko::Rectangle({rectangle_x, rectangle_y}, rectangle_width, rectangle_height);
+    try {
+      shapes.append(rect);
+    } catch {
+      delete rect;
+      throw;
+    }
+    kovalenko::Shape* square = new kovalenko::Square({square_x, square_y }, square_side);
+    try {
+      shapes.preappend(square);
+    } catch {
+      delete square;
+      throw;
+    }
+    kovalenko::Shape* diamond = new kovalenko::Diamond(diamond_center, diamond_horizontal, diamond_vertical);
+    try {
+      shapes.add(diamond_position, diamond);
+    } catch {
+      delete diamond;
+      throw;
+    }
 
     std::cout << "Before scaling:\n";
     kovalenko::printShapes(shapes);

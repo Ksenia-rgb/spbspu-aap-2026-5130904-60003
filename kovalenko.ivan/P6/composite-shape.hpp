@@ -20,10 +20,10 @@ namespace kovalenko {
     void append(Shape* shape);
     void add(std::size_t index, Shape* shape);
 
-    Shape& first() noexcept;
-    const Shape& first() const noexcept;
-    Shape& last() noexcept;
-    const Shape& last() const noexcept;
+    Shape& first();
+    const Shape& first() const;
+    Shape& last();
+    const Shape& last() const;
     Shape& get(std::size_t index) noexcept;
     const Shape& get(std::size_t index) const noexcept;
 

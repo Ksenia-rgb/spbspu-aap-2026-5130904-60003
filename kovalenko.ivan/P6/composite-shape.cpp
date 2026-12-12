@@ -72,7 +72,6 @@ void kovalenko::CompositeShape::add(std::size_t index, Shape* shape)
     }
     new_shapes = new Shape*[size_ + 1];
   } catch (...) {
-    delete shape;
     throw;
   }
   for (std::size_t i = 0; i < index; ++i) {
@@ -87,23 +86,35 @@ void kovalenko::CompositeShape::add(std::size_t index, Shape* shape)
   ++size_;
 }
 
-kovalenko::Shape& kovalenko::CompositeShape::first() noexcept
+kovalenko::Shape& kovalenko::CompositeShape::first()
 {
+  if (empty()) {
+    throw std::out_of_range("Composite shape is empty")
+  }
   return *shapes_[0];
 }
 
-const kovalenko::Shape& kovalenko::CompositeShape::first() const noexcept
+const kovalenko::Shape& kovalenko::CompositeShape::first() const
 {
+  if (empty()) {
+    throw std::out_of_range("Composite shape is empty");
+  }
   return *shapes_[0];
 }
 
-kovalenko::Shape& kovalenko::CompositeShape::last() noexcept
+kovalenko::Shape& kovalenko::CompositeShape::last()
 {
+  if (empty()) {
+    throw std::out_of_range("Composite shape is empty");
+  }
   return *shapes_[size_ - 1];
 }
 
-const kovalenko::Shape& kovalenko::CompositeShape::last() const noexcept
+const kovalenko::Shape& kovalenko::CompositeShape::last() const
 {
+  if (empty()) {
+    throw std::out_of_range("Composite shape is empty")
+  }
   return *shapes_[size_ - 1];
 }
 
