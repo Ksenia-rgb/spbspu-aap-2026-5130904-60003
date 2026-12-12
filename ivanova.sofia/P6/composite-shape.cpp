@@ -187,12 +187,12 @@ namespace ivanova
     return *(shapes_[index]);
   }
 
-  Shape& CompositeShape::get(std::size_t index)
+  Shape& CompositeShape::get(std::size_t index) noexcept
   {
     return *(shapes_[index]);
   }
 
-  const Shape& CompositeShape::get(std::size_t index) const
+  const Shape& CompositeShape::get(std::size_t index) const noexcept
   {
     return *(shapes_[index]);
   }
@@ -244,7 +244,7 @@ namespace ivanova
     remove(size_ - 1);
   }
 
-  void CompositeShape::clear()
+  void CompositeShape::clear() noexcept
   {
     for (std::size_t i = 0; i < size_; ++i)
     {
@@ -255,12 +255,12 @@ namespace ivanova
     size_ = 0;
   }
 
-  std::size_t CompositeShape::size() const
+  std::size_t CompositeShape::size() const noexcept
   {
     return size_;
   }
 
-  bool CompositeShape::empty() const
+  bool CompositeShape::empty() const noexcept
   {
     return size_ == 0;
   }
