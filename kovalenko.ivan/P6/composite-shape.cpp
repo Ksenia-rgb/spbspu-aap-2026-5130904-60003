@@ -89,7 +89,7 @@ void kovalenko::CompositeShape::add(std::size_t index, Shape* shape)
 kovalenko::Shape& kovalenko::CompositeShape::first()
 {
   if (empty()) {
-    throw std::out_of_range("Composite shape is empty")
+    throw std::out_of_range("Composite shape is empty");
   }
   return *shapes_[0];
 }
@@ -113,7 +113,7 @@ kovalenko::Shape& kovalenko::CompositeShape::last()
 const kovalenko::Shape& kovalenko::CompositeShape::last() const
 {
   if (empty()) {
-    throw std::out_of_range("Composite shape is empty")
+    throw std::out_of_range("Composite shape is empty");
   }
   return *shapes_[size_ - 1];
 }
