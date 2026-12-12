@@ -4,7 +4,7 @@
 
 #include "pythagoras.hpp"
 
-int ivanova::processSequence(std::istream &in, int &triple_counter, int &min_elements_counter)
+int ivanova::processSequence(int& triple_counter, int& min_elements_counter)
 {
   triple_counter = 0;
   min_elements_counter = 0;
@@ -15,7 +15,7 @@ int ivanova::processSequence(std::istream &in, int &triple_counter, int &min_ele
 
   int min_num = 0;
 
-  if (!(in >> x))
+  if (!(std::cin >> x))
   {
     std::cerr << "ERROR: x must be a number" << "\n";
     return 1;
@@ -26,7 +26,7 @@ int ivanova::processSequence(std::istream &in, int &triple_counter, int &min_ele
     min_num = x;
     min_elements_counter = 1;
 
-    if (!(in >> y))
+    if (!(std::cin >> y))
     {
       std::cerr << "ERROR: y must be a number" << "\n";
       return 1;
@@ -46,7 +46,7 @@ int ivanova::processSequence(std::istream &in, int &triple_counter, int &min_ele
 
       while (true)
       {
-        if (!(in >> z))
+        if (!(std::cin >> z))
         {
           std::cerr << "ERROR: z must be a number" << "\n";
           return 1;
