@@ -63,7 +63,7 @@ int main()
 
     boretskii::CompositeShape comp;
 
-    boretskii::Shape* rect = new boretskii::Rectangle({0.0, 0.0}, rect_w, rect_h);
+    boretskii::Shape* const rect = new boretskii::Rectangle({0.0, 0.0}, rect_w, rect_h);
     try
     {
       comp.append(rect);
@@ -76,7 +76,7 @@ int main()
 
     const boretskii::point_t b_pos = {bubble_x, bubble_y};
     const boretskii::point_t b_real = {bubble_cx, bubble_cy};
-    boretskii::Shape* bubble = new boretskii::Bubble(bubble_r, b_pos, b_real);
+    boretskii::Shape* const bubble = new boretskii::Bubble(bubble_r, b_pos, b_real);
     try
     {
       comp.append(bubble);
@@ -91,7 +91,7 @@ int main()
     const boretskii::point_t p2 = {poly_x2, poly_y2};
     const boretskii::point_t p3 = {poly_x3, poly_y3};
     boretskii::point_t pts[] = {p1, p2, p3};
-    boretskii::Shape* poly = new boretskii::Polygon(pts, 3);
+    boretskii::Shape* const poly = new boretskii::Polygon(pts, 3);
     try
     {
       comp.add(poly, 1);
