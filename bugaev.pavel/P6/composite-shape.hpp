@@ -1,6 +1,6 @@
 
-#ifndef BUGAEV_PAVEL_P6_COMPOSITE_SHAPE_HPP
-#define BUGAEV_PAVEL_P6_COMPOSITE_SHAPE_HPP
+#ifndef COMPOSITE_SHAPE_HPP
+#define COMPOSITE_SHAPE_HPP
 
 #include "shape.hpp"
 #include <cstddef>
