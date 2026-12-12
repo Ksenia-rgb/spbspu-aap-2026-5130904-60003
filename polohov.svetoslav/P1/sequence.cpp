@@ -9,12 +9,12 @@ namespace polohov
 int lengthOfSeq()
 {
   int length_arr = 0;
-  int arr[MAX_NUM];
+  int arr[polohov::MAX_NUM];
   int length = 0;
   bool zero_found = false;
   int error_code = 0;
 
-  for (int i = 0; i < MAX_NUM; i++)
+  for (int i = 0; i < polohov::MAX_NUM; i++)
   {
     if (!(std::cin >> arr[i]))
     {
