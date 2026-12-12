@@ -1,8 +1,6 @@
 #ifndef POLYGON_HPP
 #define POLYGON_HPP
-
 #include <cstddef>
-
 #include "shape.hpp"
 
 namespace boretskii
@@ -10,15 +8,16 @@ namespace boretskii
   class Polygon: public Shape
   {
   public:
+    Polygon(const point_t* vertices, size_t vertices_count);
     Polygon(const Polygon& other);
     Polygon(Polygon&& other) noexcept;
-    Polygon(const point_t* vertices, std::size_t vertices_count);
     ~Polygon() override;
 
     Polygon& operator=(const Polygon& other);
     Polygon& operator=(Polygon&& other) noexcept;
 
     double getArea() const override;
+    Shape* clone() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t& point) override;
     void move(double dx, double dy) override;
@@ -26,7 +25,8 @@ namespace boretskii
 
   private:
     point_t* vertices_;
-    std::size_t vertices_count_;
+    size_t vertices_count_;
+    point_t center_;
   };
 }
 

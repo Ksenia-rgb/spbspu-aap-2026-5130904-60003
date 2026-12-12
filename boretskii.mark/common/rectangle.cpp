@@ -1,5 +1,4 @@
 #include "rectangle.hpp"
-
 #include <stdexcept>
 
 namespace boretskii
@@ -44,5 +43,10 @@ namespace boretskii
     }
     width_ *= k;
     height_ *= k;
+  }
+
+  Shape* Rectangle::clone() const
+  {
+    return new Rectangle(*this);
   }
 }
