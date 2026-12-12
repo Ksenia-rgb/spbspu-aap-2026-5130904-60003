@@ -10,6 +10,11 @@ polohov::Rectangle::Rectangle(const rectangle_t &rectangle):
   }
 }
 
+polohov::Shape *polohov::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}
+
 double polohov::Rectangle::getArea() const
 {
   return rectangle_.width * rectangle_.height;
