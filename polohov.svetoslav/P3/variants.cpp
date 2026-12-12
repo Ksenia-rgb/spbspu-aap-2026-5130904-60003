@@ -52,7 +52,7 @@ bool processStaticVariant(std::ifstream &input_file, int rows, int cols, int &be
 
 bool processDynamicVariant(std::ifstream &input_file, int rows, int cols, int &best_row)
 {
-  int **matrix = allocateMatrix(rows, cols);
+  int **const matrix = allocateMatrix(rows, cols);
 
   try
   {
