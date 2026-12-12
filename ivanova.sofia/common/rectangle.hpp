@@ -23,6 +23,8 @@ namespace ivanova
     void move(double delta_x, double delta_y) override;
 
     void scale(double factor) override;
+
+    Shape* clone() const override;
   };
 }
 

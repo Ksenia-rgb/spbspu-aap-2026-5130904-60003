@@ -26,6 +26,7 @@ namespace ivanova
 
     void scale(double factor) override;
 
+    Shape* clone() const override;
   private:
     size_t count_;
     point_t* ptr_;

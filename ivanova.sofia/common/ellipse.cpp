@@ -46,4 +46,9 @@ namespace ivanova
     r1_ *= factor;
     r2_ *= factor;
   }
+
+  Shape* Ellipse::clone() const
+  {
+    return new Ellipse(*this);
+  }
 }
