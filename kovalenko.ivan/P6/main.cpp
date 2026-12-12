@@ -95,7 +95,7 @@ int main()
 
     kovalenko::CompositeShape shapes;
     kovalenko::Shape* const rect = new kovalenko::Rectangle(
-      {rectangle_x, rectangle_y}, rectangle_width, rectangle_height);
+        {rectangle_x, rectangle_y}, rectangle_width, rectangle_height);
     try {
       shapes.append(rect);
     } catch (...) {
@@ -103,7 +103,7 @@ int main()
       throw;
     }
     kovalenko::Shape* const square = new kovalenko::Square(
-      {square_x, square_y }, square_side);
+        {square_x, square_y }, square_side);
     try {
       shapes.preappend(square);
     } catch (...) {
@@ -111,7 +111,7 @@ int main()
       throw;
     }
     kovalenko::Shape* const diamond = new kovalenko::Diamond(
-      {diamond_x, diamond_y}, diamond_horizontal, diamond_vertical);
+        {diamond_x, diamond_y}, diamond_horizontal, diamond_vertical);
     try {
       shapes.add(diamond_position, diamond);
     } catch (...) {
