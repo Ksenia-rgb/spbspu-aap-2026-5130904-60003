@@ -17,6 +17,8 @@ namespace boretskii
     CompositeShape& operator=(const CompositeShape& other);
     CompositeShape& operator=(CompositeShape&& other) noexcept;
 
+    void swap(CompositeShape& other) noexcept;
+
     double getArea() const override;
     Shape* clone() const override;
     rectangle_t getFrameRect() const override;
@@ -32,21 +34,21 @@ namespace boretskii
     const Shape& first() const;
     Shape& last();
     const Shape& last() const;
-    Shape& get(size_t index);
-    const Shape& get(size_t index) const;
+    Shape& get(size_t index) noexcept;
+    const Shape& get(size_t index) const noexcept;
     Shape& at(size_t index);
     const Shape& at(size_t index) const;
 
     void remove(size_t index);
     void dropFirst();
     void dropLast();
-    void clear();
+    void clear() noexcept;
 
-    size_t size() const;
-    bool empty() const;
+    size_t size() const noexcept;
+    bool empty() const noexcept;
     void reserve(size_t new_capacity);
     void shrink();
-    size_t capacity() const;
+    size_t capacity() const noexcept;
 
   private:
     Shape** shapes_;

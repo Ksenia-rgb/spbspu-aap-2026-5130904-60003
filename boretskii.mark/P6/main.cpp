@@ -63,17 +63,44 @@ int main()
 
     boretskii::CompositeShape comp;
 
-    comp.append(new boretskii::Rectangle({0.0, 0.0}, rect_w, rect_h));
+    boretskii::Shape* rect = new boretskii::Rectangle({0.0, 0.0}, rect_w, rect_h);
+    try
+    {
+      comp.append(rect);
+    }
+    catch (...)
+    {
+      delete rect;
+      throw;
+    }
 
     const boretskii::point_t b_pos = {bubble_x, bubble_y};
     const boretskii::point_t b_real = {bubble_cx, bubble_cy};
-    comp.append(new boretskii::Bubble(bubble_r, b_pos, b_real));
+    boretskii::Shape* bubble = new boretskii::Bubble(bubble_r, b_pos, b_real);
+    try
+    {
+      comp.append(bubble);
+    }
+    catch (...)
+    {
+      delete bubble;
+      throw;
+    }
 
     const boretskii::point_t p1 = {poly_x1, poly_y1};
     const boretskii::point_t p2 = {poly_x2, poly_y2};
     const boretskii::point_t p3 = {poly_x3, poly_y3};
     boretskii::point_t pts[] = {p1, p2, p3};
-    comp.add(new boretskii::Polygon(pts, 3), 1);
+    boretskii::Shape* poly = new boretskii::Polygon(pts, 3);
+    try
+    {
+      comp.add(poly, 1);
+    }
+    catch (...)
+    {
+      delete poly;
+      throw;
+    }
 
     std::cout << "\nBefore scaling:\n";
     std::cout << "Size: " << comp.size() << "\n";

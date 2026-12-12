@@ -1,5 +1,6 @@
 #include "composite-shape.hpp"
 #include <stdexcept>
+#include <utility>
 
 namespace boretskii
 {
@@ -9,16 +10,33 @@ namespace boretskii
     shapes_(nullptr),
     size_(0),
     capacity_(0)
-  {}
+  {
+  }
 
   CompositeShape::CompositeShape(const CompositeShape& other):
-    shapes_(new Shape*[other.capacity_]),
-    size_(other.size_),
-    capacity_(other.capacity_)
+    shapes_(nullptr),
+    size_(0),
+    capacity_(0)
   {
-    for (size_t i = 0; i < size_; ++i)
+    if (other.size_ == 0)
     {
-      shapes_[i] = other.shapes_[i]->clone();
+      return;
+    }
+
+    try
+    {
+      shapes_ = new Shape*[other.capacity_];
+      capacity_ = other.capacity_;
+      for (size_t i = 0; i < other.size_; ++i)
+      {
+        shapes_[i] = other.shapes_[i]->clone();
+        ++size_;
+      }
+    }
+    catch (...)
+    {
+      clear();
+      throw;
     }
   }
 
@@ -34,32 +52,15 @@ namespace boretskii
 
   CompositeShape::~CompositeShape()
   {
-    for (size_t i = 0; i < size_; ++i)
-    {
-      delete shapes_[i];
-    }
-    delete[] shapes_;
+    clear();
   }
 
   CompositeShape& CompositeShape::operator=(const CompositeShape& other)
   {
     if (this != &other)
     {
-      Shape** const new_shapes = new Shape*[other.capacity_];
-      for (size_t i = 0; i < other.size_; ++i)
-      {
-        new_shapes[i] = other.shapes_[i]->clone();
-      }
-
-      for (size_t i = 0; i < size_; ++i)
-      {
-        delete shapes_[i];
-      }
-      delete[] shapes_;
-
-      shapes_ = new_shapes;
-      size_ = other.size_;
-      capacity_ = other.capacity_;
+      CompositeShape copy(other);
+      swap(copy);
     }
     return *this;
   }
@@ -68,21 +69,17 @@ namespace boretskii
   {
     if (this != &other)
     {
-      for (size_t i = 0; i < size_; ++i)
-      {
-        delete shapes_[i];
-      }
-      delete[] shapes_;
-
-      shapes_ = other.shapes_;
-      size_ = other.size_;
-      capacity_ = other.capacity_;
-
-      other.shapes_ = nullptr;
-      other.size_ = 0;
-      other.capacity_ = 0;
+      CompositeShape moved(std::move(other));
+      swap(moved);
     }
     return *this;
+  }
+
+  void CompositeShape::swap(CompositeShape& other) noexcept
+  {
+    std::swap(shapes_, other.shapes_);
+    std::swap(size_, other.size_);
+    std::swap(capacity_, other.capacity_);
   }
 
   double CompositeShape::getArea() const
@@ -192,43 +189,12 @@ namespace boretskii
 
   void CompositeShape::append(Shape* shape)
   {
-    if (size_ == capacity_)
-    {
-      const size_t new_capacity = (capacity_ == 0) ? 1 : capacity_ * 2;
-      Shape** const new_shapes = new Shape*[new_capacity];
-      for (size_t i = 0; i < size_; ++i)
-      {
-        new_shapes[i] = shapes_[i];
-      }
-      delete[] shapes_;
-      shapes_ = new_shapes;
-      capacity_ = new_capacity;
-    }
-    shapes_[size_] = shape;
-    ++size_;
+    add(shape, size_);
   }
 
   void CompositeShape::preappend(Shape* shape)
   {
-    if (size_ == capacity_)
-    {
-      const size_t new_capacity = (capacity_ == 0) ? 1 : capacity_ * 2;
-      Shape** const new_shapes = new Shape*[new_capacity];
-      for (size_t i = 0; i < size_; ++i)
-      {
-        new_shapes[i] = shapes_[i];
-      }
-      delete[] shapes_;
-      shapes_ = new_shapes;
-      capacity_ = new_capacity;
-    }
-
-    for (size_t i = size_; i > 0; --i)
-    {
-      shapes_[i] = shapes_[i - 1];
-    }
-    shapes_[0] = shape;
-    ++size_;
+    add(shape, 0);
   }
 
   void CompositeShape::add(Shape* shape, size_t index)
@@ -240,15 +206,7 @@ namespace boretskii
 
     if (size_ == capacity_)
     {
-      const size_t new_capacity = (capacity_ == 0) ? 1 : capacity_ * 2;
-      Shape** const new_shapes = new Shape*[new_capacity];
-      for (size_t i = 0; i < size_; ++i)
-      {
-        new_shapes[i] = shapes_[i];
-      }
-      delete[] shapes_;
-      shapes_ = new_shapes;
-      capacity_ = new_capacity;
+      reserve(capacity_ == 0 ? 1 : capacity_ * 2);
     }
 
     for (size_t i = size_; i > index; --i)
@@ -261,30 +219,46 @@ namespace boretskii
 
   Shape& CompositeShape::first()
   {
+    if (size_ == 0)
+    {
+      throw std::out_of_range("Composite shape is empty");
+    }
     return *shapes_[0];
   }
 
   const Shape& CompositeShape::first() const
   {
+    if (size_ == 0)
+    {
+      throw std::out_of_range("Composite shape is empty");
+    }
     return *shapes_[0];
   }
 
   Shape& CompositeShape::last()
   {
+    if (size_ == 0)
+    {
+      throw std::out_of_range("Composite shape is empty");
+    }
     return *shapes_[size_ - 1];
   }
 
   const Shape& CompositeShape::last() const
   {
+    if (size_ == 0)
+    {
+      throw std::out_of_range("Composite shape is empty");
+    }
     return *shapes_[size_ - 1];
   }
 
-  Shape& CompositeShape::get(size_t index)
+  Shape& CompositeShape::get(size_t index) noexcept
   {
     return *shapes_[index];
   }
 
-  const Shape& CompositeShape::get(size_t index) const
+  const Shape& CompositeShape::get(size_t index) const noexcept
   {
     return *shapes_[index];
   }
@@ -325,36 +299,32 @@ namespace boretskii
 
   void CompositeShape::dropFirst()
   {
-    if (size_ > 0)
-    {
-      remove(0);
-    }
+    remove(0);
   }
 
   void CompositeShape::dropLast()
   {
-    if (size_ > 0)
-    {
-      delete shapes_[size_ - 1];
-      --size_;
-    }
+    remove(size_ - 1);
   }
 
-  void CompositeShape::clear()
+  void CompositeShape::clear() noexcept
   {
     for (size_t i = 0; i < size_; ++i)
     {
       delete shapes_[i];
     }
+    delete[] shapes_;
+    shapes_ = nullptr;
     size_ = 0;
+    capacity_ = 0;
   }
 
-  size_t CompositeShape::size() const
+  size_t CompositeShape::size() const noexcept
   {
     return size_;
   }
 
-  bool CompositeShape::empty() const
+  bool CompositeShape::empty() const noexcept
   {
     return size_ == 0;
   }
@@ -398,7 +368,7 @@ namespace boretskii
     }
   }
 
-  size_t CompositeShape::capacity() const
+  size_t CompositeShape::capacity() const noexcept
   {
     return capacity_;
   }
