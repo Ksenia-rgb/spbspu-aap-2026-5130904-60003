@@ -20,7 +20,6 @@ namespace polohov
     void preappend(const Shape &shape);
     void append(const Shape &shape);
     void add(const Shape &shape, std::size_t index);
-    void add(std::size_t index, const Shape &shape);
 
     Shape &first();
     const Shape &first() const;
@@ -29,8 +28,8 @@ namespace polohov
 
     Shape &at(std::size_t index);
     const Shape &at(std::size_t index) const;
-    Shape &get(std::size_t index);
-    const Shape &get(std::size_t index) const;
+    Shape &get(std::size_t index) noexcept;
+    const Shape &get(std::size_t index) const noexcept;
 
     void remove(std::size_t index);
     void dropFirst();
@@ -45,6 +44,7 @@ namespace polohov
 
     Shape **shapes_;
     std::size_t size_;
+    std::size_t capacity_;
   };
 }
 

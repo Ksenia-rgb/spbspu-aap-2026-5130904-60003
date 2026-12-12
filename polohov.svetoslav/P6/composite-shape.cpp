@@ -112,11 +112,6 @@ void polohov::CompositeShape::add(const Shape &shape, std::size_t index)
   insert(shape, index);
 }
 
-void polohov::CompositeShape::add(std::size_t index, const Shape &shape)
-{
-  insert(shape, index);
-}
-
 polohov::Shape &polohov::CompositeShape::first()
 {
   return at(0);
@@ -163,14 +158,14 @@ const polohov::Shape &polohov::CompositeShape::at(std::size_t index) const
   return *shapes_[index];
 }
 
-polohov::Shape &polohov::CompositeShape::get(std::size_t index)
+polohov::Shape &polohov::CompositeShape::get(std::size_t index) noexcept
 {
-  return at(index);
+  return *shapes_[index];
 }
 
-const polohov::Shape &polohov::CompositeShape::get(std::size_t index) const
+const polohov::Shape &polohov::CompositeShape::get(std::size_t index) const noexcept
 {
-  return at(index);
+  return *shapes_[index];
 }
 
 void polohov::CompositeShape::remove(std::size_t index)
@@ -244,33 +239,56 @@ void polohov::CompositeShape::insert(const Shape &shape, std::size_t index)
 {
   if (index > size_)
   {
-    throw std::out_of_range("CompositeShape insertion index is out of range");
+    throw std::out_of_range("Invalid index");
   }
 
   Shape *const shape_copy = shape.clone();
-  Shape **new_shapes = nullptr;
 
-  try
+  if (size_ >= capacity_)
   {
-    new_shapes = new Shape *[size_ + 1];
+    std::size_t new_capacity = 1;
+
+    if (capacity_ != 0)
+    {
+      new_capacity = capacity_ * 2;
+    }
+    Shape **new_shapes = nullptr;
+
+    try
+    {
+      new_shapes = new Shape *[new_capacity];
+    }
+    catch (...)
+    {
+      delete shape_copy;
+      throw;
+    }
+
+    for (std::size_t i = 0; i < index; ++i)
+    {
+      new_shapes[i] = shapes_[i];
+    }
+
+    new_shapes[index] = shape_copy;
+
+    for (std::size_t i = index; i < size_; ++i)
+    {
+      new_shapes[i + 1] = shapes_[i];
+    }
+
+    delete[] shapes_;
+    shapes_ = new_shapes;
+    capacity_ = new_capacity;
   }
-  catch (...)
+  else
   {
-    delete shape_copy;
-    throw;
+    for (std::size_t i = size_; i > index; --i)
+    {
+      shapes_[i] = shapes_[i - 1];
+    }
+
+    shapes_[index] = shape_copy;
   }
 
-  for (std::size_t i = 0; i < index; ++i)
-  {
-    new_shapes[i] = shapes_[i];
-  }
-  new_shapes[index] = shape_copy;
-  for (std::size_t i = index; i < size_; ++i)
-  {
-    new_shapes[i + 1] = shapes_[i];
-  }
-
-  delete[] shapes_;
-  shapes_ = new_shapes;
   ++size_;
 }
