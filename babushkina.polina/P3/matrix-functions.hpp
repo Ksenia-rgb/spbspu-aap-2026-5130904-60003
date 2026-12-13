@@ -6,7 +6,7 @@
 
 namespace babushkina {
   const int MAX_SIZE = 100;
-  
+
   void deleteMatrix(int **m, int rows);
   int **allocateMatrix(int rows, int cols);
   bool readMatrix(std::istream &in, int **matrix, int rows, int cols);
