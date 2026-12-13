@@ -50,7 +50,7 @@ int babushkina::processSequence(int & sub_max, int & mon_dec)
     if (cur_len > mon_dec) {
       mon_dec = cur_len;
     }
-    
+
     prev = elem;
     count++;
   }
