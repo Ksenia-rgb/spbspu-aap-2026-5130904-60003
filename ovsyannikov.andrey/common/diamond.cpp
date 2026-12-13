@@ -1,6 +1,8 @@
-#include "diamond.hpp"
+#include <diamond.hpp>
+#include <memory>
 #include <stdexcept>
-#include "base-types.hpp"
+#include <base-types.hpp>
+#include <shape.hpp>
 
 ovsyannikov::Diamond::Diamond(const point_t & pos, double horizontal, double vertical):
   pos_(pos),
@@ -11,6 +13,11 @@ ovsyannikov::Diamond::Diamond(const point_t & pos, double horizontal, double ver
   {
     throw std::invalid_argument("Diamond diagonals must be positive");
   }
+}
+
+std::unique_ptr< ovsyannikov::Shape > ovsyannikov::Diamond::clone() const
+{
+  return std::make_unique< Diamond >(*this);
 }
 
 double ovsyannikov::Diamond::getArea() const

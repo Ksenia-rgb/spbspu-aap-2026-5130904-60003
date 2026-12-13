@@ -1,15 +1,17 @@
-#ifndef DIAMOND_HPP
-#define DIAMOND_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
-#include "base-types.hpp"
-#include "shape.hpp"
+#include <memory>
+#include <base-types.hpp>
+#include <shape.hpp>
 
 namespace ovsyannikov
 {
-  class Diamond: public Shape
+  class Rectangle: public Shape
   {
   public:
-    Diamond(const point_t & pos, double horizontal, double vertical);
+    explicit Rectangle(const rectangle_t & rect);
+    std::unique_ptr< Shape > clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t & pos) override;
@@ -19,9 +21,7 @@ namespace ovsyannikov
     void scaleShape(double factor) override;
 
   private:
-    point_t pos_;
-    double horizontal_;
-    double vertical_;
+    rectangle_t rect_;
   };
 }
 

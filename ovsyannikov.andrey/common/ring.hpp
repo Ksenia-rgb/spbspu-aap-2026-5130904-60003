@@ -1,8 +1,9 @@
 #ifndef RING_HPP
 #define RING_HPP
 
-#include "base-types.hpp"
-#include "shape.hpp"
+#include <memory>
+#include <base-types.hpp>
+#include <shape.hpp>
 
 namespace ovsyannikov
 {
@@ -10,6 +11,7 @@ namespace ovsyannikov
   {
   public:
     Ring(const point_t & pos, double inner_radius, double outer_radius);
+    std::unique_ptr< Shape > clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t & pos) override;

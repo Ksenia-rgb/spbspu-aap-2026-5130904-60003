@@ -1,7 +1,9 @@
-#include "ring.hpp"
+#include <ring.hpp>
 #include <cmath>
+#include <memory>
 #include <stdexcept>
-#include "base-types.hpp"
+#include <base-types.hpp>
+#include <shape.hpp>
 
 ovsyannikov::Ring::Ring(const point_t & pos, double inner_radius, double outer_radius):
   pos_(pos),
@@ -12,6 +14,11 @@ ovsyannikov::Ring::Ring(const point_t & pos, double inner_radius, double outer_r
   {
     throw std::invalid_argument("Ring radii must satisfy 0 < inner < outer");
   }
+}
+
+std::unique_ptr< ovsyannikov::Shape > ovsyannikov::Ring::clone() const
+{
+  return std::make_unique< Ring >(*this);
 }
 
 double ovsyannikov::Ring::getArea() const
