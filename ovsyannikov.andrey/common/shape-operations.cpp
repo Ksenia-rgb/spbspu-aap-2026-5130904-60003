@@ -1,10 +1,10 @@
-#include <shape-operations.hpp>
+#include "shape-operations.hpp"
 #include <algorithm>
 #include <istream>
 #include <ostream>
 #include <stdexcept>
-#include <base-types.hpp>
-#include <shape.hpp>
+#include "base-types.hpp"
+#include "shape.hpp"
 
 namespace ovsyannikov
 {

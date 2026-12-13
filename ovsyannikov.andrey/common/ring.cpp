@@ -1,9 +1,9 @@
-#include <ring.hpp>
+#include "ring.hpp"
 #include <cmath>
 #include <memory>
 #include <stdexcept>
-#include <base-types.hpp>
-#include <shape.hpp>
+#include "base-types.hpp"
+#include "shape.hpp"
 
 ovsyannikov::Ring::Ring(const point_t & pos, double inner_radius, double outer_radius):
   pos_(pos),

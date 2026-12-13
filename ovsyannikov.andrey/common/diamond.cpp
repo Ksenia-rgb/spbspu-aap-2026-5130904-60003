@@ -1,8 +1,8 @@
-#include <diamond.hpp>
+#include "diamond.hpp"
 #include <memory>
 #include <stdexcept>
-#include <base-types.hpp>
-#include <shape.hpp>
+#include "base-types.hpp"
+#include "shape.hpp"
 
 ovsyannikov::Diamond::Diamond(const point_t & pos, double horizontal, double vertical):
   pos_(pos),

@@ -2,8 +2,8 @@
 #define RECTANGLE_HPP
 
 #include <memory>
-#include <base-types.hpp>
-#include <shape.hpp>
+#include "base-types.hpp"
+#include "shape.hpp"
 
 namespace ovsyannikov
 {

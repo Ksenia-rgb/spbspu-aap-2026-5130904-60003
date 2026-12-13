@@ -3,9 +3,9 @@
 #include <memory>
 #include <stdexcept>
 #include <utility>
-#include <base-types.hpp>
-#include <shape.hpp>
-#include <shape-operations.hpp>
+#include "../common/base-types.hpp"
+#include "../common/shape.hpp"
+#include "../common/shape-operations.hpp"
 
 ovsyannikov::CompositeShape::CompositeShape(const CompositeShape & other)
 {

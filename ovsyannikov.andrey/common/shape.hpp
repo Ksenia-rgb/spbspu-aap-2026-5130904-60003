@@ -2,7 +2,7 @@
 #define SHAPE_HPP
 
 #include <memory>
-#include <base-types.hpp>
+#include "base-types.hpp"
 
 namespace ovsyannikov
 {

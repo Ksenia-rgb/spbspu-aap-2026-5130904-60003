@@ -1,8 +1,8 @@
-#include <rectangle.hpp>
+#include "rectangle.hpp"
 #include <memory>
 #include <stdexcept>
-#include <base-types.hpp>
-#include <shape.hpp>
+#include "base-types.hpp"
+#include "shape.hpp"
 
 ovsyannikov::Rectangle::Rectangle(const rectangle_t & rect):
   rect_(rect)

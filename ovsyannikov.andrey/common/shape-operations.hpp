@@ -2,8 +2,8 @@
 #define SHAPE_OPERATIONS_HPP
 
 #include <iosfwd>
-#include <base-types.hpp>
-#include <shape.hpp>
+#include "base-types.hpp"
+#include "shape.hpp"
 
 namespace ovsyannikov
 {

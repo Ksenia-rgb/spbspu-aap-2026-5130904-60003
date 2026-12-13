@@ -3,12 +3,12 @@
 #include <iostream>
 #include <memory>
 #include <stdexcept>
-#include <base-types.hpp>
-#include <diamond.hpp>
-#include <rectangle.hpp>
-#include <ring.hpp>
-#include <shape.hpp>
-#include <shape-operations.hpp>
+#include "../common/base-types.hpp"
+#include "../common/diamond.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/ring.hpp"
+#include "../common/shape.hpp"
+#include "../common/shape-operations.hpp"
 #include "composite-shape.hpp"
 
 namespace ovsyannikov
