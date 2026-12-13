@@ -3,7 +3,6 @@
 
 #include <iosfwd>
 
-
 namespace babushkina {
   const int MAX_SIZE = 100;
 

@@ -9,7 +9,7 @@ namespace babushkina {
     char ch = '\0';
     while (std::cin.get(ch) && ch != '\n') {
       if (str_len + 1 >= buf_size) {
-        char *tmp_buf = expandBuffer(input, str_len, buf_size);
+        char * const tmp_buf = expandBuffer(input, str_len, buf_size);
         delete[] input;
         input = tmp_buf;
       }

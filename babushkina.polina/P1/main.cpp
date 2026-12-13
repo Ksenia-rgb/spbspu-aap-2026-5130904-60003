@@ -8,13 +8,11 @@ int main()
   int mon_dec = 0;
   const int status = babushkina::processSequence(sub_max, mon_dec);
 
-  if (status == 1)
-  {
+  if (status == 1) {
     std::cerr << "Error data format\n";
     return 1;
   }
-  if (status == 2)
-  {
+  if (status == 2) {
     std::cerr << "ERROR: the sequence is too short\n";
     std::cout << mon_dec << "\n";
     return 2;
