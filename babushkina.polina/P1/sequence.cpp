@@ -31,19 +31,16 @@ int babushkina::processSequence(int & sub_max, int & mon_dec)
       sub_max = max;
       sub_max_is_done = true;
       max = elem;
-    } else if (elem < max && (elem > sub_max || !sub_max_is_done))
-    {
+    } else if (elem < max && (elem > sub_max || !sub_max_is_done)) {
       sub_max = elem;
       sub_max_is_done = true;
     }
 
     if (count == 0) {
       cur_len = 1;
-    } else if (elem <= prev)
-    {
+    } else if (elem <= prev) {
       cur_len++;
-    } else
-    {
+    } else {
       cur_len = 1;
     }
 
@@ -55,11 +52,9 @@ int babushkina::processSequence(int & sub_max, int & mon_dec)
     count++;
   }
 
-  if (sub_max_is_done)
-  {
+  if (sub_max_is_done) {
     return 0;
-  }
-  else {
+  } else {
     return 2;
   }
 }
