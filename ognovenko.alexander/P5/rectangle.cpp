@@ -1,72 +1,53 @@
 #include "rectangle.hpp"
 
-#include <cmath>
-#include <stdexcept>
+#include "shape-validation.hpp"
 
-namespace
+namespace ognovenko
 {
-  void validateFinitePosition(const ognovenko::point_t& pos)
+  Rectangle::Rectangle(const point_t& pos, double width, double height):
+    Shape(pos),
+    width_(width),
+    height_(height)
   {
-    if (!std::isfinite(pos.x) || !std::isfinite(pos.y))
-    {
-      throw std::invalid_argument("Rectangle position must be finite");
-    }
+    detail::validatePositive(width_, "Rectangle width must be positive");
+    detail::validatePositive(height_, "Rectangle height must be positive");
+    detail::checkedPositiveProduct(width_, height_, "Rectangle area is out of range");
   }
 
-  void validatePositiveFinite(double value, const char* const message)
+  double Rectangle::getArea() const
   {
-    if (!std::isfinite(value) || value <= 0.0)
-    {
-      throw std::invalid_argument(message);
-    }
+    return detail::checkedPositiveProduct(width_, height_, "Rectangle area is out of range");
   }
-}
 
-ognovenko::Rectangle::Rectangle(const ognovenko::point_t& pos, double width, double height):
-  pos_(pos),
-  width_(width),
-  height_(height)
-{
-  validateFinitePosition(pos_);
-  validatePositiveFinite(width_, "Rectangle width must be positive and finite");
-  validatePositiveFinite(height_, "Rectangle height must be positive and finite");
-}
-
-double ognovenko::Rectangle::getArea() const
-{
-  return width_ * height_;
-}
-
-ognovenko::rectangle_t ognovenko::Rectangle::getFrameRect() const
-{
-  return {width_, height_, pos_};
-}
-
-void ognovenko::Rectangle::move(const ognovenko::point_t& pos)
-{
-  validateFinitePosition(pos);
-  pos_ = pos;
-}
-
-void ognovenko::Rectangle::move(double dx, double dy)
-{
-  const ognovenko::point_t new_pos = {pos_.x + dx, pos_.y + dy};
-  validateFinitePosition(new_pos);
-  pos_ = new_pos;
-}
-
-void ognovenko::Rectangle::scale(double factor)
-{
-  validatePositiveFinite(factor, "Scale factor must be positive and finite");
-  const double new_width = width_ * factor;
-  const double new_height = height_ * factor;
-  validatePositiveFinite(new_width, "Scaled rectangle width is out of range");
-  validatePositiveFinite(new_height, "Scaled rectangle height is out of range");
-  const double new_area = new_width * new_height;
-  if (!std::isfinite(new_area))
+  rectangle_t Rectangle::getFrameRect() const
   {
-    throw std::invalid_argument("Scaled rectangle area is out of range");
+    return {width_, height_, center_};
   }
-  width_ = new_width;
-  height_ = new_height;
+
+  void Rectangle::move(const point_t& pos)
+  {
+    center_ = pos;
+  }
+
+  void Rectangle::move(double dx, double dy)
+  {
+    const point_t new_center = {
+      detail::checkedAdd(center_.x, dx, "Rectangle position is out of range"),
+      detail::checkedAdd(center_.y, dy, "Rectangle position is out of range")
+    };
+    center_ = new_center;
+  }
+
+  void Rectangle::scale(double factor)
+  {
+    detail::validatePositive(factor, "Scale factor must be positive");
+    const double new_width = detail::checkedPositiveProduct(
+        width_, factor, "Scaled rectangle width is out of range");
+    const double new_height = detail::checkedPositiveProduct(
+        height_, factor, "Scaled rectangle height is out of range");
+    detail::checkedPositiveProduct(
+        new_width, new_height, "Scaled rectangle area is out of range");
+    width_ = new_width;
+    height_ = new_height;
+  }
 }

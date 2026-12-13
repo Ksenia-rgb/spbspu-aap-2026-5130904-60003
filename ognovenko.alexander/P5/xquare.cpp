@@ -1,69 +1,50 @@
 #include "xquare.hpp"
 
-#include <cmath>
-#include <stdexcept>
+#include "shape-validation.hpp"
 
-namespace
+namespace ognovenko
 {
-  void validateFinitePosition(const ognovenko::point_t& pos)
+  Xquare::Xquare(const point_t& pos, double diagonal):
+    Shape(pos),
+    diagonal_(diagonal)
   {
-    if (!std::isfinite(pos.x) || !std::isfinite(pos.y))
-    {
-      throw std::invalid_argument("Xquare position must be finite");
-    }
+    detail::validatePositive(diagonal_, "Xquare diagonal must be positive");
+    detail::checkedPositiveProduct(
+        diagonal_, diagonal_ / 2.0, "Xquare area is out of range");
   }
 
-  void validatePositiveFinite(double value, const char* const message)
+  double Xquare::getArea() const
   {
-    if (!std::isfinite(value) || value <= 0.0)
-    {
-      throw std::invalid_argument(message);
-    }
+    return detail::checkedPositiveProduct(
+        diagonal_, diagonal_ / 2.0, "Xquare area is out of range");
   }
-}
 
-ognovenko::Xquare::Xquare(const ognovenko::point_t& pos, double diagonal):
-  pos_(pos),
-  diagonal_(diagonal)
-{
-  validateFinitePosition(pos_);
-  validatePositiveFinite(diagonal_, "Xquare diagonal must be positive and finite");
-}
-
-double ognovenko::Xquare::getArea() const
-{
-  constexpr double area_divisor = 2.0;
-  return (diagonal_ * diagonal_) / area_divisor;
-}
-
-ognovenko::rectangle_t ognovenko::Xquare::getFrameRect() const
-{
-  return {diagonal_, diagonal_, pos_};
-}
-
-void ognovenko::Xquare::move(const ognovenko::point_t& pos)
-{
-  validateFinitePosition(pos);
-  pos_ = pos;
-}
-
-void ognovenko::Xquare::move(double dx, double dy)
-{
-  const ognovenko::point_t new_pos = {pos_.x + dx, pos_.y + dy};
-  validateFinitePosition(new_pos);
-  pos_ = new_pos;
-}
-
-void ognovenko::Xquare::scale(double factor)
-{
-  validatePositiveFinite(factor, "Scale factor must be positive and finite");
-  const double new_diagonal = diagonal_ * factor;
-  validatePositiveFinite(new_diagonal, "Scaled Xquare diagonal is out of range");
-  constexpr double area_divisor = 2.0;
-  const double new_area = (new_diagonal * new_diagonal) / area_divisor;
-  if (!std::isfinite(new_area))
+  rectangle_t Xquare::getFrameRect() const
   {
-    throw std::invalid_argument("Scaled Xquare area is out of range");
+    return {diagonal_, diagonal_, center_};
   }
-  diagonal_ = new_diagonal;
+
+  void Xquare::move(const point_t& pos)
+  {
+    center_ = pos;
+  }
+
+  void Xquare::move(double dx, double dy)
+  {
+    const point_t new_center = {
+      detail::checkedAdd(center_.x, dx, "Xquare position is out of range"),
+      detail::checkedAdd(center_.y, dy, "Xquare position is out of range")
+    };
+    center_ = new_center;
+  }
+
+  void Xquare::scale(double factor)
+  {
+    detail::validatePositive(factor, "Scale factor must be positive");
+    const double new_diagonal = detail::checkedPositiveProduct(
+        diagonal_, factor, "Scaled Xquare diagonal is out of range");
+    detail::checkedPositiveProduct(
+        new_diagonal, new_diagonal / 2.0, "Scaled Xquare area is out of range");
+    diagonal_ = new_diagonal;
+  }
 }

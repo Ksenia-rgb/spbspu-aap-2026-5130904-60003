@@ -16,7 +16,6 @@ namespace ognovenko
     void scale(double factor) override;
 
   private:
-    point_t pos_;
     double width_;
     double height_;
   };
