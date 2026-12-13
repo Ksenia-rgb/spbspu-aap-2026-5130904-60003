@@ -4,7 +4,7 @@
 
 namespace ognovenko
 {
-  Rectangle::Rectangle(const point_t &pos, double width, double height):
+  Rectangle::Rectangle(const point_t& pos, double width, double height):
     Shape(pos),
     width_(width),
     height_(height)
@@ -24,7 +24,7 @@ namespace ognovenko
     return {width_, height_, center_};
   }
 
-  void Rectangle::move(const point_t &pos)
+  void Rectangle::move(const point_t& pos)
   {
     center_ = pos;
   }
@@ -46,3 +46,4 @@ namespace ognovenko
     width_ = new_width;
     height_ = new_height;
   }
+}

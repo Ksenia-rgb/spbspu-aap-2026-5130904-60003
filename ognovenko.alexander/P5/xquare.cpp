@@ -6,7 +6,7 @@ namespace ognovenko
 {
   constexpr double half = 0.5;
 
-  Xquare::Xquare(const point_t &pos, double diagonal):
+  Xquare::Xquare(const point_t& pos, double diagonal):
     Shape(pos),
     diagonal_(diagonal)
   {
@@ -24,7 +24,7 @@ namespace ognovenko
     return {diagonal_, diagonal_, center_};
   }
 
-  void Xquare::move(const point_t &pos)
+  void Xquare::move(const point_t& pos)
   {
     center_ = pos;
   }
@@ -44,3 +44,4 @@ namespace ognovenko
     detail::checkedPositiveProduct(new_diagonal, new_diagonal * half, "Scaled Xquare area is out of range");
     diagonal_ = new_diagonal;
   }
+}

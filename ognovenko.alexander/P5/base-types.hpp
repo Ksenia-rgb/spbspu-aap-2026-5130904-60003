@@ -15,5 +15,6 @@ namespace ognovenko
     double height;
     point_t pos;
   };
+}
 
 #endif
