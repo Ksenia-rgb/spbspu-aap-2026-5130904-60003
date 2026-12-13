@@ -1,32 +1,7 @@
+#include "read-string.hpp"
+#include "string-functions.hpp"
+
 #include <iostream>
-#include <cctype>
-#include <cstring>
-
-namespace babushkina {
-  void deleteDigits(const char *string, size_t size, char *result)
-  {
-    size_t j = 0;
-    for (size_t i = 0; i < size; i++) {
-      if (!(std::isdigit(static_cast< unsigned char >(string[i])))) {
-        result[j++] = string[i];
-      }
-    }
-    result[j] = '\0';
-  }
-
-  void upperToLower(const char *string, size_t size, char *result)
-  {
-    size_t j = 0;
-    for (size_t i = 0; i < size; i++) {
-      if (std::isupper(static_cast< unsigned char >(string[i]))) {
-        result[j++] = static_cast< char >(tolower(static_cast< unsigned char >(string[i])));
-      } else {
-        result[j++] = string[i];
-      }
-    }
-    result[j] = '\0';
-  }
-}
 
 int main()
 {
@@ -36,30 +11,10 @@ int main()
 
   try {
     input = new char[buf_size];
+    babushkina::readString(input, str_len, buf_size);
   } catch (const std::bad_alloc &) {
     std::cerr << "ERROR: memory allocation failed\n";
     return 1;
-  }
-
-  char ch = '\0';
-  while (std::cin.get(ch) && ch != '\n') {
-    if (str_len + 1 >= buf_size) {
-      buf_size += 10;
-      char *tmp_buf = nullptr;
-
-      try {
-        tmp_buf = new char[buf_size];
-      } catch (const std::bad_alloc &) {
-        std::cerr << "ERROR: memory allocation failed\n";
-        delete[] input;
-        return 1;
-      }
-      input[str_len] = '\0';
-      std::strcpy(tmp_buf, input);
-      delete[] input;
-      input = tmp_buf;
-    }
-    input[str_len++] = ch;
   }
 
   if (std::cin.bad()) {
