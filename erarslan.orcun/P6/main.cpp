@@ -1,7 +1,6 @@
 #include <cstddef>
 #include <iostream>
 #include <stdexcept>
-#include <utility>
 #include "../common/bubble.hpp"
 #include "../common/rectangle.hpp"
 #include "../common/shape-utils.hpp"

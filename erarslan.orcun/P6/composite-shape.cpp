@@ -3,12 +3,14 @@
 
 erarslan::CompositeShape::CompositeShape() noexcept:
   shapes_(nullptr),
-  size_(0)
+  size_(0),
+  capacity_(0)
 {}
 
 erarslan::CompositeShape::CompositeShape(const CompositeShape& other):
   shapes_(nullptr),
-  size_(0)
+  size_(0),
+  capacity_(0)
 {
   if (other.size_ == 0) {
     return;
@@ -28,14 +30,17 @@ erarslan::CompositeShape::CompositeShape(const CompositeShape& other):
   }
   shapes_ = copies;
   size_ = other.size_;
+  capacity_ = other.size_;
 }
 
 erarslan::CompositeShape::CompositeShape(CompositeShape&& other) noexcept:
   shapes_(other.shapes_),
-  size_(other.size_)
+  size_(other.size_),
+  capacity_(other.capacity_)
 {
   other.shapes_ = nullptr;
   other.size_ = 0;
+  other.capacity_ = 0;
 }
 
 erarslan::CompositeShape::~CompositeShape()
@@ -76,52 +81,62 @@ void erarslan::CompositeShape::add(const Shape& shape, std::size_t index)
   if (index > size_) {
     throw std::out_of_range("composite shape: index out of range");
   }
-  Shape** const extended = new Shape*[size_ + 1];
-  Shape* copy = nullptr;
-  try {
-    copy = shape.clone();
-  } catch (...) {
-    delete[] extended;
-    throw;
+  Shape* const copy = shape.clone();
+  if (size_ == capacity_) {
+    const std::size_t new_capacity = capacity_ == 0 ? 1 : capacity_ * 2;
+    Shape** extended = nullptr;
+    try {
+      extended = new Shape*[new_capacity];
+    } catch (...) {
+      delete copy;
+      throw;
+    }
+    for (std::size_t i = 0; i < size_; ++i) {
+      extended[i] = shapes_[i];
+    }
+    delete[] shapes_;
+    shapes_ = extended;
+    capacity_ = new_capacity;
   }
-  for (std::size_t i = 0; i < index; ++i) {
-    extended[i] = shapes_[i];
+  for (std::size_t i = size_; i > index; --i) {
+    shapes_[i] = shapes_[i - 1];
   }
-  extended[index] = copy;
-  for (std::size_t i = index; i < size_; ++i) {
-    extended[i + 1] = shapes_[i];
-  }
-  delete[] shapes_;
-  shapes_ = extended;
+  shapes_[index] = copy;
   ++size_;
 }
 
 erarslan::Shape& erarslan::CompositeShape::first()
 {
-  return *shapes_[0];
+  return at(0);
 }
 
 const erarslan::Shape& erarslan::CompositeShape::first() const
 {
-  return *shapes_[0];
+  return at(0);
 }
 
 erarslan::Shape& erarslan::CompositeShape::last()
 {
+  if (size_ == 0) {
+    throw std::out_of_range("composite shape: shape is empty");
+  }
   return *shapes_[size_ - 1];
 }
 
 const erarslan::Shape& erarslan::CompositeShape::last() const
 {
+  if (size_ == 0) {
+    throw std::out_of_range("composite shape: shape is empty");
+  }
   return *shapes_[size_ - 1];
 }
 
-erarslan::Shape& erarslan::CompositeShape::get(std::size_t index)
+erarslan::Shape& erarslan::CompositeShape::get(std::size_t index) noexcept
 {
   return *shapes_[index];
 }
 
-const erarslan::Shape& erarslan::CompositeShape::get(std::size_t index) const
+const erarslan::Shape& erarslan::CompositeShape::get(std::size_t index) const noexcept
 {
   return *shapes_[index];
 }
@@ -152,10 +167,6 @@ void erarslan::CompositeShape::remove(std::size_t index)
     shapes_[i - 1] = shapes_[i];
   }
   --size_;
-  if (size_ == 0) {
-    delete[] shapes_;
-    shapes_ = nullptr;
-  }
 }
 
 void erarslan::CompositeShape::dropFirst()
@@ -179,6 +190,7 @@ void erarslan::CompositeShape::clear() noexcept
   delete[] shapes_;
   shapes_ = nullptr;
   size_ = 0;
+  capacity_ = 0;
 }
 
 std::size_t erarslan::CompositeShape::size() const noexcept
@@ -199,4 +211,7 @@ void erarslan::CompositeShape::swap(CompositeShape& other) noexcept
   const std::size_t size = size_;
   size_ = other.size_;
   other.size_ = size;
+  const std::size_t capacity = capacity_;
+  capacity_ = other.capacity_;
+  other.capacity_ = capacity;
 }

@@ -22,8 +22,8 @@ namespace erarslan {
     const Shape& first() const;
     Shape& last();
     const Shape& last() const;
-    Shape& get(std::size_t index);
-    const Shape& get(std::size_t index) const;
+    Shape& get(std::size_t index) noexcept;
+    const Shape& get(std::size_t index) const noexcept;
 
     Shape& at(std::size_t index);
     const Shape& at(std::size_t index) const;
@@ -38,6 +38,7 @@ namespace erarslan {
   private:
     Shape** shapes_;
     std::size_t size_;
+    std::size_t capacity_;
 
     void swap(CompositeShape& other) noexcept;
   };
