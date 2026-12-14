@@ -28,9 +28,22 @@ int main()
     const double horizontal = 6.0;
     const double vertical = 4.0;
     ovsyannikov::CompositeShape shapes;
-    shapes.append(new ovsyannikov::Ring(ring_pos, inner_radius, outer_radius));
-    shapes.preappend(new ovsyannikov::Rectangle(rect_data));
-    shapes.add(shapes.size(), new ovsyannikov::Diamond(diamond_pos, horizontal, vertical));
+    ovsyannikov::Shape * pending_shape = new ovsyannikov::Ring(ring_pos, inner_radius, outer_radius);
+    try
+    {
+      shapes.append(pending_shape);
+      pending_shape = nullptr;
+      pending_shape = new ovsyannikov::Rectangle(rect_data);
+      shapes.preappend(pending_shape);
+      pending_shape = nullptr;
+      pending_shape = new ovsyannikov::Diamond(diamond_pos, horizontal, vertical);
+      shapes.add(shapes.size(), pending_shape);
+    }
+    catch (...)
+    {
+      delete pending_shape;
+      throw;
+    }
     ovsyannikov::runDemo(shapes);
   }
   catch (const std::invalid_argument & error)

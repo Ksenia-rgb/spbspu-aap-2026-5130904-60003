@@ -72,30 +72,22 @@ void ovsyannikov::CompositeShape::append(Shape *const owned_shape)
 
 void ovsyannikov::CompositeShape::add(std::size_t index, Shape *const owned_shape)
 {
-  try
+  if (index > size_)
   {
-    if (index > size_)
-    {
-      throw std::out_of_range("Shape insertion index is out of range");
-    }
-    if (!owned_shape)
-    {
-      throw std::invalid_argument("Cannot add a null shape");
-    }
-    if (capacity_ == 0)
-    {
-      reserve(1);
-    }
-    else if (size_ == capacity_)
-    {
-      const std::size_t growth_factor = 2;
-      reserve(capacity_ * growth_factor);
-    }
+    throw std::out_of_range("Shape insertion index is out of range");
   }
-  catch (...)
+  if (!owned_shape)
   {
-    delete owned_shape;
-    throw;
+    throw std::invalid_argument("Cannot add a null shape");
+  }
+  if (capacity_ == 0)
+  {
+    reserve(1);
+  }
+  else if (size_ == capacity_)
+  {
+    const std::size_t growth_factor = 2;
+    reserve(capacity_ * growth_factor);
   }
 
   for (std::size_t i = size_; i > index; --i)
