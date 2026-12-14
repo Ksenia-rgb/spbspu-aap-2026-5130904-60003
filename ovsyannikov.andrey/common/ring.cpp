@@ -1,6 +1,5 @@
 #include "ring.hpp"
 #include <cmath>
-#include <memory>
 #include <stdexcept>
 #include "base-types.hpp"
 #include "shape.hpp"
@@ -16,9 +15,9 @@ ovsyannikov::Ring::Ring(const point_t & pos, double inner_radius, double outer_r
   }
 }
 
-std::unique_ptr< ovsyannikov::Shape > ovsyannikov::Ring::clone() const
+ovsyannikov::Shape * ovsyannikov::Ring::clone() const
 {
-  return std::make_unique< Ring >(*this);
+  return new Ring(*this);
 }
 
 double ovsyannikov::Ring::getArea() const

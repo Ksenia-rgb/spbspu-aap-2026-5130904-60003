@@ -1,5 +1,4 @@
 #include "diamond.hpp"
-#include <memory>
 #include <stdexcept>
 #include "base-types.hpp"
 #include "shape.hpp"
@@ -15,9 +14,9 @@ ovsyannikov::Diamond::Diamond(const point_t & pos, double horizontal, double ver
   }
 }
 
-std::unique_ptr< ovsyannikov::Shape > ovsyannikov::Diamond::clone() const
+ovsyannikov::Shape * ovsyannikov::Diamond::clone() const
 {
-  return std::make_unique< Diamond >(*this);
+  return new Diamond(*this);
 }
 
 double ovsyannikov::Diamond::getArea() const

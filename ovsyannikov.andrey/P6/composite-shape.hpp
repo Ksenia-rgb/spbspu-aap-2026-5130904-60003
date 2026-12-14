@@ -2,7 +2,6 @@
 #define COMPOSITE_SHAPE_HPP
 
 #include <cstddef>
-#include <memory>
 #include "../common/base-types.hpp"
 #include "../common/shape.hpp"
 
@@ -14,12 +13,13 @@ namespace ovsyannikov
     CompositeShape() = default;
     CompositeShape(const CompositeShape & other);
     CompositeShape(CompositeShape && other) noexcept;
+    ~CompositeShape();
     CompositeShape & operator=(const CompositeShape & other);
     CompositeShape & operator=(CompositeShape && other) noexcept;
 
-    void preappend(std::unique_ptr< Shape > shape);
-    void append(std::unique_ptr< Shape > shape);
-    void add(std::size_t index, std::unique_ptr< Shape > shape);
+    void preappend(Shape * owned_shape);
+    void append(Shape * owned_shape);
+    void add(std::size_t index, Shape * owned_shape);
 
     Shape & first();
     const Shape & first() const;
@@ -46,10 +46,7 @@ namespace ovsyannikov
     void scale(const point_t & pivot, double factor);
 
   private:
-    using ShapePtr = std::unique_ptr< Shape >;
-    using ShapeArray = std::unique_ptr< ShapePtr[] >;
-
-    ShapeArray shapes_;
+    Shape ** shapes_ = nullptr;
     std::size_t size_ = 0;
     std::size_t capacity_ = 0;
 

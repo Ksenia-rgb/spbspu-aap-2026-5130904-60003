@@ -1,7 +1,6 @@
 #ifndef RECTANGLE_HPP
 #define RECTANGLE_HPP
 
-#include <memory>
 #include "base-types.hpp"
 #include "shape.hpp"
 
@@ -11,7 +10,7 @@ namespace ovsyannikov
   {
   public:
     explicit Rectangle(const rectangle_t & rect);
-    std::unique_ptr< Shape > clone() const override;
+    Shape * clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t & pos) override;

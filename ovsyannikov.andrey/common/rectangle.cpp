@@ -1,5 +1,4 @@
 #include "rectangle.hpp"
-#include <memory>
 #include <stdexcept>
 #include "base-types.hpp"
 #include "shape.hpp"
@@ -13,9 +12,9 @@ ovsyannikov::Rectangle::Rectangle(const rectangle_t & rect):
   }
 }
 
-std::unique_ptr< ovsyannikov::Shape > ovsyannikov::Rectangle::clone() const
+ovsyannikov::Shape * ovsyannikov::Rectangle::clone() const
 {
-  return std::make_unique< Rectangle >(*this);
+  return new Rectangle(*this);
 }
 
 double ovsyannikov::Rectangle::getArea() const

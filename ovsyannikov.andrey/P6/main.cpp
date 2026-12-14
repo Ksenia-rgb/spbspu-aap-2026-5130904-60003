@@ -1,7 +1,6 @@
 #include <cstddef>
 #include <exception>
 #include <iostream>
-#include <memory>
 #include <stdexcept>
 #include "../common/base-types.hpp"
 #include "../common/diamond.hpp"
@@ -29,9 +28,9 @@ int main()
     const double horizontal = 6.0;
     const double vertical = 4.0;
     ovsyannikov::CompositeShape shapes;
-    shapes.append(std::make_unique< ovsyannikov::Ring >(ring_pos, inner_radius, outer_radius));
-    shapes.preappend(std::make_unique< ovsyannikov::Rectangle >(rect_data));
-    shapes.add(shapes.size(), std::make_unique< ovsyannikov::Diamond >(diamond_pos, horizontal, vertical));
+    shapes.append(new ovsyannikov::Ring(ring_pos, inner_radius, outer_radius));
+    shapes.preappend(new ovsyannikov::Rectangle(rect_data));
+    shapes.add(shapes.size(), new ovsyannikov::Diamond(diamond_pos, horizontal, vertical));
     ovsyannikov::runDemo(shapes);
   }
   catch (const std::invalid_argument & error)
