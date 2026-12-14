@@ -11,10 +11,10 @@
 
 namespace ovsyannikov
 {
-  static void runDemo(Shape * const * shapes, std::size_t count);
-  static void scaleShapes(Shape * const * shapes, std::size_t count, const point_t & pivot, double factor);
-  static void printShapes(std::ostream & out, const Shape * const * shapes, std::size_t count);
-  static void deleteShapes(Shape * const * shapes, std::size_t count) noexcept;
+  static void runDemo(Shape *const *shapes, std::size_t count);
+  static void scaleShapes(Shape *const *shapes, std::size_t count, const point_t &pivot, double factor);
+  static void printShapes(std::ostream &out, const Shape *const *shapes, std::size_t count);
+  static void deleteShapes(Shape *const *shapes, std::size_t count) noexcept;
 }
 
 int main()
@@ -30,7 +30,9 @@ int main()
     const double vertical = 4.0;
     const std::size_t count = 3;
     const std::size_t diamond_index = 2;
-    ovsyannikov::Shape ** const shapes = new ovsyannikov::Shape *[count]{};
+    ovsyannikov::Shape **const shapes = new ovsyannikov::Shape *[count]
+    {
+    };
     try
     {
       shapes[0] = new ovsyannikov::Rectangle(rect_data);
@@ -45,12 +47,12 @@ int main()
     }
     ovsyannikov::deleteShapes(shapes, count);
   }
-  catch (const std::invalid_argument & error)
+  catch (const std::invalid_argument &error)
   {
     std::cerr << error.what() << '\n';
     return 1;
   }
-  catch (const std::exception & error)
+  catch (const std::exception &error)
   {
     const int runtime_error = 2;
     std::cerr << error.what() << '\n';
@@ -59,7 +61,7 @@ int main()
   return 0;
 }
 
-void ovsyannikov::runDemo(Shape * const * const shapes, std::size_t count)
+void ovsyannikov::runDemo(Shape *const *const shapes, std::size_t count)
 {
   std::cout << "Before scaling\n";
   printShapes(std::cout, shapes, count);
@@ -70,7 +72,7 @@ void ovsyannikov::runDemo(Shape * const * const shapes, std::size_t count)
   printShapes(std::cout, shapes, count);
 }
 
-void ovsyannikov::scaleShapes(Shape * const * const shapes, std::size_t count, const point_t & pivot, double factor)
+void ovsyannikov::scaleShapes(Shape *const *const shapes, std::size_t count, const point_t &pivot, double factor)
 {
   for (std::size_t i = 0; i < count; ++i)
   {
@@ -78,7 +80,7 @@ void ovsyannikov::scaleShapes(Shape * const * const shapes, std::size_t count, c
   }
 }
 
-void ovsyannikov::printShapes(std::ostream & out, const Shape * const * const shapes, std::size_t count)
+void ovsyannikov::printShapes(std::ostream &out, const Shape *const *const shapes, std::size_t count)
 {
   FrameBounds bounds(shapes[0]->getFrameRect());
   double total_area = 0.0;
@@ -94,7 +96,7 @@ void ovsyannikov::printShapes(std::ostream & out, const Shape * const * const sh
   printTotal(out, total_area, bounds.getFrameRect());
 }
 
-void ovsyannikov::deleteShapes(Shape * const * const shapes, std::size_t count) noexcept
+void ovsyannikov::deleteShapes(Shape *const *const shapes, std::size_t count) noexcept
 {
   for (std::size_t i = 0; i < count; ++i)
   {

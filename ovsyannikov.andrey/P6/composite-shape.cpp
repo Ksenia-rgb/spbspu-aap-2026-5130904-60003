@@ -6,7 +6,7 @@
 #include "../common/shape.hpp"
 #include "../common/shape-operations.hpp"
 
-ovsyannikov::CompositeShape::CompositeShape(const CompositeShape & other)
+ovsyannikov::CompositeShape::CompositeShape(const CompositeShape &other)
 {
   reserve(other.size_);
   try
@@ -25,7 +25,7 @@ ovsyannikov::CompositeShape::CompositeShape(const CompositeShape & other)
   }
 }
 
-ovsyannikov::CompositeShape::CompositeShape(CompositeShape && other) noexcept:
+ovsyannikov::CompositeShape::CompositeShape(CompositeShape &&other) noexcept:
   shapes_(std::exchange(other.shapes_, nullptr)),
   size_(std::exchange(other.size_, 0)),
   capacity_(std::exchange(other.capacity_, 0))
@@ -37,7 +37,7 @@ ovsyannikov::CompositeShape::~CompositeShape()
   delete[] shapes_;
 }
 
-ovsyannikov::CompositeShape & ovsyannikov::CompositeShape::operator=(const CompositeShape & other)
+ovsyannikov::CompositeShape &ovsyannikov::CompositeShape::operator=(const CompositeShape &other)
 {
   if (this != &other)
   {
@@ -47,7 +47,7 @@ ovsyannikov::CompositeShape & ovsyannikov::CompositeShape::operator=(const Compo
   return *this;
 }
 
-ovsyannikov::CompositeShape & ovsyannikov::CompositeShape::operator=(CompositeShape && other) noexcept
+ovsyannikov::CompositeShape &ovsyannikov::CompositeShape::operator=(CompositeShape &&other) noexcept
 {
   if (this != &other)
   {
@@ -60,17 +60,17 @@ ovsyannikov::CompositeShape & ovsyannikov::CompositeShape::operator=(CompositeSh
   return *this;
 }
 
-void ovsyannikov::CompositeShape::preappend(Shape * const owned_shape)
+void ovsyannikov::CompositeShape::preappend(Shape *const owned_shape)
 {
   add(0, owned_shape);
 }
 
-void ovsyannikov::CompositeShape::append(Shape * const owned_shape)
+void ovsyannikov::CompositeShape::append(Shape *const owned_shape)
 {
   add(size_, owned_shape);
 }
 
-void ovsyannikov::CompositeShape::add(std::size_t index, Shape * const owned_shape)
+void ovsyannikov::CompositeShape::add(std::size_t index, Shape *const owned_shape)
 {
   try
   {
@@ -106,46 +106,46 @@ void ovsyannikov::CompositeShape::add(std::size_t index, Shape * const owned_sha
   ++size_;
 }
 
-ovsyannikov::Shape & ovsyannikov::CompositeShape::first()
+ovsyannikov::Shape &ovsyannikov::CompositeShape::first()
 {
   return at(0);
 }
 
-const ovsyannikov::Shape & ovsyannikov::CompositeShape::first() const
+const ovsyannikov::Shape &ovsyannikov::CompositeShape::first() const
 {
   return at(0);
 }
 
-ovsyannikov::Shape & ovsyannikov::CompositeShape::last()
+ovsyannikov::Shape &ovsyannikov::CompositeShape::last()
 {
   checkIndex(0);
   return get(size_ - 1);
 }
 
-const ovsyannikov::Shape & ovsyannikov::CompositeShape::last() const
+const ovsyannikov::Shape &ovsyannikov::CompositeShape::last() const
 {
   checkIndex(0);
   return get(size_ - 1);
 }
 
-ovsyannikov::Shape & ovsyannikov::CompositeShape::at(std::size_t index)
+ovsyannikov::Shape &ovsyannikov::CompositeShape::at(std::size_t index)
 {
   checkIndex(index);
   return get(index);
 }
 
-const ovsyannikov::Shape & ovsyannikov::CompositeShape::at(std::size_t index) const
+const ovsyannikov::Shape &ovsyannikov::CompositeShape::at(std::size_t index) const
 {
   checkIndex(index);
   return get(index);
 }
 
-ovsyannikov::Shape & ovsyannikov::CompositeShape::get(std::size_t index) noexcept
+ovsyannikov::Shape &ovsyannikov::CompositeShape::get(std::size_t index) noexcept
 {
   return *shapes_[index];
 }
 
-const ovsyannikov::Shape & ovsyannikov::CompositeShape::get(std::size_t index) const noexcept
+const ovsyannikov::Shape &ovsyannikov::CompositeShape::get(std::size_t index) const noexcept
 {
   return *shapes_[index];
 }
@@ -245,7 +245,7 @@ ovsyannikov::rectangle_t ovsyannikov::CompositeShape::getFrameRect() const
   return bounds.getFrameRect();
 }
 
-void ovsyannikov::CompositeShape::scale(const point_t & pivot, double factor)
+void ovsyannikov::CompositeShape::scale(const point_t &pivot, double factor)
 {
   if (!(factor > 0.0))
   {
@@ -267,10 +267,12 @@ void ovsyannikov::CompositeShape::checkIndex(std::size_t index) const
 
 void ovsyannikov::CompositeShape::resizeStorage(std::size_t capacity)
 {
-  Shape ** storage = nullptr;
+  Shape **storage = nullptr;
   if (capacity != 0)
   {
-    storage = new Shape *[capacity]{};
+    storage = new Shape *[capacity]
+    {
+    };
   }
   for (std::size_t i = 0; i < size_; ++i)
   {
