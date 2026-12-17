@@ -19,6 +19,6 @@ private:
   point_t center_;
   double length_;
 };
-} // namespace venediktov
+}
 
 #endif

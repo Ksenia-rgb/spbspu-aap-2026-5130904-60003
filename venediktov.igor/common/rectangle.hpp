@@ -20,6 +20,6 @@ private:
   double width_;
   double height_;
 };
-} // namespace venediktov
+}
 
 #endif

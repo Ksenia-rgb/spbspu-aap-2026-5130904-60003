@@ -23,6 +23,6 @@ private:
   point_t points_[size];
   point_t center_;
 };
-} // namespace venediktov
+}
 
 #endif
