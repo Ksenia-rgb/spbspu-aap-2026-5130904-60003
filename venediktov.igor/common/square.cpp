@@ -1,4 +1,5 @@
 #include "square.hpp"
+#include "shape.hpp"
 #include "base-types.hpp"
 #include <stdexcept>
 
@@ -42,5 +43,9 @@ namespace venediktov
       throw std::invalid_argument("Factor must be positive");
     }
     length_ *= factor;
+  }
+  Shape* Square::clone() const
+  {
+    return new Square(*this);
   }
 }

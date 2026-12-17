@@ -1,4 +1,5 @@
 #include "rectangle.hpp"
+#include "shape.hpp"
 #include "base-types.hpp"
 #include <stdexcept>
 
@@ -45,5 +46,9 @@ namespace venediktov
 
     width_ *= factor;
     height_ *= factor;
+  }
+  Shape* Rectangle::clone() const
+  {
+    return new Rectangle(*this);
   }
 }

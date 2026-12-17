@@ -1,4 +1,5 @@
 #include "complexquad.hpp"
+#include "shape.hpp"
 #include "base-types.hpp"
 #include <cstddef>
 #include <stdexcept>
@@ -127,5 +128,9 @@ namespace venediktov
       points_[i].x = center_.x + (points_[i].x - center_.x) * factor;
       points_[i].y = center_.y + (points_[i].y - center_.y) * factor;
     }
+  }
+  Shape* ComplexQuad::clone() const
+  {
+    return new ComplexQuad(*this);
   }
 }
