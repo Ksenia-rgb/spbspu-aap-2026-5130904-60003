@@ -7,10 +7,10 @@
 
 #include "../common/base-types.hpp"
 #include "composite-shape.hpp"
-#include "concave.hpp"
-#include "rectangle.hpp"
-#include "ring.hpp"
-#include "shape.hpp"
+#include "../common/concave.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/ring.hpp"
+#include "../common/shape.hpp"
 
 namespace bugaev {
   const int bad_input_code = 1;
