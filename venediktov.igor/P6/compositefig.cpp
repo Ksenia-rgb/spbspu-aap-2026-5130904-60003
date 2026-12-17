@@ -24,7 +24,7 @@ namespace venediktov
     data_ = nullptr;
     size_ = 0;
   }
-  CompFig::CompFig(const CompFig& other):
+  CompFig::CompFig(const CompFig &other):
     data_(nullptr),
     size_(0)
   {
@@ -34,7 +34,7 @@ namespace venediktov
     }
     try
     {
-      data_ = new Shape*[other.size_];
+      data_ = new Shape *[other.size_];
       for (std::size_t i = 0; i < other.size_; i++)
       {
         data_[i] = other.data_[i]->clone();
@@ -47,12 +47,12 @@ namespace venediktov
       throw;
     }
   }
-  void CompFig::swap(CompFig& other) noexcept
+  void CompFig::swap(CompFig &other) noexcept
   {
     std::swap(data_, other.data_);
     std::swap(size_, other.size_);
   }
-  CompFig& CompFig::operator=(const CompFig& other)
+  CompFig &CompFig::operator=(const CompFig &other)
   {
     if (this == &other)
     {
@@ -62,14 +62,14 @@ namespace venediktov
     swap(temp);
     return *this;
   }
-  CompFig::CompFig(CompFig&& other) noexcept:
+  CompFig::CompFig(CompFig &&other) noexcept:
     data_(nullptr),
     size_(0)
   {
     swap(other);
   }
 
-  CompFig& CompFig::operator=(CompFig&& other) noexcept
+  CompFig &CompFig::operator=(CompFig &&other) noexcept
   {
     if (this == &other)
     {
@@ -80,7 +80,7 @@ namespace venediktov
     return *this;
   }
 
-  void CompFig::add(Shape* fig, std::size_t ind)
+  void CompFig::add(Shape *fig, std::size_t ind)
   {
     if (fig == nullptr)
     {
@@ -91,7 +91,7 @@ namespace venediktov
       throw std::out_of_range("Index is more than array's length");
     }
     const std::size_t size_new = size_ + 1;
-    Shape** const temp = new Shape*[size_new];
+    Shape **const temp = new Shape *[size_new];
     for (std::size_t i = 0; i < size_new; i++)
     {
       if (i < ind)
@@ -111,16 +111,16 @@ namespace venediktov
     size_ = size_new;
     data_ = temp;
   }
-  void CompFig::preappend(Shape* fig)
+  void CompFig::preappend(Shape *fig)
   {
     add(fig, 0);
   }
-  void CompFig::append(Shape* fig)
+  void CompFig::append(Shape *fig)
   {
     add(fig, size_);
   }
 
-  const Shape& CompFig::first() const
+  const Shape &CompFig::first() const
   {
     if (size_ == 0)
     {
@@ -128,7 +128,7 @@ namespace venediktov
     }
     return *data_[0];
   }
-  Shape& CompFig::first()
+  Shape &CompFig::first()
   {
     if (size_ == 0)
     {
@@ -136,7 +136,7 @@ namespace venediktov
     }
     return *data_[0];
   }
-  const Shape& CompFig::last() const
+  const Shape &CompFig::last() const
   {
     if (size_ == 0)
     {
@@ -144,7 +144,7 @@ namespace venediktov
     }
     return *data_[size_ - 1];
   }
-  Shape& CompFig::last()
+  Shape &CompFig::last()
   {
     if (size_ == 0)
     {
@@ -152,7 +152,7 @@ namespace venediktov
     }
     return *data_[size_ - 1];
   }
-  const Shape& CompFig::at(std::size_t ind) const
+  const Shape &CompFig::at(std::size_t ind) const
   {
     if (ind >= size_)
     {
@@ -160,7 +160,7 @@ namespace venediktov
     }
     return *data_[ind];
   }
-  Shape& CompFig::at(std::size_t ind)
+  Shape &CompFig::at(std::size_t ind)
   {
     if (ind >= size_)
     {
@@ -168,11 +168,11 @@ namespace venediktov
     }
     return *data_[ind];
   }
-  const Shape& CompFig::get(std::size_t ind) const noexcept
+  const Shape &CompFig::get(std::size_t ind) const noexcept
   {
     return *data_[ind];
   }
-  Shape& CompFig::get(std::size_t ind) noexcept
+  Shape &CompFig::get(std::size_t ind) noexcept
   {
     return *data_[ind];
   }
@@ -187,7 +187,7 @@ namespace venediktov
       clear();
       return;
     }
-    Shape** const temp = new Shape*[size_ - 1];
+    Shape **const temp = new Shape *[size_ - 1];
     for (std::size_t i = 0; i < ind; i++)
     {
       temp[i] = data_[i];

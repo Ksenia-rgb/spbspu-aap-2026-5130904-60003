@@ -1,19 +1,19 @@
-#include "../common/complexquad.hpp"
-#include "../common/rectangle.hpp"
-#include "../common/square.hpp"
-#include "../common/shape.hpp"
 #include "../common/base-types.hpp"
+#include "../common/complexquad.hpp"
 #include "../common/isoscale.hpp"
-#include <iostream>
+#include "../common/rectangle.hpp"
+#include "../common/shape.hpp"
+#include "../common/square.hpp"
 #include <cstddef>
 #include <exception>
+#include <iostream>
 #include <stdexcept>
 
 namespace venediktov
 {
   constexpr double two = 2.0;
 
-  rectangle_t findSumRect(const Shape* const* arr, const size_t size)
+  rectangle_t findSumRect(const Shape *const *arr, const size_t size)
   {
     if (size == 0)
     {
@@ -56,7 +56,7 @@ namespace venediktov
 
     return {width, height, pos};
   }
-  void print(const Shape* const* arr, const size_t size)
+  void print(const Shape *const *arr, const size_t size)
   {
     if (size == 0)
     {
@@ -78,7 +78,6 @@ namespace venediktov
               << "\n";
   }
 }
-
 int main()
 {
   constexpr size_t sizearr = 3;
@@ -94,7 +93,7 @@ int main()
   constexpr double quad_right = 4.1;
 
   int code = 0;
-  venediktov::Shape* arr[sizearr]{};
+  venediktov::Shape *arr[sizearr]{};
   try
   {
     arr[0] = new venediktov::Square({sq_x, sq_y}, sq_side);
@@ -119,7 +118,7 @@ int main()
     }
     venediktov::print(arr, sizearr);
   }
-  catch (const std::exception& e)
+  catch (const std::exception &e)
   {
     code = 1;
     std::cerr << "ERROR: " << e.what() << "\n";

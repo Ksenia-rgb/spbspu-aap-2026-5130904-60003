@@ -1,20 +1,20 @@
-#include "../common/complexquad.hpp"
-#include "../common/rectangle.hpp"
-#include "../common/square.hpp"
-#include "../common/shape.hpp"
 #include "../common/base-types.hpp"
+#include "../common/complexquad.hpp"
 #include "../common/isoscale.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/shape.hpp"
+#include "../common/square.hpp"
 #include "compositefig.hpp"
-#include <iostream>
 #include <cstddef>
 #include <exception>
+#include <iostream>
 #include <stdexcept>
 
 namespace venediktov
 {
   constexpr double two = 2.0;
 
-  rectangle_t findSumRect(const CompFig& figures)
+  rectangle_t findSumRect(const CompFig &figures)
   {
     if (figures.size() == 0)
     {
@@ -57,7 +57,7 @@ namespace venediktov
 
     return {width, height, pos};
   }
-  void print(const CompFig& figures)
+  void print(const CompFig &figures)
   {
     if (figures.size() == 0)
     {
@@ -79,7 +79,6 @@ namespace venediktov
               << "\n";
   }
 }
-
 int main()
 {
   constexpr double sq_x = 3.1;
@@ -118,7 +117,7 @@ int main()
     }
     venediktov::print(figures);
   }
-  catch (const std::exception& e)
+  catch (const std::exception &e)
   {
     code = 1;
     std::cerr << "ERROR: " << e.what() << "\n";
