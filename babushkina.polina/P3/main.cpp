@@ -1,97 +1,10 @@
-#include <climits>
+#include "matrix-functions.hpp"
+#include "variant-functions.hpp"
+
 #include <fstream>
 #include <iostream>
 #include <stdexcept>
 #include <string>
-
-const int MAX_SIZE = 100;
-
-namespace babushkina {
-  void deleteMatrix(int **m, int rows)
-  {
-    if (m == nullptr) {
-      return;
-    }
-    for (int i = 0; i < rows; i++) {
-      delete[] m[i];
-    }
-    delete[] m;
-  }
-
-  int **allocateMatrix(int rows, int cols)
-  {
-    if (rows <= 0 || cols <= 0) {
-      throw std::invalid_argument("ERROR: bad size");
-    }
-    int **const m = new int *[rows]();
-    try {
-      for (int i = 0; i < rows; i++) {
-        m[i] = new int[cols]();
-      }
-    } catch (...) {
-      deleteMatrix(m, rows);
-      throw;
-    }
-    return m;
-  }
-
-  bool readMatrix(std::istream &in, int **matrix, int rows, int cols)
-  {
-    for (int i = 0; i < rows; ++i) {
-      for (int j = 0; j < cols; ++j) {
-        if (!(in >> matrix[i][j])) {
-          return false;
-        }
-      }
-    }
-    char extra = '\0';
-    if (in >> extra) {
-      return false;
-    }
-    return true;
-  }
-
-  bool readMatrix(std::istream &in, int matrix[][MAX_SIZE], int rows, int cols)
-  {
-    int *ptrs[MAX_SIZE];
-    for (int i = 0; i < rows; i++) {
-      ptrs[i] = matrix[i];
-    }
-    return readMatrix(in, ptrs, rows, cols);
-  }
-
-  long long maxSumParallelMinorDiag(int **matrix, int rows, int cols)
-  {
-    long long max_sum = LLONG_MIN;
-    long long cur_sum = 0;
-    int j = 0;
-    for (int k = 0; k <= rows + cols - 2; k++) {
-      if (k == cols - 1) {
-        continue;
-      }
-      for (int i = 0; i < rows && i <= k; i++) {
-        j = k - i;
-        if (j < cols) {
-          cur_sum += matrix[i][j];
-        }
-      }
-      if (max_sum < cur_sum) {
-        max_sum = cur_sum;
-      }
-      cur_sum = 0;
-    }
-    return max_sum;
-  }
-
-  long long maxSumParallelMinorDiag(int matrix[][MAX_SIZE], int rows, int cols)
-  {
-    int *ptrs[MAX_SIZE];
-    for (int i = 0; i < rows; i++) {
-      ptrs[i] = matrix[i];
-    }
-    return maxSumParallelMinorDiag(ptrs, rows, cols);
-  }
-}
 
 int main(int argc, char *argv[])
 {
@@ -149,12 +62,12 @@ int main(int argc, char *argv[])
   }
 
   if (num == 1) {
-    if (rows > MAX_SIZE || cols > MAX_SIZE) {
+    if (rows > babushkina::MAX_SIZE || cols > babushkina::MAX_SIZE) {
       std::cerr << "ERROR: size is out of range\n";
       return 2;
     }
 
-    int matrix[MAX_SIZE][MAX_SIZE]{};
+    int matrix[babushkina::MAX_SIZE][babushkina::MAX_SIZE]{};
 
     if (!(babushkina::readMatrix(input, matrix, rows, cols))) {
       std::cerr << "ERROR: file is not a matrix\n";
