@@ -75,8 +75,8 @@ namespace polohov
       const double area = shapes.at(i).getArea();
       total_area += area;
 
-      std::cout << "  Area: " << area << '\n';
-      std::cout << "  Frame rectangle:\n";
+      std::cout << "Area: " << area << '\n';
+      std::cout << "Frame rectangle:\n";
       printFrameRect(shapes.at(i).getFrameRect());
       std::cout << '\n';
     }
