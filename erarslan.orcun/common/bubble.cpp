@@ -51,3 +51,8 @@ void erarslan::Bubble::scale(double coefficient)
   circle_center_.y = anchor_.y + (circle_center_.y - anchor_.y) * coefficient;
   radius_ *= coefficient;
 }
+
+erarslan::Shape* erarslan::Bubble::clone() const
+{
+  return new Bubble(*this);
+}

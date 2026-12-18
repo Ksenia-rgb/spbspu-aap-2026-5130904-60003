@@ -40,3 +40,8 @@ void erarslan::Rectangle::scale(double coefficient)
   width_ *= coefficient;
   height_ *= coefficient;
 }
+
+erarslan::Shape* erarslan::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}
