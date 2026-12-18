@@ -27,9 +27,9 @@ namespace venediktov
     void remove(std::size_t ind);
     void dropFirst();
     void dropLast();
-    void clear();
-    std::size_t size() const;
-    bool empty() const;
+    void clear() noexcept;
+    std::size_t size() const noexcept;
+    bool empty() const noexcept;
 
   private:
     Shape **data_;

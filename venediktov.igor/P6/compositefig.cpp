@@ -14,7 +14,7 @@ namespace venediktov
   {
     clear();
   }
-  void CompFig::clear()
+  void CompFig::clear() noexcept
   {
     for (std::size_t i = 0; i < size_; i++)
     {
@@ -213,11 +213,11 @@ namespace venediktov
     }
     remove(size_ - 1);
   }
-  std::size_t CompFig::size() const
+  std::size_t CompFig::size() const noexcept
   {
     return size_;
   }
-  bool CompFig::empty() const
+  bool CompFig::empty() const noexcept
   {
     if (size_ > 0)
     {

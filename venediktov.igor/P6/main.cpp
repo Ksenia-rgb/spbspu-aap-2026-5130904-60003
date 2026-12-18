@@ -78,7 +78,20 @@ namespace venediktov
     std::cout << "Sum Rect: " << sumrect.width << " " << sumrect.height << " " << sumrect.pos.x << " " << sumrect.pos.y
               << "\n";
   }
+  void tryToAppend(CompFig &figures, Shape *fig)
+  {
+    try
+    {
+      figures.append(fig);
+    }
+    catch (...)
+    {
+      delete fig;
+      throw;
+    }
+  }
 }
+
 int main()
 {
   constexpr double sq_x = 3.1;
@@ -94,10 +107,10 @@ int main()
   venediktov::CompFig figures;
   try
   {
-    figures.append(new venediktov::Square({sq_x, sq_y}, sq_side));
-    figures.append(new venediktov::Rectangle({0.0, rect_y}, rect_width, rect_height));
-    figures.append(
-        new venediktov::ComplexQuad({1.0, quad_high}, {quad_right, 1.0}, {quad_right, quad_high}, {1.0, 1.0}));
+    venediktov::tryToAppend(figures, new venediktov::Square({sq_x, sq_y}, sq_side));
+    venediktov::tryToAppend(figures, new venediktov::Rectangle({0.0, rect_y}, rect_width, rect_height));
+    venediktov::tryToAppend(
+        figures, new venediktov::ComplexQuad({1.0, quad_high}, {quad_right, 1.0}, {quad_right, quad_high}, {1.0, 1.0}));
     venediktov::print(figures);
     double x = 0.0;
     double y = 0.0;
