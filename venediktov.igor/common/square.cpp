@@ -1,10 +1,11 @@
 #include "square.hpp"
 #include "base-types.hpp"
+#include "shape.hpp"
 #include <stdexcept>
 
 namespace venediktov
 {
-  Square::Square(const point_t& center, double length):
+  Square::Square(const point_t &center, double length):
     center_(center),
     length_(length)
   {
@@ -24,7 +25,7 @@ namespace venediktov
     return {length_, length_, center_};
   }
 
-  void Square::move(const point_t& new_pos)
+  void Square::move(const point_t &new_pos)
   {
     center_ = new_pos;
   }
@@ -42,5 +43,9 @@ namespace venediktov
       throw std::invalid_argument("Factor must be positive");
     }
     length_ *= factor;
+  }
+  Shape *Square::clone() const
+  {
+    return new Square(*this);
   }
 }

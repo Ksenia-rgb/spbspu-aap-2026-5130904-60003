@@ -1,8 +1,9 @@
 #include "complexquad.hpp"
 #include "base-types.hpp"
+#include "shape.hpp"
+#include <cmath>
 #include <cstddef>
 #include <stdexcept>
-#include <cmath>
 
 namespace venediktov
 {
@@ -10,17 +11,17 @@ namespace venediktov
   constexpr std::size_t c_index = 2;
   constexpr std::size_t d_index = 3;
 
-  double cross(const point_t& pos1, const point_t& pos2)
+  double cross(const point_t &pos1, const point_t &pos2)
   {
     return pos1.x * pos2.y - pos1.y * pos2.x;
   }
-  double triangleArea(const point_t& p1, const point_t& p2, const point_t& p3)
+  double triangleArea(const point_t &p1, const point_t &p2, const point_t &p3)
   {
     const point_t v1 = {p2.x - p1.x, p2.y - p1.y};
     const point_t v2 = {p3.x - p1.x, p3.y - p1.y};
     return std::fabs(cross(v1, v2) / two);
   }
-  point_t findCenter(const point_t& a, const point_t& b, const point_t& c, const point_t& d)
+  point_t findCenter(const point_t &a, const point_t &b, const point_t &c, const point_t &d)
   {
     point_t r, s;
     r.x = b.x - a.x;
@@ -50,7 +51,7 @@ namespace venediktov
 
     return result;
   }
-  ComplexQuad::ComplexQuad(const point_t& a, const point_t& b, const point_t& c, const point_t& d)
+  ComplexQuad::ComplexQuad(const point_t &a, const point_t &b, const point_t &c, const point_t &d)
   {
     center_ = findCenter(a, b, c, d);
     points_[0] = a;
@@ -95,7 +96,7 @@ namespace venediktov
     const point_t center = {min_x + width / two, min_y + height / two};
     return {width, height, center};
   }
-  void ComplexQuad::move(const point_t& new_pos)
+  void ComplexQuad::move(const point_t &new_pos)
   {
     const double dx = new_pos.x - center_.x;
     const double dy = new_pos.y - center_.y;
@@ -127,5 +128,9 @@ namespace venediktov
       points_[i].x = center_.x + (points_[i].x - center_.x) * factor;
       points_[i].y = center_.y + (points_[i].y - center_.y) * factor;
     }
+  }
+  Shape *ComplexQuad::clone() const
+  {
+    return new ComplexQuad(*this);
   }
 }

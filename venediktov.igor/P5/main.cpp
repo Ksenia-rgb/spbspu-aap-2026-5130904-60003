@@ -1,18 +1,19 @@
-#include "complexquad.hpp"
-#include "rectangle.hpp"
-#include "square.hpp"
-#include "shape.hpp"
-#include "base-types.hpp"
-#include <iostream>
+#include "../common/base-types.hpp"
+#include "../common/complexquad.hpp"
+#include "../common/isoscale.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/shape.hpp"
+#include "../common/square.hpp"
 #include <cstddef>
 #include <exception>
+#include <iostream>
 #include <stdexcept>
 
 namespace venediktov
 {
   constexpr double two = 2.0;
 
-  rectangle_t findSumRect(const Shape* const* arr, const size_t size)
+  rectangle_t findSumRect(const Shape *const *arr, const size_t size)
   {
     if (size == 0)
     {
@@ -55,7 +56,7 @@ namespace venediktov
 
     return {width, height, pos};
   }
-  void print(const Shape* const* arr, const size_t size)
+  void print(const Shape *const *arr, const size_t size)
   {
     if (size == 0)
     {
@@ -76,21 +77,7 @@ namespace venediktov
     std::cout << "Sum Rect: " << sumrect.width << " " << sumrect.height << " " << sumrect.pos.x << " " << sumrect.pos.y
               << "\n";
   }
-  void isoScale(Shape& fig, const point_t& pos, double factor)
-  {
-    if (factor <= 0.0)
-    {
-      throw std::invalid_argument("Factor must be positive");
-    }
-    const point_t old_pos = fig.getFrameRect().pos;
-    fig.move(pos);
-    const point_t new_pos = fig.getFrameRect().pos;
-    const point_t d_pos = {-1 * factor * (new_pos.x - old_pos.x), -1 * factor * (new_pos.y - old_pos.y)};
-    fig.move(d_pos.x, d_pos.y);
-    fig.scale(factor);
-  }
 }
-
 int main()
 {
   constexpr size_t sizearr = 3;
@@ -106,7 +93,7 @@ int main()
   constexpr double quad_right = 4.1;
 
   int code = 0;
-  venediktov::Shape* arr[sizearr]{};
+  venediktov::Shape *arr[sizearr]{};
   try
   {
     arr[0] = new venediktov::Square({sq_x, sq_y}, sq_side);
@@ -131,7 +118,7 @@ int main()
     }
     venediktov::print(arr, sizearr);
   }
-  catch (const std::exception& e)
+  catch (const std::exception &e)
   {
     code = 1;
     std::cerr << "ERROR: " << e.what() << "\n";

@@ -1,10 +1,11 @@
 #include "rectangle.hpp"
 #include "base-types.hpp"
+#include "shape.hpp"
 #include <stdexcept>
 
 namespace venediktov
 {
-  Rectangle::Rectangle(const point_t& center, double width, double height):
+  Rectangle::Rectangle(const point_t &center, double width, double height):
     center_(center),
     width_(width),
     height_(height)
@@ -25,7 +26,7 @@ namespace venediktov
     return {width_, height_, center_};
   }
 
-  void Rectangle::move(const point_t& new_pos)
+  void Rectangle::move(const point_t &new_pos)
   {
     center_ = new_pos;
   }
@@ -45,5 +46,9 @@ namespace venediktov
 
     width_ *= factor;
     height_ *= factor;
+  }
+  Shape *Rectangle::clone() const
+  {
+    return new Rectangle(*this);
   }
 }
