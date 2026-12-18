@@ -1,15 +1,16 @@
-#ifndef DIAMOND_HPP
-#define DIAMOND_HPP
+#ifndef RING_HPP
+#define RING_HPP
 
 #include "base-types.hpp"
 #include "shape.hpp"
 
 namespace ovsyannikov
 {
-  class Diamond: public Shape
+  class Ring: public Shape
   {
   public:
-    Diamond(const point_t & pos, double horizontal, double vertical);
+    Ring(const point_t & pos, double inner_radius, double outer_radius);
+    Shape * clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t & pos) override;
@@ -20,8 +21,8 @@ namespace ovsyannikov
 
   private:
     point_t pos_;
-    double horizontal_;
-    double vertical_;
+    double inner_radius_;
+    double outer_radius_;
   };
 }
 

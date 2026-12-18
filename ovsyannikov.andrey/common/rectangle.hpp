@@ -1,15 +1,16 @@
-#ifndef RING_HPP
-#define RING_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
 #include "base-types.hpp"
 #include "shape.hpp"
 
 namespace ovsyannikov
 {
-  class Ring: public Shape
+  class Rectangle: public Shape
   {
   public:
-    Ring(const point_t & pos, double inner_radius, double outer_radius);
+    explicit Rectangle(const rectangle_t & rect);
+    Shape * clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t & pos) override;
@@ -19,9 +20,7 @@ namespace ovsyannikov
     void scaleShape(double factor) override;
 
   private:
-    point_t pos_;
-    double inner_radius_;
-    double outer_radius_;
+    rectangle_t rect_;
   };
 }
 

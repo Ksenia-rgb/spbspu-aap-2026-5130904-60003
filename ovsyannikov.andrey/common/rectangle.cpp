@@ -1,6 +1,7 @@
 #include "rectangle.hpp"
 #include <stdexcept>
 #include "base-types.hpp"
+#include "shape.hpp"
 
 ovsyannikov::Rectangle::Rectangle(const rectangle_t & rect):
   rect_(rect)
@@ -9,6 +10,11 @@ ovsyannikov::Rectangle::Rectangle(const rectangle_t & rect):
   {
     throw std::invalid_argument("Rectangle sides must be positive");
   }
+}
+
+ovsyannikov::Shape * ovsyannikov::Rectangle::clone() const
+{
+  return new Rectangle(*this);
 }
 
 double ovsyannikov::Rectangle::getArea() const
