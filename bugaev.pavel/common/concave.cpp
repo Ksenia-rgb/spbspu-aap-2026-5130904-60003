@@ -3,8 +3,7 @@
 #include <cmath>
 #include <stdexcept>
 
-namespace bugaev
-{
+namespace bugaev {
   static double calcCrossProduct(const point_t &a, const point_t &b, const point_t &c)
   {
     return ((b.x - a.x) * (c.y - a.y)) - ((b.y - a.y) * (c.x - a.x));
@@ -38,8 +37,7 @@ bugaev::Concave::Concave(const point_t &a, const point_t &b, const point_t &c, c
   const double ca = calcCrossProduct(c_, a_, d_);
   const bool is_positive = (ab > 0.0) && (bc > 0.0) && (ca > 0.0);
   const bool is_negative = (ab < 0.0) && (bc < 0.0) && (ca < 0.0);
-  if (!is_positive && !is_negative)
-  {
+  if (!is_positive && !is_negative) {
     throw std::invalid_argument("point d must lie strictly inside triangle abc");
   }
 }
@@ -75,6 +73,11 @@ void bugaev::Concave::move(double dx, double dy)
   c_.y += dy;
   d_.x += dx;
   d_.y += dy;
+}
+
+bugaev::Shape *bugaev::Concave::clone() const
+{
+  return new Concave(*this);
 }
 
 void bugaev::Concave::scaleShape(double factor)
