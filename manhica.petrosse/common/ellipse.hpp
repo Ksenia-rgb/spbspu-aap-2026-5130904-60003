@@ -18,6 +18,8 @@ namespace manhica
 
     void scale(double factor) override;
 
+    Shape *clone() const override;
+
   private:
     point_t center_;
     double radius_x_;

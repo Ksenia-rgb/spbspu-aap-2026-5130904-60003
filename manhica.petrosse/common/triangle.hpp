@@ -1,14 +1,14 @@
-#ifndef RECTANGLE_HPP
-#define RECTANGLE_HPP
+#ifndef TRIANGLE_HPP
+#define TRIANGLE_HPP
 
 #include "shape.hpp"
 
 namespace manhica
 {
-  class Rectangle: public Shape
+  class Triangle: public Shape
   {
   public:
-    Rectangle(double width, double height, const point_t &center);
+    Triangle(const point_t &first, const point_t &second, const point_t &third);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
@@ -18,10 +18,14 @@ namespace manhica
 
     void scale(double factor) override;
 
+    Shape *clone() const override;
+
   private:
-    double width_;
-    double height_;
-    point_t center_;
+    point_t first_;
+    point_t second_;
+    point_t third_;
+
+    point_t getCenter() const;
   };
 }
 
