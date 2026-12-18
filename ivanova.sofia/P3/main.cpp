@@ -1,41 +1,9 @@
-#include <iostream>
 #include <fstream>
+#include <iostream>
 #include <string>
 
-int** allocateMatrix(int rows, int cols)
-{
-  int** const m = new int*[rows]();
-  try
-  {
-    for (int i = 0; i < rows; ++i)
-    {
-      m[i] = new int[cols]();
-    }
-  }
-  catch (...)
-  {
-    for (int i = 0; i < rows; ++i)
-    {
-      delete[] m[i];
-    }
-    delete[] m;
-    throw;
-  }
-  return m;
-}
-
-void freeMatrix(int** m, int rows)
-{
-  if (m == nullptr)
-  {
-    return;
-  }
-  for (int i = 0; i < rows; ++i)
-  {
-    delete[] m[i];
-  }
-  delete[] m;
-}
+#include "matrix_utils.hpp"
+#include "variants.hpp"
 
 int main(int argc, char* argv[])
 {
@@ -88,12 +56,6 @@ int main(int argc, char* argv[])
     return 0;
   }
 
-  int top = 0;
-  int bottom = rows - 1;
-  int left = 0;
-  int right = cols - 1;
-  int count = 1;
-
   if (mode == 1)
   {
     const int MAX_SIZE = 100;
@@ -105,66 +67,20 @@ int main(int argc, char* argv[])
     }
 
     int matrix[MAX_SIZE][MAX_SIZE]{};
+    int* row_ptrs[MAX_SIZE]{};
     for (int i = 0; i < rows; i++)
     {
-      for (int j = 0; j < cols; j++)
-      {
-        if (!(in >> matrix[i][j]))
-        {
-          std::cerr << "Error reading matrix element\n";
-          return 2;
-        }
-      }
+      row_ptrs[i] = matrix[i];
     }
 
-    while (top <= bottom && left <= right)
+    if (!ivanova::readMatrix(in, row_ptrs, rows, cols))
     {
-      for (int i = bottom; i >= top; i--)
-      {
-        matrix[i][left] -= count;
-        count++;
-      }
-      left++;
-
-      if (left <= right)
-      {
-        for (int j = left; j <= right; j++)
-        {
-          matrix[top][j] -= count;
-          count++;
-        }
-        top++;
-      }
-
-      if (top <= bottom)
-      {
-        for (int i = top; i <= bottom; i++)
-        {
-          matrix[i][right] -= count;
-          count++;
-        }
-        right--;
-      }
-
-      if (left <= right && top <= bottom)
-      {
-        for (int j = right; j >= left; j--)
-        {
-          matrix[bottom][j] -= count;
-          count++;
-        }
-        bottom--;
-      }
+      std::cerr << "Error reading matrix element\n";
+      return 2;
     }
 
-    for (int i = 0; i < rows; i++)
-    {
-      for (int j = 0; j < cols; j++)
-      {
-        out << matrix[i][j] << " ";
-      }
-      out << "\n";
-    }
+    ivanova::spiralFromLeftBottom(row_ptrs, rows, cols);
+    ivanova::writeMatrix(out, row_ptrs, rows, cols);
   }
 
   else if (mode == 2)
@@ -172,7 +88,7 @@ int main(int argc, char* argv[])
     int** matrix = nullptr;
     try
     {
-      matrix = allocateMatrix(rows, cols);
+      matrix = ivanova::allocateMatrix(rows, cols);
     }
     catch (const std::bad_alloc&)
     {
@@ -180,68 +96,16 @@ int main(int argc, char* argv[])
       return 1;
     }
 
-    for (int i = 0; i < rows; i++)
+    if (!ivanova::readMatrix(in, matrix, rows, cols))
     {
-      for (int j = 0; j < cols; j++)
-      {
-        if (!(in >> matrix[i][j]))
-        {
-          std::cerr << "Error reading matrix element\n";
-          freeMatrix(matrix, rows);
-          return 2;
-        }
-      }
+      std::cerr << "Error reading matrix element\n";
+      ivanova::freeMatrix(matrix, rows);
+      return 2;
     }
 
-    while (top <= bottom && left <= right)
-    {
-      for (int i = bottom; i >= top; i--)
-      {
-        matrix[i][left] -= count;
-        count++;
-      }
-      left++;
-
-      if (left <= right)
-      {
-        for (int j = left; j <= right; j++)
-        {
-          matrix[top][j] -= count;
-          count++;
-        }
-        top++;
-      }
-
-      if (top <= bottom)
-      {
-        for (int i = top; i <= bottom; i++)
-        {
-          matrix[i][right] -= count;
-          count++;
-        }
-        right--;
-      }
-
-      if (left <= right && top <= bottom)
-      {
-        for (int j = right; j >= left; j--)
-        {
-          matrix[bottom][j] -= count;
-          count++;
-        }
-        bottom--;
-      }
-    }
-
-    for (int i = 0; i < rows; i++)
-    {
-      for (int j = 0; j < cols; j++)
-      {
-        out << matrix[i][j] << " ";
-      }
-      out << "\n";
-    }
-    freeMatrix(matrix, rows);
+    ivanova::spiralFromLeftBottom(matrix, rows, cols);
+    ivanova::writeMatrix(out, matrix, rows, cols);
+    ivanova::freeMatrix(matrix, rows);
   }
   out.close();
   return 0;
