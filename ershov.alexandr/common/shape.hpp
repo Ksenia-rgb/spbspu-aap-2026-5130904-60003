@@ -9,6 +9,7 @@ namespace ershov
   {
   public:
     virtual ~Shape() = default;
+    virtual Shape* clone() const = 0;
     virtual double getArea() const = 0;
     virtual rectangle_t getFrameRect() const = 0;
     virtual void move(const point_t& target) = 0;
@@ -23,6 +24,7 @@ namespace ershov
   {
   public:
     Rectangle(const rectangle_t& rect);
+    Shape* clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t& target) override;
@@ -37,6 +39,7 @@ namespace ershov
   {
   public:
     Ellipse(double rx, double ry, const point_t& center);
+    Shape* clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t& target) override;
@@ -53,6 +56,7 @@ namespace ershov
   {
   public:
     Bubble(double radius, const point_t& geom_center, const point_t& figure_center);
+    Shape* clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t& target) override;
@@ -67,3 +71,4 @@ namespace ershov
 }
 
 #endif
+
